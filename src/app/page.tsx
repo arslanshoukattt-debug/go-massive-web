@@ -6,7 +6,6 @@ import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
 import {
-  CaseCard,
   ClosingCTA,
   SectionHeading,
 } from "../components/Editorial";
@@ -16,6 +15,7 @@ import { ProblemExplorer } from "../components/ProblemExplorer";
 import { LogoMarquee } from "../components/LogoMarquee";
 import type { CSSProperties } from "react";
 import { StatCounter } from "../components/StatCounter";
+import { MadeByStrip } from "../components/MadeByStrip";
 import { HeroFilm } from "../components/HeroFilm";
 import { HeroHeadline } from "../components/HeroHeadline";
 import { OperatingPillars } from "../components/OperatingPillars";
@@ -193,47 +193,33 @@ export default function Home() {
             </div>
           </div>
         </section>
-        <section id="selected-work" className="section section-tint">
+        <section id="selected-work" className="section work-v2" aria-labelledby="work-title">
           <div className="container">
-            <SectionHeading
-              index="03"
-              label="The work speaks"
-              title={
-                <>
-                  GROWTH YOU CAN MEASURE.
-                  <br />
-                  <span>WORK YOU CAN TRACE.</span>
-                </>
-              }
-            >
-              <p>
-                Different brands. Different constraints. One commitment to
-                getting the commercial details right.
-              </p>
-              <Link href="/case-studies" className="quiet-link">
-                All case studies <ArrowUpRight size={18} />
-              </Link>
-            </SectionHeading>
-            <div className="case-grid">
-              <CaseCard study={caseStudies[0]} />
-              <CaseCard study={caseStudies[2]} index={1} />
+            <div className="work-v2-head">
+              <p className="section-label">03 · The work speaks</p>
+              <h2 id="work-title">GROWTH YOU CAN MEASURE.<br /><span>WORK YOU CAN TRACE.</span></h2>
+              <p>Different brands. Different constraints. One commitment to getting the commercial details right.</p>
             </div>
-            <div className="more-results">
-              {[caseStudies[1], caseStudies[3], caseStudies[4]].map((study) => (
-                <Link key={study.slug} href={`/case-studies/${study.slug}`}>
-                  <strong>{study.metrics[0].value}</strong>
-                  <div>
-                    <span>{study.category}</span>
-                    <p>{study.metrics[0].label}</p>
-                  </div>
-                  <ArrowUpRight size={21} />
-                </Link>
-              ))}
-            </div>
-            <p className="editorial-note">
-              Documented engagements. Client identities remain confidential.
+            <InView className="work-ledger" threshold={0.3}>
+              {[0, 2, 3, 1, 4].map((n, i) => {
+                const study = caseStudies[n];
+                return (
+                  <Link key={study.slug} href={`/case-studies/${study.slug}`} style={{ "--d": `${i * 0.12}s` } as CSSProperties}>
+                    <strong><StatCounter value={study.metrics[0].value} /></strong>
+                    <span className="work-ledger-line" aria-hidden="true" />
+                    <span className="work-ledger-cat">{study.category}</span>
+                    <span className="work-ledger-label">{study.metrics[0].label}</span>
+                    <ArrowUpRight size={18} aria-hidden="true" />
+                  </Link>
+                );
+              })}
+            </InView>
+            <p className="work-v2-note">
+              Documented engagements. Client identities remain confidential.{" "}
+              <Link href="/case-studies">All case studies <ArrowRight size={15} /></Link>
             </p>
           </div>
+          <MadeByStrip />
         </section>
         <section className="section">
           <div className="container">
