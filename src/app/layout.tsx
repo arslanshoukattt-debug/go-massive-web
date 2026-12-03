@@ -8,6 +8,7 @@ import "./typography.css";
 import "./commerce.css";
 import "./hero-film.css";
 import "./home-sections.css";
+import "./service-v2.css";
 import { SITE_URL } from "../lib/site";
 
 const geistSans = Geist({
