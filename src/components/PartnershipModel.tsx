@@ -3,25 +3,29 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { ArrowUpRight, Megaphone, Search, TrendingUp } from "lucide-react";
 
-/* Section 02, the growth engine, told as the shape of the partnership.
- * The chart is illustrative and carries no figures: your profit grows, what
- * we earn rises only with it, and a typical retainer costs the same from
- * day one whatever happens. The legend buttons switch which story is lit.
- * The three stage cards below come from the original growth engine. */
+/* Section 02, the growth engine. One growth line runs through the three
+ * stages, each with its own band on the chart. The active stage lights its
+ * band and its stretch of the line, and shows its outcome and the work
+ * involved. Stages advance on their own until someone picks one. The chart
+ * is illustrative and carries no figures. Wording is the growth engine's. */
 const stages = [
-  { icon: Search, name: "Find the headroom", outcome: "Know where to grow.", copy: "We start with your margins, market and account. Then we put effort where it can make a commercial difference.", work: ["Research", "Strategy", "Operations"] },
-  { icon: Megaphone, name: "Build the demand", outcome: "Give buyers a reason.", copy: "A sharper offer, stronger creative and focused campaigns turn your products into a more compelling choice.", work: ["Creative", "Advertising"] },
-  { icon: TrendingUp, name: "Grow the profit", outcome: "Make the gains count.", copy: "We test, improve and expand what earns its place. Reporting and automation keep the team focused on the decisions that matter.", work: ["Automation", "Optimisation", "Scale"] },
+  { icon: Search, name: "Find the headroom", short: "Headroom", outcome: "Know where to grow.", copy: "We start with your margins, market and account. Then we put effort where it can make a commercial difference.", work: ["Research", "Strategy", "Operations"], note: "A clear plan. A stronger foundation." },
+  { icon: Megaphone, name: "Build the demand", short: "Demand", outcome: "Give buyers a reason.", copy: "A sharper offer, stronger creative and focused campaigns turn your products into a more compelling choice.", work: ["Creative", "Advertising"], note: "The right message. The right audience." },
+  { icon: TrendingUp, name: "Grow the profit", short: "Profit", outcome: "Make the gains count.", copy: "We test, improve and expand what earns its place. Reporting and automation keep the team focused on the decisions that matter.", work: ["Automation", "Optimisation", "Scale"], note: "Better decisions. Repeatable progress." },
 ];
 
-const PROFIT = "M60 336 C 260 330, 420 292, 560 236 S 820 120, 950 84";
-const EARN = "M60 352 C 260 350, 420 341, 560 327 S 820 298, 950 288";
-const RETAINER = "M60 300 L 950 300";
+/* Bands split the plot into thirds; the line passes through these points
+ * at each band edge so the dots sit exactly on it. */
+const BANDS = [[60, 357], [357, 653], [653, 950]];
+const ENDS = [[357, 318], [653, 220], [950, 80]];
+const LINE = "M60 340 C 200 338, 280 330, 357 318 S 560 262, 653 220 S 860 112, 950 80";
+const BASE = "M60 340 L 950 340";
 
 export function PartnershipModel() {
   const ref = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
-  const [focus, setFocus] = useState<"ours" | "retainer">("ours");
+  const [active, setActive] = useState(0);
+  const [held, setHeld] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
@@ -36,8 +40,17 @@ export function PartnershipModel() {
     return () => io.disconnect();
   }, []);
 
+  /* Auto-advance after the line has drawn, until someone picks a stage. */
+  useEffect(() => {
+    if (!inView || held || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = window.setTimeout(() => setActive((a) => (a + 1) % 3), active === 0 ? 4200 : 3600);
+    return () => window.clearTimeout(t);
+  }, [inView, held, active]);
+
+  const pick = (i: number) => { setActive(i); setHeld(true); };
+
   return (
-    <div ref={ref} className={`pm${inView ? " is-in" : ""} pm--${focus}`}>
+    <div ref={ref} className={`pm${inView ? " is-in" : ""}`} style={{ "--a": active } as CSSProperties}>
       <div className="pm-head">
         <div>
           <p className="pm-eyebrow">02 / The Growth Engine</p>
@@ -60,14 +73,13 @@ export function PartnershipModel() {
 
       <div className="pm-chart">
         <div className="pm-chart-top">
-          <p className="pm-chart-title">How the partnership pays out over time <small>Illustrative</small></p>
-          <div className="pm-toggle" role="group" aria-label="Compare fee models">
-            <button type="button" aria-pressed={focus === "ours"} onClick={() => setFocus("ours")} onMouseEnter={() => setFocus("ours")}>
-              <i className="pm-key pm-key--earn" /> Go Massive model
-            </button>
-            <button type="button" aria-pressed={focus === "retainer"} onClick={() => setFocus("retainer")} onMouseEnter={() => setFocus("retainer")}>
-              <i className="pm-key pm-key--retainer" /> Typical retainer
-            </button>
+          <p className="pm-chart-title">The Go Massive growth engine <small>Illustrative</small></p>
+          <div className="pm-toggle" role="group" aria-label="Growth engine stages">
+            {stages.map((s, i) => (
+              <button key={s.name} type="button" aria-pressed={active === i} onClick={() => pick(i)}>
+                <em>0{i + 1}</em> <span className="pm-toggle-long">{s.name}</span><span className="pm-toggle-short">{s.short}</span>
+              </button>
+            ))}
           </div>
         </div>
 
@@ -79,32 +91,47 @@ export function PartnershipModel() {
                 <stop offset="1" stopColor="#e91a24" stopOpacity="0" />
               </linearGradient>
               <clipPath id="pm-reveal"><rect className="pm-reveal" x="0" y="0" width="1000" height="400" /></clipPath>
+              <clipPath id="pm-active"><rect className="pm-active-clip" x={BANDS[active][0]} y="0" width={BANDS[active][1] - BANDS[active][0]} height="400" /></clipPath>
             </defs>
-            {[90, 170, 250, 330].map((y) => <line key={y} x1="60" x2="950" y1={y} y2={y} className="pm-grid" />)}
+            {BANDS.map(([a, b], i) => (
+              <rect key={i} x={a} y="20" width={b - a} height="350" className={`pm-band${active === i ? " is-active" : ""}`} onClick={() => pick(i)} />
+            ))}
+            {BANDS.slice(1).map(([a]) => <line key={a} x1={a} x2={a} y1="20" y2="370" className="pm-divider" />)}
             <line x1="60" x2="950" y1="370" y2="370" className="pm-axis" />
+            <path d={BASE} className="pm-line pm-line--base" />
             <g clipPath="url(#pm-reveal)">
-              <path d={`${PROFIT} L 950 370 L 60 370 Z`} className="pm-area" />
-              <path d={`${EARN} L 950 370 L 60 370 Z`} className="pm-earn-area" />
-              <path d={PROFIT} className="pm-line pm-line--profit" />
-              <path d={EARN} className="pm-line pm-line--earn" />
+              <path d={`${LINE} L 950 370 L 60 370 Z`} className="pm-area" />
+              <path d={LINE} className="pm-line pm-line--dim" />
+              <g clipPath="url(#pm-active)">
+                <path d={`${LINE} L 950 370 L 60 370 Z`} className="pm-area pm-area--hi" />
+                <path d={LINE} className="pm-line pm-line--profit" />
+              </g>
             </g>
-            <path d={RETAINER} className="pm-line pm-line--retainer" />
           </svg>
-          <span className="pm-dot pm-dot--profit" />
-          <span className="pm-dot pm-dot--earn" />
 
-          <span className="pm-label pm-label--profit"><b>Your profit</b></span>
-          <span className="pm-label pm-label--earn"><b>What we earn</b>Rises only as your profit does</span>
-          <span className="pm-label pm-label--retainer"><b>Typical retainer</b>Paid the same whether you grow or not</span>
+          {ENDS.map(([x, y], i) => (
+            <span key={i} className={`pm-node${active === i ? " is-active" : ""}`} style={{ left: `${x / 10}%`, top: `calc((100% - 34px) * ${y / 400})`, "--i": i } as CSSProperties} />
+          ))}
+
+          {stages.map((s, i) => (
+            <div key={s.name} className={`pm-callout${active === i ? " is-active" : ""}`} style={{ left: `calc(${BANDS[i][0] / 10}% + 18px)` } as CSSProperties} aria-hidden={active === i ? undefined : true}>
+              <small>0{i + 1} · {s.name}</small>
+              <b>{s.outcome}</b>
+              <span>{s.note}</span>
+            </div>
+          ))}
+
+          <span className="pm-label pm-label--base"><b>Where you start</b></span>
 
           <div className="pm-x" aria-hidden="true">
-            <span>Start</span><span>Year 1</span><span>Year 2</span><span>Year 3</span>
+            {stages.map((s, i) => (
+              <span key={s.name} className={active === i ? "is-active" : ""}>0{i + 1} {s.short}</span>
+            ))}
           </div>
         </div>
         <p className="pm-align"><span>One team. The whole picture.</span> Soft fees keep the work moving. <strong>Profit share keeps us invested.</strong></p>
         <p className="sr-only">
-          Illustration: under a typical retainer you pay the same fee from day one whether or not you grow.
-          Under our model the operating fee stays modest and what we earn rises only as your profit rises.
+          Illustration: growth builds through three stages. Find the headroom, build the demand, then grow the profit.
         </p>
       </div>
 
@@ -112,7 +139,7 @@ export function PartnershipModel() {
         {stages.map((p, i) => {
           const Icon = p.icon;
           return (
-            <article key={p.name} style={{ "--i": i } as CSSProperties}>
+            <article key={p.name} className={active === i ? "is-active" : ""} style={{ "--i": i } as CSSProperties} onClick={() => pick(i)} onMouseEnter={() => pick(i)}>
               <div className="pm-card-top">
                 <span className="pm-card-icon"><Icon size={22} strokeWidth={1.8} /></span>
                 <span className="pm-card-num">0{i + 1} · {p.name}</span>
