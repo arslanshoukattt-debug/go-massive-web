@@ -1,29 +1,17 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { ArrowUpRight, Coins, Handshake, Users } from "lucide-react";
+import { ArrowUpRight, Megaphone, Search, TrendingUp } from "lucide-react";
 
-/* "Soft fees. Shared upside." as the site's partnership statement.
- * The chart is illustrative and carries no figures: it shows the shape of
- * the model over time. Your profit grows, what we earn rises only with it,
- * and a typical retainer costs the same from day one whatever happens.
- * The legend buttons switch which story is in focus. */
-const principles = [
-  {
-    icon: Coins,
-    title: "Modest operating fees",
-    copy: "A modest operating fee supports the team, tools and delivery. Heavy retainers are not the foundation of our model.",
-  },
-  {
-    icon: Users,
-    title: "One accountable team",
-    copy: "Strategy, execution and reporting stay connected. No passing problems between suppliers.",
-  },
-  {
-    icon: Handshake,
-    title: "Profit share. Aligned incentives.",
-    copy: "Our upside comes from sharing in profitable growth. We agree the baseline, profit definition and share with you before work begins.",
-  },
+/* Section 02, the growth engine, told as the shape of the partnership.
+ * The chart is illustrative and carries no figures: your profit grows, what
+ * we earn rises only with it, and a typical retainer costs the same from
+ * day one whatever happens. The legend buttons switch which story is lit.
+ * The three stage cards below come from the original growth engine. */
+const stages = [
+  { icon: Search, name: "Find the headroom", outcome: "Know where to grow.", copy: "We start with your margins, market and account. Then we put effort where it can make a commercial difference.", work: ["Research", "Strategy", "Operations"] },
+  { icon: Megaphone, name: "Build the demand", outcome: "Give buyers a reason.", copy: "A sharper offer, stronger creative and focused campaigns turn your products into a more compelling choice.", work: ["Creative", "Advertising"] },
+  { icon: TrendingUp, name: "Grow the profit", outcome: "Make the gains count.", copy: "We test, improve and expand what earns its place. Reporting and automation keep the team focused on the decisions that matter.", work: ["Automation", "Optimisation", "Scale"] },
 ];
 
 const PROFIT = "M60 336 C 260 330, 420 292, 560 236 S 820 120, 950 84";
@@ -52,18 +40,17 @@ export function PartnershipModel() {
     <div ref={ref} className={`pm${inView ? " is-in" : ""} pm--${focus}`}>
       <div className="pm-head">
         <div>
-          <p className="pm-eyebrow">05 / A better kind of partnership</p>
+          <p className="pm-eyebrow">02 / The Growth Engine</p>
           <h2>
-            SOFT FEES.
+            BUILT TO GROW.
             <br />
-            <span>SHARED UPSIDE.</span>
+            <span>ALIGNED TO PROFIT.</span>
           </h2>
         </div>
         <div className="pm-intro">
           <p>
-            We earn more when you grow profitably.
-            <br />
-            That is the point of profit share.
+            Find the opportunity. Build demand. Improve the return.
+            We bring the work together, with a stake in how your business grows.
           </p>
           <Link href="/growth-audit" className="pm-cta">
             Find out if we’re a fit <span><ArrowUpRight size={18} /></span>
@@ -74,7 +61,7 @@ export function PartnershipModel() {
       <div className="pm-chart">
         <div className="pm-chart-top">
           <p className="pm-chart-title">How the partnership pays out over time <small>Illustrative</small></p>
-          <div className="pm-toggle" role="group" aria-label="Compare models">
+          <div className="pm-toggle" role="group" aria-label="Compare fee models">
             <button type="button" aria-pressed={focus === "ours"} onClick={() => setFocus("ours")} onMouseEnter={() => setFocus("ours")}>
               <i className="pm-key pm-key--earn" /> Go Massive model
             </button>
@@ -114,6 +101,7 @@ export function PartnershipModel() {
             <span>Start</span><span>Year 1</span><span>Year 2</span><span>Year 3</span>
           </div>
         </div>
+        <p className="pm-align"><span>One team. The whole picture.</span> Soft fees keep the work moving. <strong>Profit share keeps us invested.</strong></p>
         <p className="sr-only">
           Illustration: under a typical retainer you pay the same fee from day one whether or not you grow.
           Under our model the operating fee stays modest and what we earn rises only as your profit rises.
@@ -121,16 +109,17 @@ export function PartnershipModel() {
       </div>
 
       <div className="pm-cards">
-        {principles.map((p, i) => {
+        {stages.map((p, i) => {
           const Icon = p.icon;
           return (
-            <article key={p.title} style={{ "--i": i } as CSSProperties}>
+            <article key={p.name} style={{ "--i": i } as CSSProperties}>
               <div className="pm-card-top">
                 <span className="pm-card-icon"><Icon size={22} strokeWidth={1.8} /></span>
-                <span className="pm-card-num">0{i + 1}</span>
+                <span className="pm-card-num">0{i + 1} · {p.name}</span>
               </div>
-              <h3>{p.title}</h3>
+              <h3>{p.outcome}</h3>
               <p>{p.copy}</p>
+              <ul className="pm-card-tags">{p.work.map((w) => <li key={w}>{w}</li>)}</ul>
             </article>
           );
         })}

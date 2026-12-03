@@ -645,3 +645,33 @@
   .pm-reveal, .pm-line, .pm-dot, .pm-label, .pm-cards article { transition: none !important; }
   .pm.is-in .pm-dot--profit { animation: none; }
 }
+
+/* ---------- 02 growth engine extras on the chart band ---------- */
+.pm-align { margin: 18px 0 0; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.08); font-size: 15px; color: #b9c0c6; }
+.pm-align span { margin-right: 10px; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #e91a24; }
+.pm-align strong { color: #fff; }
+.pm-card-num { letter-spacing: 0.08em; text-transform: uppercase; font-size: 12px; }
+.pm-card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 0; padding: 0; list-style: none; }
+.pm-card-tags li { padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.16); font-size: 12px; font-weight: 600; color: #d5dade; }
+
+/* ---------- 05 Soft fees: compact panel ---------- */
+.fees { position: relative; overflow: hidden; padding: 64px 48px 54px; border-radius: 32px; text-align: center; color: #fff;
+  background: radial-gradient(55% 70% at 20% 0%, rgba(255, 255, 255, 0.09), transparent 60%), radial-gradient(50% 60% at 90% 100%, rgba(233, 26, 36, 0.22), transparent 65%), #0a0e13; }
+.fees-pill { display: inline-block; margin: 0; padding: 6px 14px; border-radius: 10px; background: #e91a24; color: #fff; font-size: 13px; font-weight: 700; letter-spacing: 0.04em; }
+.fees-title { margin: 20px 0 0; font-size: clamp(2.2rem, 4.6vw, 4rem); line-height: 1; letter-spacing: -0.05em; font-weight: 800; }
+.fees-title span { color: #e91a24; }
+.fees-lede { margin: 14px auto 0; max-width: 560px; font-size: 17px; line-height: 1.5; color: #b9c0c6; }
+.fees-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 44px; text-align: center; }
+.fees-card { padding: 20px; border-radius: 64px; background: radial-gradient(80% 80% at 50% 50%, rgba(233, 26, 36, 0.10), rgba(233, 26, 36, 0.02)); border: 1px solid rgba(233, 26, 36, 0.28); box-shadow: inset 0 0 30px rgba(233, 26, 36, 0.12);
+  opacity: 0; transform: translateY(26px) scale(0.97); transition: opacity 0.7s ease calc(var(--i) * 0.14s), transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i) * 0.14s), box-shadow 0.4s ease, border-color 0.4s ease; }
+.fees.is-in .fees-card { opacity: 1; transform: none; }
+.fees-card:hover { border-color: rgba(233, 26, 36, 0.6); box-shadow: inset 0 0 40px rgba(233, 26, 36, 0.22), 0 0 40px rgba(233, 26, 36, 0.15); }
+.fees-card-inner { height: 100%; padding: 30px 24px 28px; border-radius: 46px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.03)); border: 1px solid rgba(255, 255, 255, 0.16); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -20px 40px rgba(0, 0, 0, 0.25); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.fees-card strong { display: block; white-space: nowrap; font-size: clamp(1.8rem, 2.6vw, 2.5rem); line-height: 1; letter-spacing: -0.05em; font-weight: 800; color: #ff2d36; }
+.fees-card h3 { margin: 12px 0 0; font-size: 18px; font-weight: 600; color: #fff; }
+.fees-card p { margin: 10px auto 0; max-width: 300px; font-size: 14px; line-height: 1.55; font-style: italic; color: #a7aeb4; }
+.fees-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 36px; font-weight: 600; color: #fff; border-bottom: 1px solid rgba(255, 255, 255, 0.35); padding-bottom: 4px; transition: color 0.25s ease, border-color 0.25s ease; }
+.fees-link:hover { color: #ff4d55; border-color: #ff4d55; }
+@media (max-width: 960px) { .fees-cards { grid-template-columns: 1fr; max-width: 460px; margin-inline: auto; gap: 18px; } }
+@media (max-width: 600px) { .fees { padding: 44px 16px 40px; border-radius: 24px; } .fees-card { padding: 12px; border-radius: 44px; } .fees-card-inner { border-radius: 34px; padding: 24px 18px; } }
+@media (prefers-reduced-motion: reduce) { .fees-card { transition: none; } }

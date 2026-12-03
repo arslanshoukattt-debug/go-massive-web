@@ -21,7 +21,7 @@ import { PartnershipModel } from "../components/PartnershipModel";
 import { HeroFilm } from "../components/HeroFilm";
 import { HeroHeadline } from "../components/HeroHeadline";
 import { OperatingPillars } from "../components/OperatingPillars";
-import { GrowthSystem } from "../components/GrowthSystem";
+import { SoftFees } from "../components/SoftFees";
 import { caseStudies, agencyStats } from "../lib/case-studies";
 
 const brands = [
@@ -140,36 +140,9 @@ export default function Home() {
             <ProblemExplorer />
           </div>
         </section>
-        <section id="growth-engine" className="section section-navy">
+        <section id="growth-engine" className="section pm-section">
           <div className="container">
-            <SectionHeading
-              index="02"
-              label="The Growth Engine"
-              title={
-                <>
-                  BUILT TO GROW.
-                  <br />
-                  <span>ALIGNED TO <em className="profit-emphasis">PROFIT.</em></span>
-                </>
-              }
-            >
-              <p>
-                Find the opportunity. Build demand. Improve the return.
-                We bring the work together, with a stake in how your business grows.
-              </p>
-            </SectionHeading>
-            <GrowthSystem />
-            <div className="engine-proof">
-              <strong>{caseStudies[0].metrics[1].value}</strong>
-              <p>
-                {caseStudies[0].metrics[1].label} for an outdoor brand over six
-                months. Listing improvements, campaign structure and commercial
-                reporting working together.
-              </p>
-              <Link href={`/case-studies/${caseStudies[0].slug}`}>
-                Read the case study <ArrowUpRight size={18} />
-              </Link>
-            </div>
+            <PartnershipModel />
           </div>
         </section>
         <section id="selected-work" className="section work-v2" aria-labelledby="work-title">
@@ -227,9 +200,9 @@ export default function Home() {
             </div>
           </div>
         </section>
-        <section className="section pm-section">
+        <section className="section fees-section">
           <div className="container">
-            <PartnershipModel />
+            <SoftFees />
           </div>
         </section>
         <section className="section section-tint operating-section">
