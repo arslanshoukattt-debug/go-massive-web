@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { ReviewBadges } from "../components/ReviewBadges";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
 import {
@@ -17,6 +17,7 @@ import type { CSSProperties } from "react";
 import { StatCounter } from "../components/StatCounter";
 import { MadeByStrip } from "../components/MadeByStrip";
 import { ServiceDeck } from "../components/ServiceDeck";
+import { PartnershipModel } from "../components/PartnershipModel";
 import { HeroFilm } from "../components/HeroFilm";
 import { HeroHeadline } from "../components/HeroHeadline";
 import { OperatingPillars } from "../components/OperatingPillars";
@@ -226,52 +227,9 @@ export default function Home() {
             </div>
           </div>
         </section>
-        <section className="section">
-          <div className="container model-grid">
-            <div>
-              <p className="eyebrow">05 / A better kind of partnership</p>
-              <h2 className="display-heading">
-                SOFT FEES.
-                <br />
-                <span>SHARED UPSIDE.</span>
-              </h2>
-              <p className="large-copy">
-                We earn more when you grow profitably.
-                <br />
-                That is the point of profit share.
-              </p>
-              <Link href="/growth-audit" className="quiet-link">
-                Find out if we’re a fit <ArrowUpRight size={18} />
-              </Link>
-            </div>
-            <div className="model-principles">
-              {[
-                [
-                  "01",
-                  "Modest operating fees",
-                  "A modest operating fee supports the team, tools and delivery. Heavy retainers are not the foundation of our model.",
-                ],
-                [
-                  "02",
-                  "One accountable team",
-                  "Strategy, execution and reporting stay connected. No passing problems between suppliers.",
-                ],
-                [
-                  "03",
-                  "Profit share. Aligned incentives.",
-                  "Our upside comes from sharing in profitable growth. We agree the baseline, profit definition and share with you before work begins.",
-                ],
-              ].map(([number, title, copy]) => (
-                <article key={number}>
-                  <span>{number}</span>
-                  <div>
-                    <h3>{title}</h3>
-                    <p>{copy}</p>
-                  </div>
-                  <Check size={19} />
-                </article>
-              ))}
-            </div>
+        <section className="section pm-section">
+          <div className="container">
+            <PartnershipModel />
           </div>
         </section>
         <section className="section section-tint operating-section">
