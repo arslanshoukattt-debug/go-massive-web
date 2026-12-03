@@ -6,6 +6,7 @@ import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
 import {
+  CaseCard,
   ClosingCTA,
   SectionHeading,
 } from "../components/Editorial";
@@ -200,8 +201,12 @@ export default function Home() {
               <h2 id="work-title">GROWTH YOU CAN MEASURE.<br /><span>WORK YOU CAN TRACE.</span></h2>
               <p>Different brands. Different constraints. One commitment to getting the commercial details right.</p>
             </div>
+            <div className="case-grid work-v2-cases">
+              <CaseCard study={caseStudies[0]} />
+              <CaseCard study={caseStudies[2]} index={1} />
+            </div>
             <InView className="work-ledger" threshold={0.3}>
-              {[0, 2, 3, 1, 4].map((n, i) => {
+              {[1, 3, 4].map((n, i) => {
                 const study = caseStudies[n];
                 return (
                   <Link key={study.slug} href={`/case-studies/${study.slug}`} style={{ "--d": `${i * 0.12}s` } as CSSProperties}>
@@ -214,10 +219,6 @@ export default function Home() {
                 );
               })}
             </InView>
-            <p className="work-v2-note">
-              Documented engagements. Client identities remain confidential.{" "}
-              <Link href="/case-studies">All case studies <ArrowRight size={15} /></Link>
-            </p>
           </div>
           <MadeByStrip />
         </section>

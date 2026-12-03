@@ -1,14 +1,14 @@
 import Image from "next/image";
 
-/* Real products from brands on the logo wall, with what we made for each.
+/* Real products from brands on the logo wall, shown with the brand name only.
  * Deliberately carries no results: growth figures stay anonymous in the
  * case studies and are never placed next to a named brand. */
 const work = [
-  { src: "/work/lp-range.webp", alt: "Love & Peanut peanut butter range", brand: "Love & Peanut", logo: "love-and-peanut", made: "Range imagery · Meta Ads" },
-  { src: "/work/qn-listing.webp", alt: "Qnaturals ActFast roll-on main listing image", brand: "Qnaturals", logo: "qnaturals", made: "Amazon listing images" },
-  { src: "/work/lp-bundle.webp", alt: "Love & Peanut four-jar bundle", brand: "Love & Peanut", logo: "love-and-peanut", made: "Bundle creative" },
-  { src: "/work/qn-ad-relief.webp", alt: "Qnaturals ActFast ad creative", brand: "Qnaturals", logo: "qnaturals", made: "Ad creative" },
-  { src: "/work/lp-lotus.webp", alt: "Love & Peanut Lotus flavoured jars", brand: "Love & Peanut", logo: "love-and-peanut", made: "Meta Ads creative" },
+  { src: "/work/lp-range.webp", alt: "Love & Peanut peanut butter range", brand: "Love & Peanut", logo: "love-and-peanut" },
+  { src: "/work/qn-listing.webp", alt: "Qnaturals ActFast roll-on main listing image", brand: "Qnaturals", logo: "qnaturals" },
+  { src: "/work/lp-bundle.webp", alt: "Love & Peanut four-jar bundle", brand: "Love & Peanut", logo: "love-and-peanut" },
+  { src: "/work/qn-ad-relief.webp", alt: "Qnaturals ActFast ad creative", brand: "Qnaturals", logo: "qnaturals" },
+  { src: "/work/lp-lotus.webp", alt: "Love & Peanut Lotus flavoured jars", brand: "Love & Peanut", logo: "love-and-peanut" },
 ];
 
 export function MadeByStrip() {
@@ -32,7 +32,7 @@ export function MadeByStrip() {
                   </div>
                   <div className="madeby-meta">
                     <span className="madeby-logo"><Image src={`/logos/${w.logo}.png`} alt="" width={40} height={30} /></span>
-                    <div><strong>{w.brand}</strong><small>{w.made}</small></div>
+                    <strong>{w.brand}</strong>
                   </div>
                 </li>
               ))}
