@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { StatCounter } from "../components/StatCounter";
 import { ReviewBadges } from "../components/ReviewBadges";
 import { Reveal } from "../components/Reveal";
 import { BrandShowcase } from "../components/BrandShowcase";
@@ -13,7 +12,7 @@ import {
   SectionHeading,
   StatsBand,
 } from "../components/Editorial";
-import { HeroGrowthDashboard } from "../components/HeroGrowthDashboard";
+import { HeroFilm } from "../components/HeroFilm";
 import { HeroHeadline } from "../components/HeroHeadline";
 import { OperatingPillars } from "../components/OperatingPillars";
 import { GrowthSystem } from "../components/GrowthSystem";
@@ -81,13 +80,13 @@ export default function Home() {
     <div className="site-shell">
       <SiteHeader />
       <main id="main">
-        <section className="home-hero">
-          <div className="container hero-grid">
-            <div className="hero-message">
-              <p className="eyebrow">
-                <span className="signal-dot" /> Amazon, advertising and
-                ecommerce.
-              </p>
+        <section className="home-hero home-hero--film">
+          <div className="hero-film-panel">
+            <div className="hero-film-bg" aria-hidden="true">
+              <div className="hero-film-rings"><span /><span /><span /></div>
+            </div>
+            <div className="container hero-film-copy">
+              <p className="hero-film-label">Amazon, advertising and ecommerce</p>
               <HeroHeadline />
               <p className="hero-description">
                 Your growth should fund our success. We connect strategy,
@@ -103,22 +102,9 @@ export default function Home() {
                   Explore our work <ArrowRight size={17} />
                 </Link>
               </div>
-              <ReviewBadges />
-              <div className="hero-note">
-                <StatCounter value="7+" />
-                <p>
-                  Years of ecommerce experience.
-                  <br />
-                  Strategy, advertising and hands-on account management.
-                </p>
-              </div>
+              <ReviewBadges inline />
             </div>
-            <HeroGrowthDashboard
-              evidence={{
-                slug: caseStudies[0].slug,
-                metrics: caseStudies[0].metrics,
-              }}
-            />
+            <HeroFilm />
           </div>
         </section>
         <section className="home-track-record" aria-labelledby="track-record-title"><div className="container"><div className="track-record-heading"><h2 id="track-record-title">EXPERIENCE THAT EARNS YOUR <span className="trust-accent">TRUST.</span></h2><p>Our track record across brands, accounts and long-term partnerships.</p></div><StatsBand /></div></section>
