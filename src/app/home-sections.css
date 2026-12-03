@@ -36,6 +36,11 @@
 .trust-v2-head > p:last-child { margin: 16px 0 0; font-size: 17px; color: #5d656c; }
 
 .trust-v2-stats {
+  /* The hero section (z-index 1) owns the expanding rings; lifting the tiles
+   * above it makes the rings pass behind them. The section itself stays
+   * unlayered so the film frame still overlaps its top edge. */
+  position: relative;
+  z-index: 2;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 14px;
