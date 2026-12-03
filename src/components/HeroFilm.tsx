@@ -47,7 +47,11 @@ export function HeroFilm() {
 
   return (
     <div className="hero-film-stage">
-      <div ref={frame} className={`hero-film-frame${playing ? " is-playing" : ""}`}>
+      <div className="hero-film-orbits" aria-hidden="true"><span /><span /><span /></div>
+      <div className="hero-film-tilt" ref={frame}>
+      <span className="hero-film-halo" aria-hidden="true" />
+      <span className="hero-film-glow" aria-hidden="true" />
+      <div className={`hero-film-frame${playing ? " is-playing" : ""}`}>
         {playing ? (
           <video
             ref={film}
@@ -77,6 +81,7 @@ export function HeroFilm() {
             <PlayButton onPlay={() => setPlaying(true)} />
           </>
         )}
+      </div>
       </div>
       {!playing && <PlayButton onPlay={() => setPlaying(true)} below />}
     </div>

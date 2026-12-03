@@ -86,10 +86,7 @@ export default function Home() {
               <div className="hero-film-rings"><span /><span /><span /></div>
             </div>
             <div className="container hero-film-copy">
-              <p className="eyebrow">
-                <span className="signal-dot" /> Amazon, advertising and
-                ecommerce.
-              </p>
+              <p className="hero-film-label">Amazon, advertising and ecommerce</p>
               <HeroHeadline />
               <p className="hero-description">
                 Your growth should fund our success. We connect strategy,
@@ -105,7 +102,7 @@ export default function Home() {
                   Explore our work <ArrowRight size={17} />
                 </Link>
               </div>
-              <ReviewBadges />
+              <ReviewBadges inline />
             </div>
             <HeroFilm />
           </div>
