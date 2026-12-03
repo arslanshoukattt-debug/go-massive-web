@@ -415,7 +415,7 @@
 .madeby-head h3 span { display: block; color: #e91a24; }
 .madeby-head > p { margin: 0; max-width: 360px; color: #b9c0c6; font-size: 15px; line-height: 1.5; }
 .madeby-rail { overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
-.madeby-track { display: flex; width: max-content; animation: logo-drift 50s linear infinite; }
+.madeby-track { display: flex; width: max-content; animation: logo-drift 80s linear infinite; }
 .madeby-rail:hover .madeby-track { animation-play-state: paused; }
 .madeby-track ul { display: flex; gap: 16px; margin: 0; padding: 0 16px 0 0; list-style: none; }
 .madeby-track li { width: 300px; border-radius: 20px; overflow: hidden; background: #14181b; border: 1px solid rgba(255, 255, 255, 0.1); transition: transform 0.3s ease, border-color 0.3s ease; }

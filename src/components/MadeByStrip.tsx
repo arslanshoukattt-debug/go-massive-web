@@ -3,12 +3,20 @@ import Image from "next/image";
 /* Real products from brands on the logo wall, shown with the brand name only.
  * Deliberately carries no results: growth figures stay anonymous in the
  * case studies and are never placed next to a named brand. */
+/* Order matters: the rail loops, so no brand sits next to itself,
+ * including across the seam from the last card back to the first. */
 const work = [
-  { src: "/work/lp-range.webp", alt: "Love & Peanut peanut butter range", brand: "Love & Peanut", logo: "love-and-peanut" },
-  { src: "/work/qn-listing.webp", alt: "Qnaturals ActFast roll-on main listing image", brand: "Qnaturals", logo: "qnaturals" },
-  { src: "/work/lp-bundle.webp", alt: "Love & Peanut four-jar bundle", brand: "Love & Peanut", logo: "love-and-peanut" },
-  { src: "/work/qn-ad-relief.webp", alt: "Qnaturals ActFast ad creative", brand: "Qnaturals", logo: "qnaturals" },
-  { src: "/work/lp-lotus.webp", alt: "Love & Peanut Lotus flavoured jars", brand: "Love & Peanut", logo: "love-and-peanut" },
+  { src: "/work/hw-dudley.webp", alt: "Hallowood Furniture Dudley office desk", brand: "Hallowood Furniture", logo: "hallowood", where: "Amazon listing" },
+  { src: "/work/hs-chipotle.webp", alt: "Hot Star Honey Chipotle Chilli Honey", brand: "Hot Star Honey", logo: "hot-star-honey", where: "Amazon listing" },
+  { src: "/work/cz-socks.webp", alt: "Calzitaly women's sheer pop socks, three pairs", brand: "Calzitaly", logo: "calzitaly", where: "Amazon listing" },
+  { src: "/work/wn-whitening.webp", alt: "Wellnesse whitening hydroxyapatite toothpaste", brand: "Wellnesse", logo: "welnesse", where: "Amazon listing" },
+  { src: "/work/bb-fireplug.webp", alt: "Bigfoot Bushcraft Fire Plugs kit", brand: "Bigfoot Bushcraft", logo: "bigfoot-bushcraft", where: "Website listing" },
+  { src: "/work/hw-aston.webp", alt: "Hallowood Furniture Aston nest of tables", brand: "Hallowood Furniture", logo: "hallowood", where: "Amazon listing" },
+  { src: "/work/hs-scotch.webp", alt: "Hot Star Honey hot honey gift set", brand: "Hot Star Honey", logo: "hot-star-honey", where: "Amazon listing" },
+  { src: "/work/cz-tights.webp", alt: "Calzitaly opaque 80 denier tights", brand: "Calzitaly", logo: "calzitaly", where: "Amazon listing" },
+  { src: "/work/wn-strawberry.webp", alt: "Wellnesse strawberry children's toothpaste", brand: "Wellnesse", logo: "welnesse", where: "Amazon listing" },
+  { src: "/work/lp-choco-duo.webp", alt: "Love & Peanut white and dark chocolate peanut butter duo", brand: "Love & Peanut", logo: "love-and-peanut", where: "Website listing" },
+  { src: "/work/witt-etna.webp", alt: "Witt Etna Rotante 16 inch rotating pizza oven", brand: "Witt", logo: "witt", where: "Website listing" },
 ];
 
 export function MadeByStrip() {
@@ -19,7 +27,7 @@ export function MadeByStrip() {
           <p className="madeby-label">Made by Go Massive</p>
           <h3>Brands we’ve built <span>on the shelf.</span></h3>
         </div>
-        <p>Listing images, packaging and ad creative we produced for brands we work with.</p>
+        <p>Product images from listings we built and run for brands we work with.</p>
       </div>
       <div className="madeby-rail">
         <div className="madeby-track">
@@ -32,7 +40,7 @@ export function MadeByStrip() {
                   </div>
                   <div className="madeby-meta">
                     <span className="madeby-logo"><Image src={`/logos/${w.logo}.png`} alt="" width={40} height={30} /></span>
-                    <strong>{w.brand}</strong>
+                    <div><strong>{w.brand}</strong><small>{w.where}</small></div>
                   </div>
                 </li>
               ))}
