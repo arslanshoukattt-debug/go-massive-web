@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { ReviewBadges } from "../components/ReviewBadges";
-import { Reveal } from "../components/Reveal";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { SiteHeader } from "../components/SiteHeader";
@@ -17,6 +16,7 @@ import { LogoMarquee } from "../components/LogoMarquee";
 import type { CSSProperties } from "react";
 import { StatCounter } from "../components/StatCounter";
 import { MadeByStrip } from "../components/MadeByStrip";
+import { ServiceDeck } from "../components/ServiceDeck";
 import { HeroFilm } from "../components/HeroFilm";
 import { HeroHeadline } from "../components/HeroHeadline";
 import { OperatingPillars } from "../components/OperatingPillars";
@@ -37,29 +37,6 @@ const brands = [
   ["Welnesse", "welnesse"],
   ["funSLINGER", "funslinger"],
   ["Qnaturals", "qnaturals"],
-];
-const services = [
-  {
-    number: "01",
-    title: "Marketplace growth",
-    copy: "Amazon account management, listings, content and advertising, handled by one team.",
-    tags: "Account management · Listings & A+ · Amazon PPC",
-    href: "/services#amazon-growth",
-  },
-  {
-    number: "02",
-    title: "Performance marketing",
-    copy: "Google and Meta campaigns, with creative testing and budgets based on your margins.",
-    tags: "Google Ads · Meta Ads · Creative strategy",
-    href: "/services#performance-marketing",
-  },
-  {
-    number: "03",
-    title: "Commerce & expansion",
-    copy: "Shopify stores, email marketing and new marketplaces. Assess the costs and product fit before expanding.",
-    tags: "Shopify · Email & retention · Marketplace expansion",
-    href: "/services#commerce-expansion",
-  },
 ];
 const faqs = [
   [
@@ -240,23 +217,7 @@ export default function Home() {
                 you need us. Connect the rest when it counts.
               </p>
             </SectionHeading>
-            <Reveal className="service-list">
-              {services.map((service) => (
-                <Link
-                  href={service.href}
-                  className="service-row"
-                  key={service.number}
-                >
-                  <span className="row-index">{service.number}</span>
-                  <h3>{service.title}</h3>
-                  <div>
-                    <p>{service.copy}</p>
-                    <span className="service-tags">{service.tags}</span>
-                  </div>
-                  <ArrowUpRight className="service-arrow" size={27} />
-                </Link>
-              ))}
-            </Reveal>
+            <ServiceDeck />
             <div className="channel-line">
               <span>ACROSS YOUR COMMERCIAL WORLD</span>
               <div>
