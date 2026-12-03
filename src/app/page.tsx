@@ -1,22 +1,26 @@
 import Image from "next/image";
 import { ReviewBadges } from "../components/ReviewBadges";
 import { Reveal } from "../components/Reveal";
-import { BrandShowcase } from "../components/BrandShowcase";
 import Link from "next/link";
-import { TrendingUp, MousePointerClick, PackageX, Users, TrendingDown, ChartNoAxesCombined, ArrowRight, ArrowUpRight, Check } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
 import {
   CaseCard,
   ClosingCTA,
   SectionHeading,
-  StatsBand,
 } from "../components/Editorial";
+import { InView } from "../components/InView";
+import { WordReveal } from "../components/WordReveal";
+import { ProblemExplorer } from "../components/ProblemExplorer";
+import { LogoMarquee } from "../components/LogoMarquee";
+import type { CSSProperties } from "react";
+import { StatCounter } from "../components/StatCounter";
 import { HeroFilm } from "../components/HeroFilm";
 import { HeroHeadline } from "../components/HeroHeadline";
 import { OperatingPillars } from "../components/OperatingPillars";
 import { GrowthSystem } from "../components/GrowthSystem";
-import { caseStudies } from "../lib/case-studies";
+import { caseStudies, agencyStats } from "../lib/case-studies";
 
 const brands = [
   ["Hallowood Furniture", "hallowood"],
@@ -107,78 +111,54 @@ export default function Home() {
             <HeroFilm />
           </div>
         </section>
-        <section className="home-track-record" aria-labelledby="track-record-title"><div className="container"><div className="track-record-heading"><h2 id="track-record-title">EXPERIENCE THAT EARNS YOUR <span className="trust-accent">TRUST.</span></h2><p>Our track record across brands, accounts and long-term partnerships.</p></div><StatsBand /></div></section>
-        <section className="brand-section">
+        <section className="home-track-record trust-v2" aria-labelledby="track-record-title">
           <div className="container">
-            <div className="brand-heading">
-              <h2 className="brand-statement">
+            <div className="trust-v2-head">
+              <p className="section-label">Track record</p>
+              <h2 id="track-record-title">EXPERIENCE THAT EARNS YOUR <span>TRUST.</span></h2>
+              <p>Our track record across brands, accounts and long-term partnerships.</p>
+            </div>
+            <InView className="trust-v2-stats" threshold={0.35}>
+              {agencyStats.map((stat, i) => (
+                <div key={stat.label} className="trust-v2-stat" style={{ "--d": `${i * 0.15}s` } as CSSProperties}>
+                  <strong><StatCounter value={stat.value} /></strong>
+                  <span className="trust-v2-line" aria-hidden="true" />
+                  <span className="trust-v2-label">{stat.label}</span>
+                </div>
+              ))}
+            </InView>
+          </div>
+        </section>
+        <section className="brand-section brand-v2" aria-labelledby="brands-title">
+          <div className="container">
+            <div className="brand-v2-head">
+              <p className="section-label">Clients and partners</p>
+              <h2 id="brands-title" className="brand-statement">
                 AMBITIOUS BRANDS.
                 <br />
                 <span>PROVEN PARTNERSHIP.</span>
               </h2>
-            </div>
-            <BrandShowcase brands={brands} />
-            <div className="credentials credential-panel">
-              <div className="credential-heading"><span>PLATFORM EXPERTISE</span><h3>Recognitions &amp;<br />certifications.</h3></div>
-              <div className="credential-item"><Image src="/platforms/amazonads-transparent.png" alt="Amazon Ads" width={130} height={33} /><p>Amazon Ads<small>Verified Partner</small></p></div>
-              <div className="credential-item"><Image src="/platforms/amazon.svg" alt="Amazon" width={110} height={46} /><p>Service Provider Network<small>Verified Partner</small></p></div>
-              <div className="credential-item"><Image src="/platforms/amazon.svg" alt="Amazon" width={110} height={46} /><p>Amazon SAS<small>Core</small></p></div>
-              <div className="credential-item"><Image src="/platforms/googleads.svg" alt="Google Ads" width={50} height={46} /><p>Google Ads<small>Partner</small></p></div>
+              <p>Some of the brands we’ve worked with.</p>
             </div>
           </div>
-        </section>
-        <section className="section problem-section">
+          <LogoMarquee brands={brands} />
           <div className="container">
-            <SectionHeading
-              index="01"
-              label="The real growth problem"
-              title={
-                <>
-                  BUSY ACCOUNTS.
-                  <br />
-                  <span>STALLED GROWTH.</span>
-                </>
-              }
-            >
-              <p>
-                More activity should mean more progress. When these six things
-                go wrong, adding budget only makes the cracks bigger.
-              </p>
-            </SectionHeading>
-            <Reveal className="problem-grid">
-              {[
-                [
-                  "Rising spend. Thinning returns.",
-                  "Acquisition gets more expensive while the same sales cost more to win.",
-                ],
-                [
-                  "Traffic without conversion.",
-                  "Weak listings and creative lose the demand you already paid for.",
-                ],
-                [
-                  "Operations that hold you back.",
-                  "Stockouts, catalogue issues and account health cap what ads can scale.",
-                ],
-                [
-                  "Too many partners. No owner.",
-                  "Everyone delivers their piece. Nobody owns the commercial outcome.",
-                ],
-                [
-                  "Revenue up. Profit down.",
-                  "A bigger top line means little if the margin disappears underneath it.",
-                ],
-                [
-                  "Reports without direction.",
-                  "Channel dashboards tell different stories. The next move stays unclear.",
-                ],
-              ].map(([title, copy], i) => (
-                <article key={title}>
-                  <div className="problem-card-top"><span>0{i + 1}</span>{(() => { const Icon = [TrendingUp, MousePointerClick, PackageX, Users, TrendingDown, ChartNoAxesCombined][i]; return <Icon size={28} strokeWidth={1.5} aria-hidden="true" />; })()}</div>
-                  <h3>{title}</h3>
-                  <p>{copy}</p>
-                </article>
-              ))}
-            </Reveal>
+            <ul className="cert-line" aria-label="Platform recognitions and certifications">
+              <li><Image src="/platforms/amazonads-transparent.png" alt="" width={86} height={22} /><span>Amazon Ads <small>Verified Partner</small></span></li>
+              <li><Image src="/platforms/amazon.svg" alt="" width={52} height={22} /><span>Service Provider Network <small>Verified Partner</small></span></li>
+              <li><Image src="/platforms/amazon.svg" alt="" width={52} height={22} /><span>Amazon SAS <small>Core</small></span></li>
+              <li><Image src="/platforms/googleads.svg" alt="" width={24} height={22} /><span>Google Ads <small>Partner</small></span></li>
+            </ul>
+          </div>
+        </section>
+        <section className="section problem-section problem-v2" aria-labelledby="problem-title">
+          <div className="container">
+            <div className="problem-v2-head">
+              <p className="section-label">01 · The real growth problem</p>
+              <h2 id="problem-title">BUSY ACCOUNTS.<br /><span>STALLED GROWTH.</span></h2>
+            </div>
+            <WordReveal text="More activity should mean more progress. When these six things go wrong, adding budget only makes the cracks bigger." accent={["bigger"]} />
+            <ProblemExplorer />
           </div>
         </section>
         <section id="growth-engine" className="section section-navy">

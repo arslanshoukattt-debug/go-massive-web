@@ -83,22 +83,21 @@ export function HeroFilm() {
         )}
       </div>
       </div>
-      {!playing && <PlayButton onPlay={() => setPlaying(true)} below />}
     </div>
   );
 }
 
-/* Rendered twice: over the footage on wide screens (where it sits on an empty
- * strip of the loop) and below the footage on phones, so it never covers it. */
-function PlayButton({ onPlay, below = false }: { onPlay: () => void; below?: boolean }) {
+/* Sits on an empty strip of the loop; on phones it shrinks to a compact pill. */
+function PlayButton({ onPlay }: { onPlay: () => void }) {
   return (
-    <button type="button" className={`hero-film-play${below ? " hero-film-play--below" : ""}`} onClick={onPlay}>
+    <button type="button" className="hero-film-play" onClick={onPlay} aria-label="Watch the film: how we grow brands on Amazon, 45 seconds">
       <span className="hero-film-play-icon" aria-hidden="true">
         <Play size={20} fill="currentColor" />
       </span>
       <span className="hero-film-play-text">
         <strong>How we grow brands on Amazon</strong>
         <small>Watch the film · 45 sec</small>
+        <em>Watch the film</em>
       </span>
     </button>
   );
