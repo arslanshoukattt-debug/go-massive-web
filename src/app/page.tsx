@@ -144,7 +144,7 @@ export default function Home() {
           <LogoMarquee brands={brands} />
           <div className="container">
             <ul className="cert-line" aria-label="Platform recognitions and certifications">
-              <li><Image src="/platforms/amazonads-transparent.png" alt="" width={86} height={22} /><span>Amazon Ads <small>Verified Partner</small></span></li>
+              <li><Image src="/platforms/amazonads-transparent.png" alt="" width={86} height={22} className="cert-logo-only" /><span className="sr-only">Amazon Ads </span><small>Verified Partner</small></li>
               <li><Image src="/platforms/amazon.svg" alt="" width={52} height={22} /><span>Service Provider Network <small>Verified Partner</small></span></li>
               <li><Image src="/platforms/amazon.svg" alt="" width={52} height={22} /><span>Amazon SAS <small>Core</small></span></li>
               <li><Image src="/platforms/googleads.svg" alt="" width={24} height={22} /><span>Google Ads <small>Partner</small></span></li>
