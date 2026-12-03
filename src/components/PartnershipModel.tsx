@@ -53,7 +53,7 @@ export function PartnershipModel() {
     <div ref={ref} className={`pm${inView ? " is-in" : ""}`} style={{ "--a": active } as CSSProperties}>
       <div className="pm-head">
         <div>
-          <p className="pm-eyebrow">02 / The Growth Engine</p>
+          <p className="pm-eyebrow">The Growth Engine</p>
           <h2>
             BUILT TO GROW.
             <br />

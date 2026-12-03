@@ -20,7 +20,7 @@ import { ServiceDeck } from "../components/ServiceDeck";
 import { PartnershipModel } from "../components/PartnershipModel";
 import { HeroFilm } from "../components/HeroFilm";
 import { HeroHeadline } from "../components/HeroHeadline";
-import { OperatingPillars } from "../components/OperatingPillars";
+import { OperatingLoop } from "../components/OperatingLoop";
 import { SoftFees } from "../components/SoftFees";
 import { caseStudies, agencyStats } from "../lib/case-studies";
 
@@ -133,7 +133,7 @@ export default function Home() {
         <section className="section problem-section problem-v2" aria-labelledby="problem-title">
           <div className="container">
             <div className="problem-v2-head">
-              <p className="section-label">01 · The real growth problem</p>
+              <p className="section-label">The real growth problem</p>
               <h2 id="problem-title">BUSY ACCOUNTS.<br /><span>STALLED GROWTH.</span></h2>
             </div>
             <WordReveal text="More activity should mean more progress. When these six things go wrong, adding budget only makes the cracks bigger." accent={["bigger"]} />
@@ -148,7 +148,7 @@ export default function Home() {
         <section id="selected-work" className="section work-v2" aria-labelledby="work-title">
           <div className="container">
             <div className="work-v2-head">
-              <p className="section-label">03 · The work speaks</p>
+              <p className="section-label">The work speaks</p>
               <h2 id="work-title">GROWTH YOU CAN MEASURE.<br /><span>WORK YOU CAN TRACE.</span></h2>
               <p>Different brands. Different constraints. One commitment to getting the commercial details right.</p>
             </div>
@@ -176,7 +176,6 @@ export default function Home() {
         <section className="section">
           <div className="container">
             <SectionHeading
-              index="04"
               label="What we do"
               title={
                 <>
@@ -205,10 +204,9 @@ export default function Home() {
             <SoftFees />
           </div>
         </section>
-        <section className="section section-tint operating-section">
+        <section className="section operating-section oploop-section">
           <div className="container">
             <SectionHeading
-              index="06"
               label="How we operate"
               title={
                 <>
@@ -223,11 +221,11 @@ export default function Home() {
                 principles keep strategy connected to the everyday work.
               </p>
             </SectionHeading>
-            <OperatingPillars />
+            <OperatingLoop />
           </div>
         </section>
-        <section className="section">
-          <div className="container faq-grid">
+        <section className="section faq-red-section">
+          <div className="container"><div className="faq-red faq-grid">
             <div>
               <p className="eyebrow">A few things worth knowing</p>
               <h2 className="display-heading">
@@ -254,7 +252,7 @@ export default function Home() {
                 </details>
               ))}
             </div>
-          </div>
+          </div></div>
         </section>
         <ClosingCTA />
       </main>

@@ -83,7 +83,7 @@ export function SiteFooter() {
             </a>
           </div>
         </div>
-        <ReviewBadges footer />
+        <div className="footer-reviews"><ReviewBadges inline /></div>
         <div className="footer-bottom">
           <span>
             © {new Date().getFullYear()} Go Massive. All rights reserved.

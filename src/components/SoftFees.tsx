@@ -26,7 +26,7 @@ const principles = [
 export function SoftFees() {
   return (
     <InView className="fees" threshold={0.3}>
-      <p className="fees-pill">05 / A better kind of partnership</p>
+      <p className="fees-pill">A better kind of partnership</p>
       <h2 className="fees-title">
         SOFT FEES. <span>SHARED UPSIDE.</span>
       </h2>

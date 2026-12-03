@@ -712,3 +712,101 @@
   .pm-label--base { display: none; }
   .pm-x span { font-size: 11px; }
 }
+
+/* ---------- How we operate: the operating loop ---------- */
+.oploop-section { background: var(--paper, #f4f5f6); }
+.oploop { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 72px; align-items: center; margin-top: 56px; }
+.oploop-ring { position: relative; width: 100%; max-width: 480px; aspect-ratio: 1; justify-self: center; }
+.oploop-ring::before { content: ""; position: absolute; inset: 18%; border-radius: 50%; background: radial-gradient(circle, rgba(233, 26, 36, 0.14), transparent 70%); filter: blur(6px); }
+.oploop-ring > svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
+.oploop-track { fill: none; stroke: rgba(7, 9, 10, 0.12); stroke-width: 2; }
+.oploop-inner { fill: none; stroke: rgba(7, 9, 10, 0.12); stroke-width: 1; stroke-dasharray: 3 7; transform-origin: 200px 200px; animation: oploop-turn 60s linear infinite; }
+.oploop-trail { fill: none; stroke: rgba(233, 26, 36, 0.28); stroke-width: 2; transition: stroke-dasharray 0.6s ease; }
+.oploop-arc { fill: none; stroke: #e91a24; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 0 600; stroke-dashoffset: calc(var(--from) * -1); }
+.oploop.is-in:not(.is-held) .oploop-arc { animation: oploop-draw var(--dwell) linear forwards; }
+.oploop-spin { position: absolute; inset: 0; transform: rotate(calc(var(--a) * 60deg)); pointer-events: none; }
+.oploop.is-in:not(.is-held) .oploop-spin { animation: oploop-run var(--dwell) linear forwards; }
+.oploop-spin i { position: absolute; left: 50%; top: 10%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #e91a24; box-shadow: 0 0 0 6px rgba(233, 26, 36, 0.18), 0 0 24px rgba(233, 26, 36, 0.7); }
+.oploop.is-held .oploop-spin i { opacity: 0; }
+.oploop-node { position: absolute; width: 58px; height: 58px; margin: -29px 0 0 -29px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(7, 9, 10, 0.14); background: #fff; color: #596475; cursor: pointer; box-shadow: 0 6px 18px rgba(7, 9, 10, 0.07); transition: transform 0.4s cubic-bezier(.2, .8, .2, 1), background 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s; transform: scale(0.6); opacity: 0; }
+.oploop.is-in .oploop-node { opacity: 1; transform: scale(1); }
+.oploop-node.is-done { color: #e91a24; border-color: rgba(233, 26, 36, 0.35); }
+.oploop-node.is-active { background: #e91a24; border-color: #e91a24; color: #fff; transform: scale(1.18); box-shadow: 0 0 0 8px rgba(233, 26, 36, 0.14), 0 14px 30px rgba(233, 26, 36, 0.35); }
+.oploop-core { position: absolute; inset: 31%; display: grid; place-content: center; justify-items: center; text-align: center; gap: 4px; border-radius: 50%; background: #07090a; color: #fff; box-shadow: 0 24px 60px rgba(7, 9, 10, 0.25); }
+.oploop-core-icon { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 6px; border-radius: 50%; background: rgba(233, 26, 36, 0.16); color: #ff4b55; animation: oploop-pop 0.5s cubic-bezier(.2, .8, .2, 1); }
+.oploop-core b { font-size: clamp(1.05rem, 1.6vw, 1.35rem); letter-spacing: -0.03em; }
+.oploop-core small { font-size: 12px; color: #9aa3ab; max-width: 13ch; line-height: 1.35; }
+
+.oploop-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.oploop-list li { opacity: 0; transform: translateX(24px); transition: opacity 0.6s ease, transform 0.6s cubic-bezier(.2, .8, .2, 1); transition-delay: calc(var(--i) * 70ms); }
+.oploop.is-in .oploop-list li { opacity: 1; transform: none; }
+.oploop-list button { position: relative; overflow: hidden; display: grid; grid-template-columns: 14px 1fr; gap: 18px; align-items: start; width: 100%; padding: 18px 22px; border: 1px solid rgba(7, 9, 10, 0.1); border-radius: 18px; background: #fff; color: inherit; font: inherit; text-align: left; cursor: pointer; transition: background 0.35s, border-color 0.35s, box-shadow 0.35s, transform 0.35s; }
+.oploop-dot { width: 10px; height: 10px; margin-top: 7px; border-radius: 50%; border: 2px solid rgba(7, 9, 10, 0.25); transition: all 0.3s; }
+.oploop-text strong { display: block; font-size: 18px; font-weight: 650; letter-spacing: -0.02em; }
+.oploop-text > span { display: grid; grid-template-rows: 0fr; overflow: hidden; color: #596475; font-size: 14.5px; line-height: 1.6; transition: grid-template-rows 0.45s ease, margin 0.45s ease, opacity 0.3s; opacity: 0; }
+.oploop-list li.is-active .oploop-text > span { grid-template-rows: 1fr; margin-top: 6px; opacity: 1; }
+.oploop-list li.is-active button { background: #07090a; border-color: #07090a; color: #fff; transform: translateX(-6px); box-shadow: 0 18px 40px rgba(7, 9, 10, 0.18); }
+.oploop-list li.is-active .oploop-text > span { color: #b9c0c6; }
+.oploop-list li.is-active .oploop-dot { border-color: #e91a24; background: #e91a24; box-shadow: 0 0 0 5px rgba(233, 26, 36, 0.2); }
+.oploop-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; }
+.oploop-bar i { position: absolute; inset: 0; background: #e91a24; transform: scaleX(0); transform-origin: 0 50%; }
+.oploop.is-in:not(.is-held) li.is-active .oploop-bar i { animation: oploop-bar var(--dwell) linear forwards; }
+.oploop.is-held li.is-active .oploop-bar i { transform: scaleX(1); }
+
+@keyframes oploop-draw { from { stroke-dasharray: 0 600; } to { stroke-dasharray: 100 600; } }
+@keyframes oploop-run { from { transform: rotate(calc(var(--a) * 60deg)); } to { transform: rotate(calc((var(--a) + 1) * 60deg)); } }
+@keyframes oploop-turn { to { transform: rotate(360deg); } }
+@keyframes oploop-pop { from { transform: scale(0.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes oploop-bar { to { transform: scaleX(1); } }
+
+@media (max-width: 960px) {
+  .oploop { grid-template-columns: 1fr; gap: 40px; margin-top: 40px; }
+  .oploop-ring { max-width: 400px; }
+}
+@media (max-width: 600px) {
+  .oploop-ring { max-width: 320px; }
+  .oploop-node { width: 46px; height: 46px; margin: -23px 0 0 -23px; }
+  .oploop-ring .oploop-node svg { width: 17px !important; height: 17px !important; }
+  .oploop-core small { display: none; }
+  .oploop-core-icon { width: 40px; height: 40px; }
+  .oploop-list button { padding: 16px 18px; gap: 14px; }
+  .oploop-list li.is-active button { transform: none; }
+  .oploop-text strong { font-size: 16.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .oploop-inner, .oploop-arc, .oploop-spin, .oploop-bar i, .oploop-core-icon { animation: none !important; }
+  .oploop-list li, .oploop-node { transition: none; }
+}
+
+.oploop-node svg { width: 20px; height: 20px; }
+.oploop-ring .oploop-node svg { width: 20px; height: 20px; }
+.oploop-core-icon svg { width: 26px !important; height: 26px !important; }
+.oploop-text > span > span { min-height: 0; }
+/* ---------- Good questions: red panel ---------- */
+.faq-red.faq-grid { gap: 64px; align-items: start; }
+.faq-red { position: relative; overflow: hidden; padding: 72px 64px; border-radius: 32px; color: #fff;
+  background: radial-gradient(60% 80% at 0% 0%, rgba(255, 255, 255, 0.2), transparent 60%), radial-gradient(50% 70% at 100% 100%, rgba(120, 0, 8, 0.55), transparent 65%), #e91a24; }
+.faq-red::after { content: ""; position: absolute; right: -140px; top: -140px; width: 420px; height: 420px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.18); box-shadow: 0 0 0 60px rgba(255, 255, 255, 0.04), 0 0 0 120px rgba(255, 255, 255, 0.03); pointer-events: none; animation: faq-ring 9s ease-in-out infinite; }
+.faq-red > * { position: relative; z-index: 1; }
+.faq-red .eyebrow { color: rgba(255, 255, 255, 0.82) !important; }
+.faq-red .display-heading, .faq-red .display-heading span { color: #fff !important; }
+.faq-red .display-heading span { -webkit-text-stroke: 0; opacity: 0.92; }
+.faq-red .section-intro { color: rgba(255, 255, 255, 0.85); }
+.faq-red .inline-link { color: #fff !important; text-decoration-color: rgba(255, 255, 255, 0.6); }
+.faq-red .faq-list { display: grid; gap: 12px; }
+.faq-red .faq-list details { border: 1px solid rgba(255, 255, 255, 0.22) !important; border-radius: 18px; background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(6px); transition: background 0.3s, border-color 0.3s; }
+.faq-red .faq-list details:hover { background: rgba(255, 255, 255, 0.16); }
+.faq-red .faq-list details[open] { background: #fff; border-color: #fff !important; color: #07090a; }
+.faq-red .faq-list summary { padding: 22px 24px; cursor: pointer; }
+.faq-red .faq-list summary span { display: grid; place-items: center; flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; background: rgba(255, 255, 255, 0.18); color: #fff; font-size: 22px; line-height: 1; transition: transform 0.3s, background 0.3s, color 0.3s; }
+.faq-red .faq-list details[open] summary span { background: #e91a24; color: #fff; }
+.faq-red .faq-list details > p { padding: 0 24px 24px; color: #3d4652; }
+@keyframes faq-ring { 50% { transform: translate(-30px, 30px) scale(1.06); } }
+@media (max-width: 960px) { .faq-red { padding: 56px 36px; } }
+@media (max-width: 600px) { .faq-red { padding: 40px 18px; border-radius: 24px; } .faq-red .faq-list summary { padding: 18px; } .faq-red .faq-list details > p { padding: 0 18px 20px; } }
+@media (prefers-reduced-motion: reduce) { .faq-red::after { animation: none; } }
+
+/* ---------- Footer: reviews as one line ---------- */
+.footer-reviews { padding-bottom: 22px; }
+.footer-reviews .review-inline { justify-content: flex-start; margin: 0; }
+@media (max-width: 600px) { .footer-reviews .review-inline { justify-content: center; } .footer-reviews .review-inline-item + .review-inline-item { border-left: 0; padding-left: 0; } }
