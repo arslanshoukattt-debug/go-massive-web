@@ -218,8 +218,9 @@
 }
 @keyframes problem-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
-/* Large screens: the panel pins while the page scrolls through the six
- * problems (40vh of scroll each); the red line fills with the scroll. */
+/* The panel pins while the page scrolls through the six problems (40vh of
+ * scroll each); the red line fills with the scroll. Phones pin it just
+ * under the header. */
 .problem-runway { height: 240vh; }
 .problem-track.is-pinned .problem-explorer {
   position: sticky;
@@ -329,6 +330,8 @@
   }
   .problem-tabs::-webkit-scrollbar { display: none; }
   .problem-tabs button { flex: 0 0 auto; max-width: 260px; padding: 12px 16px; font-size: 14px; scroll-snap-align: center; }
+  .problem-track.is-pinned .problem-explorer { top: 80px; }
+  .problem-runway { height: 200vh; }
 }
 @media (max-width: 600px) {
   .home-track-record.trust-v2 { padding-bottom: 64px; }
