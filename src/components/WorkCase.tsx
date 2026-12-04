@@ -44,7 +44,7 @@ export function WorkCase({ study, index = 0, compact = false }: { study: CaseStu
       </div>
       <div className="wk-case-body">
         <p className="wk-case-label">
-          {study.brand && <span className="wk-logo"><Image src={study.brand.logo} alt="" width={64} height={40} /></span>}
+          {study.brand && <span className="wk-logo"><Image src={study.brand.logo} alt="" width={160} height={40} sizes="160px" /></span>}
           {study.label}
         </p>
         <h3>{study.title}</h3>
