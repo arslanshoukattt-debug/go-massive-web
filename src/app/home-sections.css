@@ -810,3 +810,9 @@
 .footer-reviews { padding-bottom: 22px; }
 .footer-reviews .review-inline { justify-content: flex-start; margin: 0; }
 @media (max-width: 600px) { .footer-reviews .review-inline { justify-content: center; } .footer-reviews .review-inline-item + .review-inline-item { border-left: 0; padding-left: 0; } }
+
+/* Channel logos on the service deck cards */
+.sd-channels .sd-logo { display: grid; place-items: center; height: 38px; min-width: 38px; padding: 0 11px; }
+.sd-logo img { display: block; height: 20px; width: auto; }
+.sd-logo--ebay img, .sd-logo--walmart img { height: 18px; }
+.sd-logo--klaviyo img { height: 12px; }

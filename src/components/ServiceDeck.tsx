@@ -15,7 +15,7 @@ const groups = [
     short: "Marketplace",
     icon: ShoppingCart,
     copy: "Amazon account management, listings, content and advertising, handled by one team.",
-    channels: ["Amazon", "Walmart", "TikTok Shop", "eBay"],
+    channels: [["Amazon", "amazon"], ["Walmart", "walmart"], ["TikTok Shop", "tiktok"], ["eBay", "ebay"]],
     href: "/services#amazon-growth",
   },
   {
@@ -24,7 +24,7 @@ const groups = [
     short: "Performance",
     icon: Megaphone,
     copy: "Google and Meta campaigns, with creative testing and budgets based on your margins.",
-    channels: ["Google Ads", "Meta Ads", "Creative"],
+    channels: [["Google Ads", "googleads"], ["Meta Ads", "meta"]],
     href: "/services#performance-marketing",
   },
   {
@@ -33,7 +33,7 @@ const groups = [
     short: "Commerce",
     icon: Store,
     copy: "Shopify stores, email marketing and new marketplaces. We assess the costs and product fit before expanding.",
-    channels: ["Shopify", "Email", "New marketplaces"],
+    channels: [["Shopify", "shopify"], ["Gmail", "gmail"], ["Klaviyo", "klaviyo"]],
     href: "/services#commerce-expansion",
   },
 ];
@@ -183,7 +183,7 @@ export function ServiceDeck() {
               <Visual />
               <footer className="sd-card-foot">
                 <ul className="sd-channels">
-                  {g.channels.map((c) => <li key={c}>{c}</li>)}
+                  {g.channels.map(([name, file]) => <li key={file} className={`sd-logo sd-logo--${file}`}><img src={`/platforms/color/${file}.svg`} alt={name} title={name} /></li>)}
                 </ul>
                 <Link href={g.href} className="sd-card-link" tabIndex={isActive ? undefined : -1}>
                   Explore <ArrowUpRight size={16} />
