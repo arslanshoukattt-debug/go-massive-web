@@ -155,8 +155,7 @@ export default function AboutPage() {
               <div className="ab-bridge" aria-hidden="true">
                 <svg viewBox="0 0 200 60" preserveAspectRatio="none">
                   <path d="M0 50 C 60 0, 140 0, 200 50" className="ab-bridge-path" />
-                  <circle r="5" className="ab-dot"><animateMotion dur="3s" repeatCount="indefinite" path="M0 50 C 60 0, 140 0, 200 50" /></circle>
-                  <circle r="5" className="ab-dot ab-dot--light"><animateMotion dur="3s" begin="1.5s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear" path="M0 50 C 60 0, 140 0, 200 50" /></circle>
+                  <circle r="5" className="ab-dot"><animateMotion dur="6s" repeatCount="indefinite" path="M0 50 C 60 0, 140 0, 200 50" /></circle>
                 </svg>
                 <span>One team</span>
               </div>

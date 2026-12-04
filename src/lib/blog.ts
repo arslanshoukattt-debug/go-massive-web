@@ -20,7 +20,7 @@ export type BlogPost = {
 
 const posts: BlogPost[] = [{
   slug: "shopify-session-measurement-update-september-2026",
-  title: "Shopify changed session measurement. Here’s what to check before changing your ads.",
+  title: "Shopify changed session measurement: check this before changing your ads",
   seoTitle: "Shopify’s 2026 Session Update: What to Check | Go Massive",
   visualHeadline: ["Same orders.", "New baseline."],
   description: "Shopify’s September 2026 analytics update can change session-based metrics. Learn how to separate reporting changes from real trading performance.",

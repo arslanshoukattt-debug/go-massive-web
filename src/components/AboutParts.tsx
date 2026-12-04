@@ -2,36 +2,29 @@
 import { useEffect, useState, type CSSProperties } from "react";
 
 /* The model in one picture: your growth and our success joined by one
- * loop. Soft fees run one way, profit share comes back. Illustrative. */
+ * loop. Soft fees run one way, profit share comes back. Kept deliberately
+ * calm: solid arrows, one slow dot on each path. Illustrative. */
 export function AlignmentVisual() {
+  const top = "M194 134 C 230 66, 290 66, 326 134";
+  const bottom = "M326 286 C 290 354, 230 354, 194 286";
   return (
     <div className="ab-visual" aria-hidden="true">
       <svg viewBox="0 0 520 420">
         <defs>
-          <linearGradient id="ab-glow" x1="0" x2="1">
-            <stop offset="0" stopColor="#e91a24" stopOpacity="0.9" />
-            <stop offset="1" stopColor="#ff6a6f" stopOpacity="0.9" />
-          </linearGradient>
+          <marker id="ab-arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#07090a" /></marker>
+          <marker id="ab-arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#e91a24" /></marker>
         </defs>
-        <path id="ab-top" d="M150 210 C 210 90, 310 90, 370 210" className="ab-path" />
-        <path id="ab-bottom" d="M370 210 C 310 330, 210 330, 150 210" className="ab-path ab-path--red" />
-        {[0, 1, 2].map((i) => (
-          <circle key={`t${i}`} r="5" className="ab-dot ab-dot--light">
-            <animateMotion dur="3.6s" begin={`${i * 1.2}s`} repeatCount="indefinite" path="M150 210 C 210 90, 310 90, 370 210" />
-          </circle>
-        ))}
-        {[0, 1, 2].map((i) => (
-          <circle key={`b${i}`} r="5" className="ab-dot">
-            <animateMotion dur="3.6s" begin={`${i * 1.2 + 0.6}s`} repeatCount="indefinite" path="M370 210 C 310 330, 210 330, 150 210" />
-          </circle>
-        ))}
-        <g className="ab-orb ab-orb--brand"><circle cx="150" cy="210" r="78" /><circle cx="150" cy="210" r="98" className="ab-halo" /></g>
-        <g className="ab-orb ab-orb--us"><circle cx="370" cy="210" r="78" /><circle cx="370" cy="210" r="98" className="ab-halo" /></g>
+        <path d={top} className="ab-path" markerEnd="url(#ab-arrow-dark)" />
+        <path d={bottom} className="ab-path ab-path--red" markerEnd="url(#ab-arrow-red)" />
+        <circle r="6" className="ab-dot ab-dot--light"><animateMotion dur="6s" repeatCount="indefinite" path={top} /></circle>
+        <circle r="6" className="ab-dot"><animateMotion dur="6s" begin="3s" repeatCount="indefinite" path={bottom} /></circle>
+        <g className="ab-orb ab-orb--brand"><circle cx="150" cy="210" r="82" /></g>
+        <g className="ab-orb ab-orb--us"><circle cx="370" cy="210" r="82" /></g>
       </svg>
       <span className="ab-orb-label" style={{ left: "28.8%", top: "50%" }}><small>Your brand</small>Growth</span>
       <span className="ab-orb-label ab-orb-label--us" style={{ left: "71.2%", top: "50%" }}><small>Go Massive</small>Success</span>
-      <span className="ab-flow" style={{ left: "50%", top: "17%" }}>Soft fees keep the work moving</span>
-      <span className="ab-flow ab-flow--red" style={{ left: "50%", top: "83%" }}>Profit share keeps us invested</span>
+      <span className="ab-flow" style={{ left: "50%", top: "14%" }}>Soft fees keep the work moving</span>
+      <span className="ab-flow ab-flow--red" style={{ left: "50%", top: "86%" }}>Profit share keeps us invested</span>
     </div>
   );
 }
