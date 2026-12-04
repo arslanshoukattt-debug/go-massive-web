@@ -1,8 +1,7 @@
 import Image from "next/image";
 
 /* Real products from brands on the logo wall, shown with the brand name only.
- * Deliberately carries no results: growth figures stay anonymous in the
- * case studies and are never placed next to a named brand. */
+ * Carries no results itself; figures live in the case studies. */
 /* Order matters: the rail loops, so no brand sits next to itself,
  * including across the seam from the last card back to the first. */
 const work = [

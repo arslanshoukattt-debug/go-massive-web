@@ -63,7 +63,7 @@ export default function CaseStudiesPage() {
                   <Link key={study.slug} href={`/case-studies/${study.slug}`} style={{ "--i": i } as CSSProperties}>
                     <strong><StatCounter value={study.metrics[0].value} /></strong>
                     <span>{study.metrics[0].label}</span>
-                    <small>{study.category}</small>
+                    <small>{study.brand?.name ?? study.category}</small>
                     <ArrowUpRight size={16} aria-hidden="true" />
                   </Link>
                 ))}
@@ -83,8 +83,8 @@ export default function CaseStudiesPage() {
             </div>
             <CaseStudyExplorer />
             <p className="wk-note">
-              Client identities and underlying account data remain confidential.
-              Results describe individual engagements.
+              Brands are named with their agreement. Where a brand is not named,
+              its identity stays confidential. Results describe individual engagements.
             </p>
           </div>
         </section>

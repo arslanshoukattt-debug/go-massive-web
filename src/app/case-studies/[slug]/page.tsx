@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
@@ -10,7 +9,7 @@ import { ClosingCTA } from "../../../components/Editorial";
 import { InView } from "../../../components/InView";
 import { StatCounter } from "../../../components/StatCounter";
 import { PageReveal } from "../../../components/PageReveal";
-import { WorkCase, caseImage } from "../../../components/WorkCase";
+import { WorkCase, CaseMedia } from "../../../components/WorkCase";
 import { caseStudies, getCaseStudy } from "../../../lib/case-studies";
 import { breadcrumbJsonLd, pageMetadata } from "../../../lib/seo";
 
@@ -66,12 +65,12 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
               <Link href="/case-studies" className="cs-back"><ArrowLeft size={16} /> All case studies</Link>
               <div className="cs-hero-grid">
                 <div>
-                  <p className="svx-label"><span className="svx-dot" />{study.category} · {study.marketplace}</p>
+                  <p className="svx-label"><span className="svx-dot" />{study.brand ? `${study.brand.name} · ` : ""}{study.category} · {study.marketplace}</p>
                   <h1>{study.title}</h1>
                   <p className="svx-lead">{study.summary}</p>
                 </div>
                 <div className="cs-hero-media">
-                  <Image src={caseImage(study)} alt="" fill priority sizes="(max-width: 1100px) 100vw, 40vw" />
+                  <CaseMedia study={study} priority sizes="(max-width: 1100px) 100vw, 40vw" />
                 </div>
               </div>
               <InView className="cs-metrics" threshold={0.2}>
@@ -101,7 +100,11 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
                 </div>
               ))}
             </dl>
-            <p className="wk-note">Client identity and underlying account data remain confidential.</p>
+            <p className="wk-note">
+              {study.brand
+                ? `Shared with ${study.brand.name}’s agreement. Underlying account data remains confidential.`
+                : "Client identity and underlying account data remain confidential."}
+            </p>
           </div>
         </section>
 

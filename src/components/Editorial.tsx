@@ -1,6 +1,7 @@
 import { Reveal } from "./Reveal";
 import { StatCounter } from "./StatCounter";
 import Image from "next/image";
+import { CaseMedia } from "./WorkCase";
 import Link from "next/link";
 import { ArrowUpRight, Check, Mail } from "lucide-react";
 import type { ReactNode } from "react";
@@ -80,18 +81,10 @@ export function CaseCard({
   study: CaseStudy;
   index?: number;
 }) {
-  const image =
-    study.category === "Outdoor and leisure"
-      ? "/images/outdoor-editorial.webp"
-      : study.category === "Food and beverage"
-        ? "/images/food-editorial.webp"
-        : study.category === "Home and furniture"
-          ? "/images/furniture-editorial.webp"
-          : "/images/commerce-editorial.webp";
   return (
     <Link href={`/case-studies/${study.slug}`} className="case-card">
       <div className={`case-image case-image--${index % 3}`}>
-        <Image src={image} alt="" fill sizes="(max-width: 700px) 100vw, 50vw" />
+        <CaseMedia study={study} sizes="(max-width: 700px) 100vw, 50vw" />
         <span className="case-category">{study.category}</span>
         <span className="case-arrow">
           <ArrowUpRight size={24} />

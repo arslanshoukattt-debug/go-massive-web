@@ -35,7 +35,7 @@ const blocks = (items: [string, string][]) =>
   items.map(([title, copy]) => ({ title, copy }));
 const questions = (items: [string, string][]) =>
   items.map(([question, answer]) => ({ question, answer }));
-const outdoor = "outdoor-leisure-marketplace-growth";
+const outdoor = "wellnesse-amazon-growth";
 const content: Record<string, ServiceInput> = {
   "amazon-account-management": {
     title: "YOUR AMAZON BUSINESS.",

@@ -3,6 +3,10 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   async redirects() {
     return [{
+      source: "/case-studies/outdoor-leisure-marketplace-growth",
+      destination: "/case-studies/wellnesse-amazon-growth",
+      permanent: true,
+    }, {
       source: "/:path*",
       has: [{ type: "host", value: "go-massive-web.vercel.app" }],
       destination: "https://www.go-massive.com/:path*",

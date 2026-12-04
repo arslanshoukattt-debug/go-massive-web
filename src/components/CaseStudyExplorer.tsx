@@ -4,13 +4,8 @@ import { useState } from "react";
 import { caseStudies } from "../lib/case-studies";
 import { WorkCase } from "./WorkCase";
 
-const categories = [
-  "All work",
-  "Outdoor and leisure",
-  "Food and beverage",
-  "Consumer goods",
-  "Home and furniture",
-];
+const categories = ["All work", ...Array.from(new Set(caseStudies.map((s) => s.category)))];
+const industries = categories.length - 1;
 
 export function CaseStudyExplorer() {
   const [category, setCategory] = useState("All work");
@@ -27,7 +22,7 @@ export function CaseStudyExplorer() {
       </div>
       <p className="wk-count" role="status">
         {studies.length} {studies.length === 1 ? "engagement" : "engagements"}
-        {category !== "All work" ? ` in ${category.toLowerCase()}` : " across four industries"}
+        {category !== "All work" ? ` in ${category.toLowerCase()}` : ` across ${industries} industries`}
       </p>
       <div className="wk-list" key={category}>
         {studies.map((study, i) => <WorkCase key={study.slug} study={study} index={i} />)}
