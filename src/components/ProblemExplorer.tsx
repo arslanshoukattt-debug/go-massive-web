@@ -54,35 +54,94 @@ const problems: { title: string; copy: string; fix: string; href: string; visual
   },
 ];
 
+/* On a large screen the panel pins in place and the page scroll moves it
+ * through the six problems. Phones, short windows and reduced motion keep
+ * the tap-through version that advances on its own. */
+const SCROLL_MODE = "(min-width: 961px) and (min-height: 680px) and (prefers-reduced-motion: no-preference)";
+
 export function ProblemExplorer() {
   const [active, setActive] = useState(0);
   const [auto, setAuto] = useState(false);
+  const [pinned, setPinned] = useState(false);
+  const track = useRef<HTMLDivElement>(null);
   const root = useRef<HTMLDivElement>(null);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const p = problems[active];
 
-  // Start cycling only once the panel is on screen, and never under reduced motion.
+  useEffect(() => {
+    const mq = window.matchMedia(SCROLL_MODE);
+    const sync = () => setPinned(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
+  // Where the track sits, and how far the page has scrolled through it (0 to 1).
+  const measure = () => {
+    const t = track.current, r = root.current;
+    if (!t || !r) return null;
+    const top = parseFloat(getComputedStyle(r).top) || 0;
+    const rect = t.getBoundingClientRect();
+    const run = rect.height - r.offsetHeight;
+    return { top, rect, run, progress: Math.min(1, Math.max(0, (top - rect.top) / Math.max(run, 1))) };
+  };
+
+  // Scroll-driven: pick the problem from the scroll position.
+  useEffect(() => {
+    if (!pinned) return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const m = measure();
+      if (!m) return;
+      const pos = m.progress * problems.length;
+      const i = Math.min(problems.length - 1, Math.floor(pos));
+      root.current?.style.setProperty("--sp", String(Math.min(1, pos - i)));
+      setActive(i);
+    };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, [pinned]);
+
+  // Otherwise start cycling once the panel is on screen, and never under reduced motion.
   useEffect(() => {
     const el = root.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (pinned || !el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const io = new IntersectionObserver(([e]) => {
       if (e.isIntersecting) { setAuto(true); io.disconnect(); }
     }, { threshold: 0.35 });
     io.observe(el);
     return () => io.disconnect();
-  }, []);
+  }, [pinned]);
 
   const choose = (i: number, focus = false) => {
     const next = (i + problems.length) % problems.length;
+    if (focus) tabs.current[next]?.focus({ preventScroll: pinned });
+    if (pinned) {
+      // Scroll to the middle of that problem's stretch of the track.
+      const m = measure();
+      if (m) {
+        const y = window.scrollY + m.rect.top - m.top + ((next + 0.5) / problems.length) * m.run;
+        window.scrollTo({ top: y, behavior: "smooth" });
+      }
+      return;
+    }
     setActive(next);
     setAuto(false);
-    if (focus) tabs.current[next]?.focus();
     // Keep the chosen chip visible in the phone strip.
     tabs.current[next]?.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
   };
 
   return (
-    <div ref={root} className={`problem-explorer${auto ? " is-auto" : ""}`}>
+    <div ref={track} className={`problem-track${pinned ? " is-pinned" : ""}`}>
+    <div ref={root} className={`problem-explorer${auto && !pinned ? " is-auto" : ""}`}>
       <div className="problem-tabs" role="tablist" aria-label="Six reasons growth stalls">
         {problems.map((x, i) => (
           <button
@@ -102,7 +161,9 @@ export function ProblemExplorer() {
           >
             <span className="problem-tab-num">0{i + 1}</span>
             <span className="problem-tab-title">{x.title}</span>
-            {i === active && auto ? (
+            {i === active && pinned ? (
+              <span className="problem-tab-progress is-scroll" aria-hidden="true" />
+            ) : i === active && auto ? (
               <span className="problem-tab-progress" aria-hidden="true" onAnimationEnd={() => setActive((a) => (a + 1) % problems.length)} />
             ) : null}
           </button>
@@ -124,6 +185,8 @@ export function ProblemExplorer() {
           </Link>
         </div>
       </div>
+    </div>
+    {pinned && <div className="problem-runway" aria-hidden="true" />}
     </div>
   );
 }
