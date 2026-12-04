@@ -1,5 +1,7 @@
 export type CaseStudy = {
   slug: string;
+  /* Named only where the client agreed; otherwise the case stays anonymous. */
+  brand?: { name: string; logo: string; images: string[]; tint: string };
   label: string;
   category: string;
   marketplace: string;
@@ -23,13 +25,14 @@ export const agencyStats = [
 
 export const caseStudies: CaseStudy[] = [
   {
-    slug: "outdoor-leisure-marketplace-growth",
-    label: "Established Outdoor & Leisure Brand",
-    category: "Outdoor and leisure",
+    slug: "wellnesse-amazon-growth",
+    brand: { name: "Wellnesse", logo: "/logos/welnesse.png", images: ["/work/wn-whitening.webp", "/work/wn-strawberry.webp"], tint: "#3fa58c" },
+    label: "Wellnesse",
+    category: "Health and wellness",
     marketplace: "Amazon",
     businessStage: "Established brand with a mature direct-to-consumer channel",
     scope: "Amazon advertising, listing and content optimisation, account management",
-    title: "How an established outdoor brand grew marketplace revenue 2.4x in six months.",
+    title: "How Wellnesse grew Amazon revenue 2.4x in six months.",
     summary: "A stronger Amazon presence, clearer demand separation, and a campaign structure built around commercial intent.",
     metrics: [
       { value: "2.4x", label: "Marketplace revenue" },
@@ -38,7 +41,7 @@ export const caseStudies: CaseStudy[] = [
       { value: "6 months", label: "Time to result" },
     ],
     challenge: [
-      "The marketplace channel carried products without carrying the brand: listings existed, but the content, imagery, and storefront did not give shoppers a reason to choose it.",
+      "Oral care on Amazon is crowded with household names. The listings existed, but the content, imagery, and storefront did not give shoppers a reason to switch to a natural alternative.",
       "Advertising had accumulated rather than been designed. Branded and non-branded demand were mixed together, so spend was active but undirected.",
       "The team could not see which products deserved investment, which terms were introducing new customers, or whether performance was simply existing brand demand finding its way to Amazon.",
     ],
@@ -53,16 +56,17 @@ export const caseStudies: CaseStudy[] = [
       "Redirecting spend toward genuine acquisition cut total advertising cost of sale by 42% while non-branded sales grew 180%.",
       "Overall marketplace revenue reached 2.4x its starting level over six months.",
     ],
-    takeaway: "A strong brand does not transfer to a marketplace by itself. It has to be rebuilt there on purpose—and advertising can only be steered once it has a structure worth steering.",
+    takeaway: "A strong direct-to-consumer brand does not transfer to a marketplace by itself. It has to be rebuilt there on purpose—and advertising can only be steered once it has a structure worth steering.",
   },
   {
     slug: "outdoor-leisure-product-launch",
-    label: "Growing Outdoor & Leisure Brand",
+    brand: { name: "Bigfoot Bushcraft", logo: "/logos/bigfoot-bushcraft.png", images: ["/work/bb-fireplug.webp"], tint: "#6f8a3c" },
+    label: "Bigfoot Bushcraft",
     category: "Outdoor and leisure",
     marketplace: "Amazon",
     businessStage: "New marketplace entry",
     scope: "Launch strategy, advertising, listing and content development",
-    title: "How a new outdoor product grew sales 300% in its first season.",
+    title: "How a new Bigfoot Bushcraft product grew sales 300% in its first season.",
     summary: "A launch strategy built to learn quickly, establish conversion signals, and make the most of one selling window.",
     metrics: [
       { value: "+300%", label: "Sales growth across the first season" },
@@ -70,7 +74,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     challenge: [
       "There was no sales history, review base, conversion data, or proven marketplace search behaviour to build from.",
-      "The product was seasonal, so the learning period and selling period were the same. Every slow decision cost part of the only window available.",
+      "Outdoor and bushcraft demand is seasonal, so the learning period and selling period were the same. Every slow decision cost part of the only window available.",
       "Early advertising needed to build information as well as sales, without allowing the launch phase to become permanent.",
     ],
     execution: [
@@ -120,47 +124,49 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "consumer-goods-catalogue-structure",
-    label: "Established Consumer Goods Business",
+    brand: { name: "Hot Star Honey", logo: "/logos/hot-star-honey.png", images: ["/work/hs-chipotle.webp", "/work/hs-scotch.webp"], tint: "#e3a019" },
+    label: "Hot Star Honey",
     category: "Consumer goods",
-    marketplace: "Multiple European marketplaces",
-    businessStage: "Established manufacturer with a broad, multi-variant range",
-    scope: "Catalogue structure, advertising, listing optimisation, multi-market management",
-    title: "How a consumer-goods business grew marketplace sales 700% by fixing catalogue structure.",
-    summary: "Consolidating fragmented product signals so inventory, reviews, and advertising could start compounding instead of competing.",
+    marketplace: "Amazon",
+    businessStage: "Established brand with a growing range of flavours, sizes and gift sets",
+    scope: "Catalogue structure, advertising, listing optimisation, account management",
+    title: "How Hot Star Honey grew marketplace sales 700% by fixing catalogue structure.",
+    summary: "Consolidating fragmented product signals so flavours, gift sets, reviews, and advertising could start compounding instead of competing.",
     metrics: [
       { value: "+700%", label: "Marketplace sales" },
       { value: "5 months", label: "Time to result" },
     ],
     challenge: [
-      "A broad multi-variant range had become thousands of separate marketplace listings, fragmenting reviews, sales history, ranking signals, and ad data.",
-      "Stockouts repeatedly reset individual listing momentum, while spend was spread too thinly across variants to create useful optimisation data.",
-      "The same structural weakness multiplied across several European marketplaces, each with its own listings, content, search terms, and budget logic.",
+      "A growing range of flavours, sizes and gift sets had become a scatter of separate listings, fragmenting reviews, sales history, ranking signals, and ad data.",
+      "Stockouts on individual flavours repeatedly reset listing momentum, while spend was spread too thinly across variants to create useful optimisation data.",
+      "Single jars and gift sets competed for the same searches instead of supporting each other, so the range never built a single strong presence.",
     ],
     execution: [
       "Rebuilt parent-child catalogue structure so related variants could consolidate their sales history, reviews, and ranking signals.",
       "Re-pointed advertising toward consolidated listings so budget accumulated where it could be optimised.",
       "Prioritised the product lines that carried the business rather than spreading investment evenly across the full range.",
-      "Separated local-market work from repeatable work to make multi-market management more controlled.",
+      "Gave gift sets and single jars distinct jobs, so each captured its own occasions rather than splitting the same demand.",
       "Aligned advertising to inventory position so spend followed products that could actually be supplied.",
     ],
     result: [
       "Marketplace sales grew 700% in five months.",
       "The rebuilt catalogue reduced the commercial cost of stockouts: a gap in one variant no longer erased the standing of the broader product family.",
     ],
-    takeaway: "On a large multi-variant catalogue, structure decides the ceiling before advertising gets a say. Get it right and the same products, supply constraints, and spend can produce a completely different result.",
+    takeaway: "On a multi-variant range, structure decides the ceiling before advertising gets a say. Get it right and the same products, supply constraints, and spend can produce a completely different result.",
   },
   {
     slug: "home-furniture-marketplace-rebuild",
-    label: "Established Home & Furniture Brand",
+    brand: { name: "Hallowood Furniture", logo: "/logos/hallowood.png", images: ["/work/hw-aston.webp", "/work/hw-dudley.webp"], tint: "#b07a45" },
+    label: "Hallowood Furniture",
     category: "Home and furniture",
     marketplace: "Amazon",
     businessStage: "Established manufacturer and retailer with substantial off-marketplace volume",
     scope: "Listing creation, imagery, copy, A+ content, design, PPC structure, account management",
-    title: "How a furniture brand grew monthly sales more than 4x by rebuilding its marketplace presence.",
+    title: "How Hallowood Furniture grew monthly sales more than 4x by rebuilding its marketplace presence.",
     summary: "Turning a scattered collection of listings into a connected, conversion-ready marketplace catalogue.",
     metrics: [{ value: "4x+", label: "Monthly sales following a marketplace rebuild" }],
     challenge: [
-      "Listings had accumulated without a shared visual language, consistent copy, or a structure that connected products into coherent ranges.",
+      "From office desks to occasional tables, listings had accumulated without a shared visual language, consistent copy, or a structure that connected products into coherent ranges.",
       "For a considered furniture purchase, weak imagery and disconnected listings removed products from consideration before advertising could make a difference.",
       "Spend was being sent to pages that were not equipped to convert it, making a merchandising constraint look like an advertising-efficiency problem.",
     ],

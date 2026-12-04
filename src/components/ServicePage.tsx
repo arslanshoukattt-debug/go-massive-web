@@ -1,15 +1,21 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Check, Plus } from "lucide-react";
+import type { CSSProperties } from "react";
+import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
-import { ClosingCTA, SectionHeading, StatsBand } from "./Editorial";
-import { Reveal } from "./Reveal";
+import { ClosingCTA } from "./Editorial";
+import { InView } from "./InView";
+import { StatCounter } from "./StatCounter";
+import { ReviewBadges } from "./ReviewBadges";
+import { ServiceSteps } from "./ServiceSteps";
+import { SoftFees } from "./SoftFees";
+import { PageReveal } from "./PageReveal";
 import { serviceArt } from "../lib/service-art";
 import { ServiceArtwork } from "./ServiceArtwork";
 import { ServiceVisual } from "./ServiceVisual";
 import { breadcrumbJsonLd, serviceJsonLd } from "../lib/seo";
 import { services, type ServiceContent } from "../lib/services";
-import { caseStudies } from "../lib/case-studies";
+import { caseStudies, agencyStats } from "../lib/case-studies";
 
 export function ServicePage({ service }: { service: ServiceContent }) {
   const path = `/services/${service.slug}`;
@@ -29,8 +35,9 @@ export function ServicePage({ service }: { service: ServiceContent }) {
     },
   ];
   return (
-    <div className="service-page site-shell">
+    <div className="svx-page site-shell">
       <SiteHeader />
+      <PageReveal />
       <main id="main">
         <script
           type="application/ld+json"
@@ -49,272 +56,235 @@ export function ServicePage({ service }: { service: ServiceContent }) {
             ]),
           }}
         />
-        <section className="sp-hero">
-          <div className="container">
-            <nav className="sp-breadcrumb" aria-label="Breadcrumb">
-              <Link href="/">Home</Link>
-              <span>/</span>
-              <Link href="/services">Services</Link>
-              <span>/</span>
-              <span aria-current="page">{service.name}</span>
-            </nav>
-            <div className="sp-hero-grid">
-              <div className="sp-hero-copy">
-                <p className="eyebrow">
-                  <span className="signal-dot" />
-                  {service.name}
-                </p>
-                <h1>
-                  {service.title}
-                  <br />
-                  <span>{service.accent}</span>
-                </h1>
-                <p className="sp-lead">{service.description}</p>
-                <ul className="sp-benefits">
-                  {service.outcomes.map((outcome) => (
-                    <li key={outcome}>
-                      <Check size={17} />
-                      {outcome}
-                    </li>
-                  ))}
-                </ul>
-                <div className="hero-actions">
-                  <Link
-                    href="/growth-audit"
-                    className="gm-button gm-button--red"
-                  >
-                    Get your growth plan <ArrowUpRight size={18} />
-                  </Link>
-                  <a href="#scope" className="quiet-link">
-                    Explore the service <ArrowRight size={17} />
-                  </a>
+        <section className="svx-hero">
+          <div className="svx-hero-panel">
+            <div className="svx-hero-bg" aria-hidden="true">
+              <div className="svx-rings"><span /><span /><span /></div>
+            </div>
+            <div className="container">
+              <nav className="svx-breadcrumb" aria-label="Breadcrumb">
+                <Link href="/">Home</Link>
+                <span>/</span>
+                <Link href="/services">Services</Link>
+                <span>/</span>
+                <span aria-current="page">{service.name}</span>
+              </nav>
+              <div className="svx-hero-grid">
+                <div className="svx-hero-copy">
+                  <p className="svx-label"><span className="svx-dot" />{service.groupName} · {service.name}</p>
+                  <h1>
+                    {service.title}
+                    <br />
+                    <span>{service.accent}</span>
+                  </h1>
+                  <p className="svx-lead">{service.description}</p>
+                  <ul className="svx-outcomes">
+                    {service.outcomes.map((outcome, i) => (
+                      <li key={outcome} style={{ "--i": i } as CSSProperties}>
+                        <Check size={15} />
+                        {outcome}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="svx-actions">
+                    <Link href="/growth-audit" className="gm-button gm-button--red">
+                      Get your growth plan <ArrowUpRight size={18} />
+                    </Link>
+                    <a href="#scope" className="svx-quiet">
+                      Explore the service <ArrowRight size={17} />
+                    </a>
+                  </div>
+                  <ReviewBadges inline />
                 </div>
-                <p className="sp-model-note">
-                  SOFT FEES. SHARED UPSIDE. CLEAR OWNERSHIP.
-                </p>
+                <div className="svx-hero-art">
+                  <ServiceVisual service={service} />
+                  <p className="svx-hero-note">SOFT FEES. SHARED UPSIDE. CLEAR OWNERSHIP.</p>
+                </div>
               </div>
-              <ServiceVisual service={service} />
             </div>
           </div>
         </section>
-        <div className="sp-trust">
+
+        <section className="trust-v2 svx-trust" aria-labelledby="svx-trust-title">
           <div className="container">
-            <p>
-              THE EXPERIENCE
-              <br />
-              <strong>BEHIND THE EXECUTION.</strong>
-            </p>
-            <StatsBand />
+            <div className="trust-v2-head" data-reveal>
+              <p className="section-label">Track record</p>
+              <h2 id="svx-trust-title">THE EXPERIENCE <span>BEHIND THE EXECUTION.</span></h2>
+            </div>
+            <InView className="trust-v2-stats" threshold={0.35}>
+              {agencyStats.map((stat, i) => (
+                <div key={stat.label} className="trust-v2-stat" style={{ "--d": `${i * 0.15}s` } as CSSProperties}>
+                  <strong><StatCounter value={stat.value} /></strong>
+                  <span className="trust-v2-line" aria-hidden="true" />
+                  <span className="trust-v2-label">{stat.label}</span>
+                </div>
+              ))}
+            </InView>
+            <nav className="svx-nav" aria-label="On this page" data-reveal>
+              <a href="#scope">What we do</a>
+              <a href="#approach">How we work</a>
+              <a href={proof ? "#service-results" : "#service-fit"}>
+                {proof ? "Relevant results" : "Who it is for"}
+              </a>
+              <a href="#service-faq">Your questions</a>
+            </nav>
           </div>
-        </div>
-        <nav className="sp-section-nav container" aria-label="On this page">
-          <a href="#scope">What we do</a>
-          <a href="#approach">How we work</a>
-          <a href={proof ? "#service-results" : "#service-fit"}>
-            {proof ? "Relevant results" : "Who it is for"}
-          </a>
-          <a href="#service-faq">Your questions</a>
-        </nav>
-        <section id="scope" className="section sp-scope-section">
+        </section>
+
+        <section id="scope" className="section svx-scope">
           <div className="container">
-            <SectionHeading
-              label={`Built for ${service.name}`}
-              title={<>{service.problem}</>}
-            >
+            <div className="svx-head" data-reveal>
+              <div>
+                <p className="section-label">Built for {service.name}</p>
+                <h2>{service.problem}</h2>
+              </div>
               <p>{service.problemCopy}</p>
-            </SectionHeading>
-            <Reveal className="sp-scope-grid">
-              {service.scope.map((item, i) => {
-                return (
-                  <article key={item.title}>
-                    <div className="sp-card-top">
-                      <span>0{i + 1}</span>
-                    </div>
-                    <h3>{item.title}</h3>
-                    <p>{item.copy}</p>
-                  </article>
-                );
-              })}
-            </Reveal>
-            <p className="sp-scope-note">
+            </div>
+            <InView className="svx-scope-grid" threshold={0.15}>
+              {service.scope.map((item, i) => (
+                <article key={item.title} style={{ "--i": i } as CSSProperties}>
+                  <span className="svx-card-num">0{i + 1}</span>
+                  <h3>{item.title}</h3>
+                  <p>{item.copy}</p>
+                  <span className="svx-card-line" aria-hidden="true" />
+                </article>
+              ))}
+            </InView>
+            <p className="svx-scope-note" data-reveal>
               Deliverables, responsibilities and fees are agreed before work
               starts.
             </p>
           </div>
         </section>
-        <section id="approach" className="section sp-approach">
+
+        <section id="approach" className="section pm-section">
           <div className="container">
-            <SectionHeading
-              label="The way forward"
-              title={
-                <>
-                  {art.process}
-                  <br />
-                  <span>{art.processAccent}</span>
-                </>
-              }
-            >
-              <p>
-                We review the setup, agree the priorities and measure the work
-                against your business goals.
-              </p>
-            </SectionHeading>
-            <div className="sp-method-layout sp-method-layout--steps">
-              <Reveal className="sp-process">
-                {service.steps.map((step, i) => (
-                  <article key={step.title}>
-                    <div>
-                      <span>0{i + 1}</span>
-                      <ArrowRight size={23} />
-                    </div>
-                    <h3>{step.title}</h3>
-                    <p>{step.copy}</p>
-                  </article>
-                ))}
-              </Reveal>
-            </div>
+            <div data-reveal><ServiceSteps
+              name={service.name}
+              title={<>{art.process}<br /><span>{art.processAccent}</span></>}
+              steps={service.steps}
+            /></div>
           </div>
         </section>
+
         {proof && (
-          <section
-            id="service-results"
-            className="section section-navy sp-results"
-          >
-            <div className="container sp-proof-grid">
-              <div className="sp-proof-art sp-proof-art--ledger">
-                <div>
+          <section id="service-results" className="section svx-proof-section">
+            <div className="container">
+              <InView className="svx-proof" threshold={0.3}><div className="svx-proof-in" data-reveal>
+                <div className="svx-proof-metric">
                   <span>{proof.category} / {proof.marketplace}</span>
-                  <strong>{proof.metrics[0].value}</strong>
+                  <strong><StatCounter value={proof.metrics[0].value} /></strong>
                   <p>{proof.metrics[0].label}</p>
-                  <p className="proof-scope">{proof.scope}</p>
+                  <small>{proof.scope}</small>
                 </div>
-              </div>
-              <div>
-                <p className="eyebrow">A relevant Go Massive engagement</p>
-                <h2>{proof.title}</h2>
-                <p className="sp-proof-summary">{proof.summary}</p>
-                <div className="sp-proof-metrics">
-                  {proof.metrics.slice(1, 3).map((metric) => (
-                    <div key={metric.label}>
-                      <strong>{metric.value}</strong>
-                      <span>{metric.label}</span>
-                    </div>
-                  ))}
+                <div className="svx-proof-copy">
+                  <p className="section-label">A relevant Go Massive engagement</p>
+                  <h2>{proof.title}</h2>
+                  <p>{proof.summary}</p>
+                  <div className="svx-proof-metrics">
+                    {proof.metrics.slice(1, 3).map((metric) => (
+                      <div key={metric.label}>
+                        <strong><StatCounter value={metric.value} /></strong>
+                        <span>{metric.label}</span>
+                      </div>
+                    ))}
+                  </div>
+                  <p className="svx-proof-context">
+                    Results reflect the combined scope of this engagement. Read
+                    the case for the work and context behind them.
+                  </p>
+                  <Link href={`/case-studies/${proof.slug}`} className="gm-button gm-button--red">
+                    Read the full case <ArrowUpRight size={17} />
+                  </Link>
                 </div>
-                <p className="sp-proof-context">
-                  Results reflect the combined scope of this engagement. Read
-                  the case for the work and context behind them.
-                </p>
-                <Link
-                  href={`/case-studies/${proof.slug}`}
-                  className="gm-button gm-button--light"
-                >
-                  Read the full case <ArrowUpRight size={17} />
-                </Link>
-              </div>
+              </div></InView>
             </div>
           </section>
         )}
-        <section id="service-fit" className="section">
-          <div className="container sp-fit-grid">
-            <div>
-              <p className="eyebrow">Is this your next move?</p>
-              <h2 className="display-heading">
+
+        <section id="service-fit" className="section svx-fit">
+          <div className="container svx-fit-grid">
+            <div data-reveal>
+              <p className="section-label">Is this your next move?</p>
+              <h2 className="svx-h2">
                 THE RIGHT WORK.
                 <br />
                 <span>AT THE RIGHT STAGE.</span>
               </h2>
-              <p className="section-intro">
+              <p className="svx-intro">
                 Start with the constraint that matters. Connect adjacent
                 services when there is a clear reason to do more.
               </p>
             </div>
-            <div className="sp-audiences">
+            <InView className="svx-fit-list" threshold={0.3}>
               {service.audience.map((audience, i) => (
-                <div key={audience}>
-                  <span>0{i + 1}</span>
+                <div key={audience} style={{ "--i": i } as CSSProperties}>
+                  <span className="svx-fit-check"><Check size={18} /></span>
                   <h3>{audience}</h3>
-                  <Check size={20} />
                 </div>
               ))}
-            </div>
+            </InView>
           </div>
         </section>
-        <section className="sp-alignment">
+
+        <section className="section fees-section">
           <div className="container">
-            <div>
-              <p className="eyebrow">A different commercial relationship</p>
-              <h2>
-                SOFT FEES.
-                <br />
-                <span>WE GROW WHEN YOU DO.</span>
-              </h2>
-              <p>
-                Modest operating fees support the work. Profit share connects
-                our upside to your profitable growth, with the baseline and
-                terms agreed together.
-              </p>
-            </div>
-            <Link href="/growth-audit" className="gm-button gm-button--dark">
-              Let’s find the fit <ArrowUpRight size={18} />
-            </Link>
+            <div data-reveal><SoftFees /></div>
           </div>
         </section>
-        <section id="service-faq" className="section section-tint">
-          <div className="container faq-grid">
-            <div>
-              <p className="eyebrow">{service.name} / FAQs</p>
-              <h2 className="display-heading">
-                CLEAR ANSWERS.
-                <br />
-                <span>BEFORE WE START.</span>
-              </h2>
-              <p className="section-intro">
-                The details matter. Here is what to know before we discuss your
-                scope.
-              </p>
-            </div>
-            <div className="faq-list">
-              {faqs.map((faq) => (
-                <details key={faq.question}>
-                  <summary>
-                    {faq.question}
-                    <Plus size={19} />
-                  </summary>
-                  <p>{faq.answer}</p>
-                </details>
-              ))}
-            </div>
-          </div>
-        </section>
-        <section className="section">
+
+        <section id="service-faq" className="section faq-red-section">
           <div className="container">
-            <SectionHeading
-              label="Related services"
-              title={
-                <>
-                  THE NEXT STEP.
+            <div className="faq-red faq-grid" data-reveal>
+              <div>
+                <p className="eyebrow">{service.name} / FAQs</p>
+                <h2 className="display-heading">
+                  CLEAR ANSWERS.
                   <br />
-                  <span>WHEN YOU NEED IT.</span>
-                </>
-              }
-            >
+                  <span>BEFORE WE START.</span>
+                </h2>
+                <p className="section-intro">
+                  The details matter. Here is what to know before we discuss
+                  your scope.
+                </p>
+              </div>
+              <div className="faq-list">
+                {faqs.map((faq) => (
+                  <details key={faq.question}>
+                    <summary>
+                      {faq.question}
+                      <span aria-hidden="true">+</span>
+                    </summary>
+                    <p>{faq.answer}</p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="section svx-related">
+          <div className="container">
+            <div className="svx-head" data-reveal>
+              <div>
+                <p className="section-label">Related services</p>
+                <h2>THE NEXT STEP.<br /><span>WHEN YOU NEED IT.</span></h2>
+              </div>
               <p>Services commonly combined with {service.name}.</p>
-            </SectionHeading>
-            <div className="sp-related-grid">
+            </div>
+            <div className="svx-related-grid" data-reveal>
               {service.related.map((slug) => {
                 const item = services[slug];
                 return (
                   <Link key={slug} href={`/services/${slug}`}>
-                    <div className="sp-related-image">
+                    <div className="svx-related-art">
                       <ServiceArtwork slug={slug} compact />
-                      <span>{item.groupName}</span>
                     </div>
-
+                    <span className="svx-related-group">{item.groupName}</span>
                     <h3>{item.name}</h3>
                     <p>{item.description}</p>
-                    <span className="quiet-link">
-                      Explore the service <ArrowUpRight size={19} />
+                    <span className="svx-related-link">
+                      Explore the service <ArrowUpRight size={17} />
                     </span>
                   </Link>
                 );
