@@ -54,10 +54,11 @@ const problems: { title: string; copy: string; fix: string; href: string; visual
   },
 ];
 
-/* On a large screen the panel pins in place and the page scroll moves it
- * through the six problems. Phones, short windows and reduced motion keep
- * the tap-through version that advances on its own. */
-const SCROLL_MODE = "(min-width: 961px) and (min-height: 680px) and (prefers-reduced-motion: no-preference)";
+/* The panel pins in place and the page scroll moves it through the six
+ * problems, on phones as well as large screens. Reduced motion, and a
+ * window too short to show the whole panel, keep the tap-through version
+ * that advances on its own. */
+const SCROLL_MODE = "(prefers-reduced-motion: no-preference)";
 
 export function ProblemExplorer() {
   const [active, setActive] = useState(0);
@@ -70,10 +71,20 @@ export function ProblemExplorer() {
 
   useEffect(() => {
     const mq = window.matchMedia(SCROLL_MODE);
-    const sync = () => setPinned(mq.matches);
+    // Re-check only when the width changes: phone browsers change the
+    // height as the address bar shows and hides while scrolling.
+    let width = 0;
+    const sync = () => {
+      width = window.innerWidth;
+      const r = root.current;
+      const top = window.innerWidth > 960 ? 96 : 80; // matches the sticky top in home-sections.css
+      setPinned(mq.matches && !!r && r.offsetHeight + top + 24 <= window.innerHeight);
+    };
+    const onResize = () => { if (window.innerWidth !== width) sync(); };
     sync();
     mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
+    window.addEventListener("resize", onResize);
+    return () => { mq.removeEventListener("change", sync); window.removeEventListener("resize", onResize); };
   }, []);
 
   // Where the track sits, and how far the page has scrolled through it (0 to 1).
@@ -109,6 +120,12 @@ export function ProblemExplorer() {
       cancelAnimationFrame(frame);
     };
   }, [pinned]);
+
+  useEffect(() => {
+    const strip = tabs.current[active]?.parentElement, tab = tabs.current[active];
+    if (!pinned || !strip || !tab || strip.scrollWidth <= strip.clientWidth) return;
+    strip.scrollTo({ left: tab.offsetLeft - (strip.clientWidth - tab.offsetWidth) / 2, behavior: "smooth" });
+  }, [active, pinned]);
 
   // Otherwise start cycling once the panel is on screen, and never under reduced motion.
   useEffect(() => {
