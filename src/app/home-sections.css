@@ -218,6 +218,15 @@
 }
 @keyframes problem-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
+/* Large screens: the panel pins while the page scrolls through the six
+ * problems (40vh of scroll each); the red line fills with the scroll. */
+.problem-runway { height: 240vh; }
+.problem-track.is-pinned .problem-explorer {
+  position: sticky;
+  top: max(96px, calc(50vh - 330px));
+}
+.problem-tab-progress.is-scroll { animation: none; transform: scaleX(var(--sp, 0)); }
+
 .problem-panel {
   display: grid;
   grid-template-rows: auto 1fr;
