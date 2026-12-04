@@ -1,0 +1,51 @@
+import Image from "next/image";
+import Link from "next/link";
+import type { CSSProperties } from "react";
+import { ArrowUpRight } from "lucide-react";
+import { StatCounter } from "./StatCounter";
+import type { CaseStudy } from "../lib/case-studies";
+
+export function caseImage(study: CaseStudy) {
+  if (study.category === "Outdoor and leisure") return "/images/outdoor-editorial.webp";
+  if (study.category === "Food and beverage") return "/images/food-editorial.webp";
+  if (study.category === "Home and furniture") return "/images/furniture-editorial.webp";
+  return "/images/commerce-editorial.webp";
+}
+
+/* One engagement as a wide editorial row: image, lead result, the work. */
+export function WorkCase({ study, index = 0, compact = false }: { study: CaseStudy; index?: number; compact?: boolean }) {
+  const tags = study.scope.split(",").map((s) => s.trim()).filter(Boolean);
+  return (
+    <Link href={`/case-studies/${study.slug}`} className={`wk-case${index % 2 ? " wk-case--flip" : ""}${compact ? " wk-case--compact" : ""}`} style={{ "--i": index } as CSSProperties}>
+      <div className="wk-case-media">
+        <Image src={caseImage(study)} alt="" fill sizes="(max-width: 900px) 100vw, 45vw" />
+        <span className="wk-case-chip">{study.category} · {study.marketplace}</span>
+        <div className="wk-case-lead">
+          <strong><StatCounter value={study.metrics[0].value} /></strong>
+          <span>{study.metrics[0].label}</span>
+        </div>
+      </div>
+      <div className="wk-case-body">
+        <p className="wk-case-label">{study.label}</p>
+        <h3>{study.title}</h3>
+        {!compact && <p className="wk-case-summary">{study.summary}</p>}
+        {!compact && study.metrics.length > 1 && (
+          <div className="wk-case-metrics">
+            {study.metrics.slice(1, 4).map((m) => (
+              <div key={m.label}>
+                <strong><StatCounter value={m.value} /></strong>
+                <span>{m.label}</span>
+              </div>
+            ))}
+          </div>
+        )}
+        {!compact && (
+          <ul className="wk-case-tags">
+            {tags.map((t) => <li key={t}>{t}</li>)}
+          </ul>
+        )}
+        <span className="wk-case-link">Read the case <ArrowUpRight size={17} /></span>
+      </div>
+    </Link>
+  );
+}

@@ -1,10 +1,16 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import Image from "next/image";
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
 import { SiteHeader } from "../../../components/SiteHeader";
 import { SiteFooter } from "../../../components/SiteFooter";
-import { CaseCard, ClosingCTA } from "../../../components/Editorial";
+import { ClosingCTA } from "../../../components/Editorial";
+import { InView } from "../../../components/InView";
+import { StatCounter } from "../../../components/StatCounter";
+import { PageReveal } from "../../../components/PageReveal";
+import { WorkCase, caseImage } from "../../../components/WorkCase";
 import { caseStudies, getCaseStudy } from "../../../lib/case-studies";
 import { breadcrumbJsonLd, pageMetadata } from "../../../lib/seo";
 
@@ -12,9 +18,7 @@ type PageProps = { params: Promise<{ slug: string }> };
 export function generateStaticParams() {
   return caseStudies.map((study) => ({ slug: study.slug }));
 }
-export async function generateMetadata({
-  params,
-}: PageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const study = getCaseStudy(slug);
   return study
@@ -25,14 +29,22 @@ export async function generateMetadata({
       })
     : {};
 }
+
 export default async function CaseStudyDetailPage({ params }: PageProps) {
   const { slug } = await params;
   const study = getCaseStudy(slug);
   if (!study) notFound();
-  const related = caseStudies.filter((item) => item.slug !== slug).slice(0, 2);
+  const at = caseStudies.findIndex((s) => s.slug === slug);
+  const related = [caseStudies[(at + 1) % caseStudies.length], caseStudies[(at + 2) % caseStudies.length]];
+  const acts = [
+    { id: "challenge", label: "The challenge", title: "Where it was stuck." },
+    { id: "change", label: "What we changed", title: "The work." },
+    { id: "outcome", label: "The outcome", title: "What it produced." },
+  ];
   return (
-    <div>
+    <div className="svx-page wk-page site-shell">
       <SiteHeader />
+      <PageReveal />
       <main id="main">
         <script
           type="application/ld+json"
@@ -45,100 +57,109 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
             ),
           }}
         />
-        <section className="case-detail-intro">
-          <div className="container">
-            <Link href="/case-studies" className="breadcrumb-link">
-              <ArrowLeft size={16} />
-              All case studies
-            </Link>
-            <p className="eyebrow">
-              {study.category} / {study.marketplace}
-            </p>
-            <h1>{study.title}</h1>
-            <p className="lead">{study.summary}</p>
-            <div className="case-metrics">
-              {study.metrics.map((metric) => (
-                <div key={metric.label}>
-                  <strong>{metric.value}</strong>
-                  <span>{metric.label}</span>
+        <section className="svx-hero cs-hero">
+          <div className="svx-hero-panel">
+            <div className="svx-hero-bg" aria-hidden="true">
+              <div className="svx-rings"><span /><span /><span /></div>
+            </div>
+            <div className="container">
+              <Link href="/case-studies" className="cs-back"><ArrowLeft size={16} /> All case studies</Link>
+              <div className="cs-hero-grid">
+                <div>
+                  <p className="svx-label"><span className="svx-dot" />{study.category} · {study.marketplace}</p>
+                  <h1>{study.title}</h1>
+                  <p className="svx-lead">{study.summary}</p>
                 </div>
-              ))}
+                <div className="cs-hero-media">
+                  <Image src={caseImage(study)} alt="" fill priority sizes="(max-width: 1100px) 100vw, 40vw" />
+                </div>
+              </div>
+              <InView className="cs-metrics" threshold={0.2}>
+                {study.metrics.map((m, i) => (
+                  <div key={m.label} style={{ "--i": i } as CSSProperties}>
+                    <strong><StatCounter value={m.value} /></strong>
+                    <span>{m.label}</span>
+                  </div>
+                ))}
+              </InView>
             </div>
           </div>
         </section>
-        <section className="section section-tint">
-          <div className="container case-body">
-            <aside className="case-facts" aria-label="Engagement context">
-              <dl>
-                {[
-                  ["Category", study.category],
-                  ["Marketplace", study.marketplace],
-                  ["Business stage", study.businessStage],
-                  ["Our scope", study.scope],
-                ].map(([label, value]) => (
-                  <div key={label}>
-                    <dt>{label}</dt>
-                    <dd>{value}</dd>
-                  </div>
-                ))}
-              </dl>
-              <p className="editorial-note">
-                Client identity and underlying account data remain confidential.
-              </p>
-              <Link href="/services" className="quiet-link">
-                Explore our services <ArrowUpRight size={16} />
-              </Link>
-            </aside>
-            <div className="case-narrative">
-              <section>
-                <h2>The challenge.</h2>
-                {study.challenge.map((item) => (
-                  <p key={item}>{item}</p>
-                ))}
-              </section>
-              <section>
-                <h2>What we changed.</h2>
-                <ul>
-                  {study.execution.map((item) => (
-                    <li key={item}>
-                      <Check size={18} />
+
+        <section className="section cs-context">
+          <div className="container">
+            <dl className="cs-facts" data-reveal>
+              {[
+                ["Category", study.category],
+                ["Marketplace", study.marketplace],
+                ["Business stage", study.businessStage],
+                ["Our scope", study.scope],
+              ].map(([label, value]) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="wk-note">Client identity and underlying account data remain confidential.</p>
+          </div>
+        </section>
+
+        <section className="section cs-story">
+          <div className="container cs-story-grid">
+            <nav className="cs-acts" aria-label="Case sections">
+              {acts.map((a, i) => (
+                <a key={a.id} href={`#${a.id}`}><em>0{i + 1}</em>{a.label}</a>
+              ))}
+              <Link href="/services" className="cs-acts-link">Explore our services <ArrowUpRight size={15} /></Link>
+            </nav>
+            <div className="cs-story-body">
+              <article id="challenge" className="cs-act" data-reveal>
+                <p className="section-label">01 · {acts[0].label}</p>
+                <h2>{acts[0].title}</h2>
+                {study.challenge.map((item) => <p key={item}>{item}</p>)}
+              </article>
+              <article id="change" className="cs-act" data-reveal>
+                <p className="section-label">02 · {acts[1].label}</p>
+                <h2>{acts[1].title}</h2>
+                <ol className="cs-steps">
+                  {study.execution.map((item, i) => (
+                    <li key={item} style={{ "--i": i } as CSSProperties}>
+                      <span><Check size={16} /></span>
                       {item}
                     </li>
                   ))}
-                </ul>
-              </section>
-              <section>
-                <h2>The outcome.</h2>
-                {study.result.map((item) => (
-                  <p key={item}>{item}</p>
-                ))}
-              </section>
-              <div className="case-takeaway">
-                <h2>The takeaway</h2>
-                <p>{study.takeaway}</p>
-              </div>
+                </ol>
+              </article>
+              <article id="outcome" className="cs-act" data-reveal>
+                <p className="section-label">03 · {acts[2].label}</p>
+                <h2>{acts[2].title}</h2>
+                {study.result.map((item) => <p key={item} className="cs-result">{item}</p>)}
+              </article>
             </div>
           </div>
         </section>
-        <section className="section">
+
+        <section className="section cs-takeaway-section">
           <div className="container">
-            <div className="section-heading">
+            <figure className="cs-takeaway" data-reveal>
+              <p className="section-label">The takeaway</p>
+              <blockquote>{study.takeaway}</blockquote>
+            </figure>
+          </div>
+        </section>
+
+        <section className="section wk-cases">
+          <div className="container">
+            <div className="svx-head" data-reveal>
               <div>
-                <p className="eyebrow">More perspectives</p>
-                <h2>
-                  ANOTHER CHALLENGE.
-                  <br />
-                  <span>ANOTHER WAY FORWARD.</span>
-                </h2>
+                <p className="section-label">More work</p>
+                <h2>ANOTHER CHALLENGE.<br /><span>ANOTHER WAY FORWARD.</span></h2>
               </div>
-              <Link href="/case-studies" className="quiet-link">
-                See all our work <ArrowUpRight size={18} />
-              </Link>
+              <Link href="/case-studies" className="svx-related-link">See all our work <ArrowUpRight size={17} /></Link>
             </div>
-            <div className="case-grid">
-              {related.map((item, i) => (
-                <CaseCard key={item.slug} study={item} index={i} />
-              ))}
+            <div className="wk-related" data-reveal>
+              {related.map((item, i) => <WorkCase key={item.slug} study={item} index={i} compact />)}
             </div>
           </div>
         </section>

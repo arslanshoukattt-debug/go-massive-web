@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { caseStudies } from "../lib/case-studies";
-import { CaseCard } from "./Editorial";
+import { WorkCase } from "./WorkCase";
 
 const categories = [
   "All work",
@@ -11,40 +11,26 @@ const categories = [
   "Consumer goods",
   "Home and furniture",
 ];
+
 export function CaseStudyExplorer() {
   const [category, setCategory] = useState("All work");
-  const studies =
-    category === "All work"
-      ? caseStudies
-      : caseStudies.filter((study) => study.category === category);
+  const studies = category === "All work" ? caseStudies : caseStudies.filter((s) => s.category === category);
+  const count = (c: string) => (c === "All work" ? caseStudies.length : caseStudies.filter((s) => s.category === c).length);
   return (
     <>
-      <div
-        className="case-filters"
-        role="group"
-        aria-label="Filter case studies by industry"
-      >
+      <div className="wk-filters" role="group" aria-label="Filter case studies by industry">
         {categories.map((item) => (
-          <button
-            key={item}
-            type="button"
-            onClick={() => setCategory(item)}
-            aria-pressed={item === category}
-          >
-            {item}
+          <button key={item} type="button" onClick={() => setCategory(item)} aria-pressed={item === category}>
+            {item} <span>{count(item)}</span>
           </button>
         ))}
       </div>
-      <p className="result-count" role="status">
+      <p className="wk-count" role="status">
         {studies.length} {studies.length === 1 ? "engagement" : "engagements"}
-        {category !== "All work"
-          ? ` in ${category.toLowerCase()}`
-          : " across four industries"}
+        {category !== "All work" ? ` in ${category.toLowerCase()}` : " across four industries"}
       </p>
-      <div className="case-grid">
-        {studies.map((study, i) => (
-          <CaseCard key={study.slug} study={study} index={i} />
-        ))}
+      <div className="wk-list" key={category}>
+        {studies.map((study, i) => <WorkCase key={study.slug} study={study} index={i} />)}
       </div>
     </>
   );
