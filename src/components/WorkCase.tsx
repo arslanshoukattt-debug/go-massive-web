@@ -20,6 +20,7 @@ export function CaseMedia({ study, sizes, priority = false }: { study: CaseStudy
   const { images, tint, name } = study.brand;
   return (
     <div className={`wk-stage wk-stage--${images.length > 1 ? "pair" : "single"}`} style={{ "--tint": tint } as CSSProperties}>
+      <span className="wk-stage-blur" aria-hidden="true"><Image src={images[0]} alt="" fill sizes="200px" /></span>
       {images.slice(0, 2).map((src, i) => (
         <span key={src} className={`wk-tile wk-tile--${i}`}>
           <Image src={src} alt={i === 0 ? `${name} product listing image` : ""} fill priority={priority && i === 0} sizes="(max-width: 900px) 50vw, 22vw" />

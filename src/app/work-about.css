@@ -264,28 +264,54 @@
   .ab-path, .ab-halo, .ab-bridge-path { animation: none; }
 }
 
-/* ---------- Brand stage: real listing images on the brand colour ---------- */
-.wk-stage { position: absolute; inset: 0; background:
-  radial-gradient(120% 90% at 78% 30%, color-mix(in srgb, var(--tint) 70%, transparent), transparent 70%),
-  linear-gradient(160deg, color-mix(in srgb, var(--tint) 35%, #0b0d0e), #0b0d0e 75%); }
-.wk-tile { position: absolute; z-index: 1; aspect-ratio: 1; border-radius: 18px; overflow: hidden; background: #fff;
-  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35); transition: transform 0.7s cubic-bezier(.2, .8, .2, 1); }
-.wk-tile img { object-fit: contain !important; padding: 6%; transform: none !important; }
-.wk-stage--single .wk-tile--0 { width: min(46%, 260px); right: 8%; top: 50%; transform: translateY(-58%) rotate(-3deg); }
-.wk-stage--pair .wk-tile--0 { width: min(40%, 230px); right: 6%; top: 12%; transform: rotate(-4deg); z-index: 2; }
-.wk-stage--pair .wk-tile--1 { width: min(30%, 170px); right: 34%; top: 8%; transform: rotate(5deg); opacity: 0.95; }
-.wk-case:hover .wk-stage--single .wk-tile--0 { transform: translateY(-62%) rotate(-1deg) scale(1.03); }
-.wk-case:hover .wk-stage--pair .wk-tile--0 { transform: rotate(-2deg) translateY(-6px) scale(1.03); }
-.wk-case:hover .wk-stage--pair .wk-tile--1 { transform: rotate(7deg) translateY(-4px); }
-.wk-case--brand .wk-case-media::after { background: linear-gradient(200deg, transparent 45%, rgba(7, 9, 10, 0.75)); }
+/* ---------- Brand stage: real listing images on the brand colour ----------
+ * Tiles are sized from the stage height (container units) so they fill the
+ * frame at any width without stretching. A blurred copy of the product
+ * tints the backdrop. */
+.wk-stage { position: absolute; inset: 0; overflow: hidden; container-type: size; background:
+  radial-gradient(90% 80% at 70% 40%, color-mix(in srgb, var(--tint) 85%, #fff 0%), transparent 75%),
+  linear-gradient(160deg, color-mix(in srgb, var(--tint) 55%, #0b0d0e), color-mix(in srgb, var(--tint) 18%, #0b0d0e) 80%); }
+.wk-stage-blur { position: absolute; inset: -20%; mix-blend-mode: multiply; opacity: 0.55; filter: blur(42px) saturate(1.4); }
+.wk-stage-blur img { object-fit: cover; }
+.wk-tile { position: absolute; z-index: 1; aspect-ratio: 1; border-radius: clamp(14px, 4cqh, 26px); overflow: hidden; background: #fff;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.4) inset; transition: transform 0.8s cubic-bezier(.2, .8, .2, 1); }
+.wk-tile img { object-fit: contain !important; padding: 5%; transform: none !important; }
+
+/* Pair: a big front tile and a second one tucked behind it. */
+.wk-stage--pair .wk-tile--0 { z-index: 2; height: 78cqh; top: 11cqh; right: max(5cqw, calc(50cqw - 62cqh)); transform: rotate(3deg); }
+.wk-stage--pair .wk-tile--1 { height: 64cqh; top: 16cqh; right: calc(max(5cqw, calc(50cqw - 62cqh)) + 52cqh); transform: rotate(-6deg); }
+/* Single: one large tile. */
+.wk-stage--single .wk-tile--0 { height: 80cqh; top: 10cqh; right: max(6cqw, calc(50cqw - 40cqh)); transform: rotate(-3deg); }
+
+/* Work list rows carry the result bottom-left, so the stage shifts right. */
+.wk-case .wk-stage--pair .wk-tile--0 { height: 70cqh; top: 8cqh; right: 5cqw; }
+.wk-case .wk-stage--pair .wk-tile--1 { height: 56cqh; top: 12cqh; right: calc(5cqw + 50cqh); }
+.wk-case .wk-stage--single .wk-tile--0 { height: 74cqh; top: 9cqh; right: 6cqw; }
+.wk-case--compact .wk-stage--pair .wk-tile--0 { height: 74cqh; top: 6cqh; }
+.wk-case--compact .wk-stage--pair .wk-tile--1 { height: 60cqh; top: 9cqh; right: calc(5cqw + 52cqh); }
+.wk-case-lead { z-index: 3; text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35); }
+.wk-case-chip { z-index: 3; }
+.wk-case:hover .wk-stage--pair .wk-tile--0, .case-card:hover .wk-stage--pair .wk-tile--0 { transform: rotate(1deg) translateY(-6px) scale(1.02); }
+.wk-case:hover .wk-stage--pair .wk-tile--1, .case-card:hover .wk-stage--pair .wk-tile--1 { transform: rotate(-8deg) translateX(-6px); }
+.wk-case:hover .wk-stage--single .wk-tile--0, .case-card:hover .wk-stage--single .wk-tile--0 { transform: rotate(-1deg) scale(1.03); }
+.wk-case--brand .wk-case-media::after { background: linear-gradient(200deg, transparent 55%, rgba(7, 9, 10, 0.7)); }
+
+/* Case hero is portrait: tiles stack diagonally. */
+.cs-hero-media .wk-stage--pair .wk-tile--0 { height: auto; width: 66cqw; top: auto; bottom: 7cqh; right: 7cqw; }
+.cs-hero-media .wk-stage--pair .wk-tile--1 { height: auto; width: 54cqw; top: 7cqh; right: auto; left: 7cqw; }
+.cs-hero-media .wk-stage--single .wk-tile--0 { height: auto; width: 76cqw; top: 50%; right: 12cqw; transform: translateY(-50%) rotate(-3deg); }
+
 .wk-logo { display: inline-flex; align-items: center; height: 26px; margin-right: 10px; vertical-align: middle; }
 .wk-logo img { height: 26px; width: auto; }
-.cs-hero-media .wk-stage--pair .wk-tile--0 { width: 58%; right: 8%; top: auto; bottom: 10%; }
-.cs-hero-media .wk-stage--pair .wk-tile--1 { width: 46%; left: 8%; right: auto; top: 10%; }
-.cs-hero-media .wk-stage--single .wk-tile--0 { width: 70%; right: 15%; }
-.case-image .wk-stage--pair .wk-tile--1 { right: 40%; }
-@media (max-width: 900px) {
-  .wk-stage--pair .wk-tile--0 { width: 38%; top: 16%; }
-  .wk-stage--pair .wk-tile--1 { width: 28%; right: 38%; top: 14%; }
+@media (max-width: 1100px) {
+  .cs-hero-media .wk-stage--pair .wk-tile--0 { width: auto; height: 80cqh; bottom: 10cqh; right: 10cqw; }
+  .cs-hero-media .wk-stage--pair .wk-tile--1 { width: auto; height: 66cqh; top: 12cqh; left: auto; right: calc(10cqw + 58cqh); }
+  .cs-hero-media .wk-stage--single .wk-tile--0 { width: auto; height: 80cqh; right: calc(50cqw - 40cqh); }
 }
 @media (prefers-reduced-motion: reduce) { .wk-tile { transition: none; } }
+@media (max-width: 900px) {
+  .wk-case--brand .wk-case-media { min-height: 330px; }
+  .wk-case .wk-stage--pair .wk-tile--0, .wk-case--compact .wk-stage--pair .wk-tile--0 { height: 52cqh; top: 7cqh; right: 5cqw; }
+  .wk-case .wk-stage--pair .wk-tile--1, .wk-case--compact .wk-stage--pair .wk-tile--1 { height: 42cqh; top: 10cqh; right: calc(5cqw + 38cqh); }
+  .wk-case .wk-stage--single .wk-tile--0 { height: 56cqh; top: 6cqh; right: 7cqw; }
+}
