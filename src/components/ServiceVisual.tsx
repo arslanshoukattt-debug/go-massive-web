@@ -1,10 +1,6 @@
-import { ServiceArtwork } from "./ServiceArtwork";
+import { ServiceFlow } from "./ServiceFlow";
 import type { ServiceContent } from "../lib/services";
 
 export function ServiceVisual({ service }: { service: ServiceContent }) {
-  return (
-    <div className="service-board service-board--specific">
-      <ServiceArtwork slug={service.slug} />
-    </div>
-  );
+  return <ServiceFlow slug={service.slug} />;
 }

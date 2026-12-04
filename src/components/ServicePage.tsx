@@ -9,6 +9,7 @@ import { StatCounter } from "./StatCounter";
 import { ReviewBadges } from "./ReviewBadges";
 import { ServiceSteps } from "./ServiceSteps";
 import { SoftFees } from "./SoftFees";
+import { PageReveal } from "./PageReveal";
 import { serviceArt } from "../lib/service-art";
 import { ServiceArtwork } from "./ServiceArtwork";
 import { ServiceVisual } from "./ServiceVisual";
@@ -36,6 +37,7 @@ export function ServicePage({ service }: { service: ServiceContent }) {
   return (
     <div className="svx-page site-shell">
       <SiteHeader />
+      <PageReveal />
       <main id="main">
         <script
           type="application/ld+json"
@@ -105,7 +107,7 @@ export function ServicePage({ service }: { service: ServiceContent }) {
 
         <section className="trust-v2 svx-trust" aria-labelledby="svx-trust-title">
           <div className="container">
-            <div className="trust-v2-head">
+            <div className="trust-v2-head" data-reveal>
               <p className="section-label">Track record</p>
               <h2 id="svx-trust-title">THE EXPERIENCE <span>BEHIND THE EXECUTION.</span></h2>
             </div>
@@ -118,7 +120,7 @@ export function ServicePage({ service }: { service: ServiceContent }) {
                 </div>
               ))}
             </InView>
-            <nav className="svx-nav" aria-label="On this page">
+            <nav className="svx-nav" aria-label="On this page" data-reveal>
               <a href="#scope">What we do</a>
               <a href="#approach">How we work</a>
               <a href={proof ? "#service-results" : "#service-fit"}>
@@ -131,7 +133,7 @@ export function ServicePage({ service }: { service: ServiceContent }) {
 
         <section id="scope" className="section svx-scope">
           <div className="container">
-            <div className="svx-head">
+            <div className="svx-head" data-reveal>
               <div>
                 <p className="section-label">Built for {service.name}</p>
                 <h2>{service.problem}</h2>
@@ -148,7 +150,7 @@ export function ServicePage({ service }: { service: ServiceContent }) {
                 </article>
               ))}
             </InView>
-            <p className="svx-scope-note">
+            <p className="svx-scope-note" data-reveal>
               Deliverables, responsibilities and fees are agreed before work
               starts.
             </p>
@@ -157,18 +159,18 @@ export function ServicePage({ service }: { service: ServiceContent }) {
 
         <section id="approach" className="section pm-section">
           <div className="container">
-            <ServiceSteps
+            <div data-reveal><ServiceSteps
               name={service.name}
               title={<>{art.process}<br /><span>{art.processAccent}</span></>}
               steps={service.steps}
-            />
+            /></div>
           </div>
         </section>
 
         {proof && (
           <section id="service-results" className="section svx-proof-section">
             <div className="container">
-              <InView className="svx-proof" threshold={0.3}>
+              <InView className="svx-proof" threshold={0.3}><div className="svx-proof-in" data-reveal>
                 <div className="svx-proof-metric">
                   <span>{proof.category} / {proof.marketplace}</span>
                   <strong><StatCounter value={proof.metrics[0].value} /></strong>
@@ -195,14 +197,14 @@ export function ServicePage({ service }: { service: ServiceContent }) {
                     Read the full case <ArrowUpRight size={17} />
                   </Link>
                 </div>
-              </InView>
+              </div></InView>
             </div>
           </section>
         )}
 
         <section id="service-fit" className="section svx-fit">
           <div className="container svx-fit-grid">
-            <div>
+            <div data-reveal>
               <p className="section-label">Is this your next move?</p>
               <h2 className="svx-h2">
                 THE RIGHT WORK.
@@ -227,13 +229,13 @@ export function ServicePage({ service }: { service: ServiceContent }) {
 
         <section className="section fees-section">
           <div className="container">
-            <SoftFees />
+            <div data-reveal><SoftFees /></div>
           </div>
         </section>
 
         <section id="service-faq" className="section faq-red-section">
           <div className="container">
-            <div className="faq-red faq-grid">
+            <div className="faq-red faq-grid" data-reveal>
               <div>
                 <p className="eyebrow">{service.name} / FAQs</p>
                 <h2 className="display-heading">
@@ -263,14 +265,14 @@ export function ServicePage({ service }: { service: ServiceContent }) {
 
         <section className="section svx-related">
           <div className="container">
-            <div className="svx-head">
+            <div className="svx-head" data-reveal>
               <div>
                 <p className="section-label">Related services</p>
                 <h2>THE NEXT STEP.<br /><span>WHEN YOU NEED IT.</span></h2>
               </div>
               <p>Services commonly combined with {service.name}.</p>
             </div>
-            <div className="svx-related-grid">
+            <div className="svx-related-grid" data-reveal>
               {service.related.map((slug) => {
                 const item = services[slug];
                 return (

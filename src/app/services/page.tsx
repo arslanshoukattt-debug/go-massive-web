@@ -5,6 +5,7 @@ import type { CSSProperties } from "react";
 import { InView } from "../../components/InView";
 import { StatCounter } from "../../components/StatCounter";
 import { ReviewBadges } from "../../components/ReviewBadges";
+import { PageReveal } from "../../components/PageReveal";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -31,6 +32,7 @@ export default function ServicesPage() {
   return (
     <div className="svx-page site-shell">
       <SiteHeader />
+      <PageReveal />
       <main id="main">
         <script
           type="application/ld+json"
@@ -104,7 +106,7 @@ export default function ServicesPage() {
 
         <section className="trust-v2 svx-trust" aria-labelledby="svx-trust-title">
           <div className="container">
-            <div className="trust-v2-head">
+            <div className="trust-v2-head" data-reveal>
               <p className="section-label">Track record</p>
               <h2 id="svx-trust-title">THE EXPERIENCE <span>BEHIND THE EXECUTION.</span></h2>
             </div>
@@ -117,7 +119,7 @@ export default function ServicesPage() {
                 </div>
               ))}
             </InView>
-            <nav className="svx-nav" aria-label="Service categories">
+            <nav className="svx-nav" aria-label="Service categories" data-reveal>
               {serviceGroups.map((group) => (
                 <a key={group.id} href={`#${group.id}`}>{group.name}</a>
               ))}
@@ -126,14 +128,11 @@ export default function ServicesPage() {
         </section>
 
         {serviceGroups.map((group, i) => (
-          <section id={group.id} key={group.id} className={`section svx-group ${i % 2 === 0 ? "svx-group--paper" : ""}`}>
+          <section id={group.id} key={group.id} className={`section svx-group ${i % 2 === 0 ? "svx-group--paper" : "svx-group--dark"}`}>
             <div className="container">
               <div className="svx-group-head">
-                <div className="svx-group-art">
-                  <ServiceArtwork slug={["amazon-account-management", "google-ads", "creative-direction", "shopify-development"][i]} />
-                </div>
-                <div>
-                  <p className="section-label">{group.name}</p>
+                <div data-reveal>
+                  <p className="section-label">{group.name} <span className="svx-group-count">{group.items.length} services</span></p>
                   <h2 className="svx-h2">
                     {["AMAZON. EVERY DETAIL.", "REACH THE RIGHT PEOPLE.", "EARN THE FIRST CHOICE.", "SELL ON NEW CHANNELS."][i]}
                     <br />
@@ -144,12 +143,16 @@ export default function ServicesPage() {
                     and process.
                   </p>
                 </div>
+                <div className="svx-group-art" data-reveal>
+                  <ServiceArtwork slug={["amazon-account-management", "google-ads", "creative-direction", "shopify-development"][i]} />
+                </div>
               </div>
               <InView className="svx-scope-grid svx-dir-grid" threshold={0.1}>
                 {group.items.map((item, j) => (
                   <Link key={item.slug} href={`/services/${item.slug}`} className="svx-dir-card" style={{ "--i": j } as CSSProperties}>
                     <span className="svx-card-num"><ArrowUpRight size={18} /></span>
                     <h3>{item.name}</h3>
+                    <small className="svx-dir-tag">{services[item.slug].visualTitle}</small>
                     <p>{services[item.slug].description}</p>
                     <span className="svx-dir-link">Explore the service <ArrowRight size={16} /></span>
                     <span className="svx-card-line" aria-hidden="true" />
@@ -162,7 +165,7 @@ export default function ServicesPage() {
 
         <section className="section svx-start">
           <div className="container">
-            <div className="svx-start-panel">
+            <div className="svx-start-panel" data-reveal>
               <div>
                 <p className="section-label">Not sure where to start?</p>
                 <h2>
