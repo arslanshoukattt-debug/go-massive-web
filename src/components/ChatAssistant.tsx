@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { ArrowUp, CalendarDays, Mail, MessageSquareText, X } from "lucide-react";
 import { BOOKING_URL, EMAIL, emailHref, whatsappHref } from "../lib/contact";
+import { trackEvent } from "../lib/track";
 import { WhatsAppIcon } from "./ContactActions";
 import { HCAPTCHA_SITEKEY, HCaptchaBox, type HCaptchaHandle } from "./HCaptchaBox";
 import { GREETING_REPLY, NO_MATCH, matchTopic, startChips, topics, type Topic, type TopicId } from "../lib/assistant-answers";
@@ -54,7 +55,10 @@ function LeadForm({ onDone }: { onDone: (name: string) => void }) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ name: f.get("name"), email: f.get("email"), message: f.get("message"), token, page: location.href, hutk: document.cookie.match(/(?:^|; )hubspotutk=([^;]+)/)?.[1] ?? "" }),
     }).catch(() => null);
-    if (res?.ok) onDone(String(f.get("name") || ""));
+    if (res?.ok) {
+      trackEvent("generate_lead", { form_name: "chat_assistant", page_path: location.pathname });
+      onDone(String(f.get("name") || ""));
+    }
     else {
       setState("error");
       captcha.current?.reset();
@@ -130,6 +134,7 @@ export function ChatAssistant() {
   const chips = [...new Set<TopicId | "book" | "lead">([...(lastNext ?? startChips), "book", "lead"])];
 
   function book() {
+    trackEvent("book_call_click", { source: "chat_assistant" });
     window.open(BOOKING_URL, "_blank", "noreferrer");
     setTurns((t) => [...t, { role: "assistant", text: `I’ve opened our booking page in a new tab. Pick any 30-minute slot that suits you: ${BOOKING_URL}` }]);
   }

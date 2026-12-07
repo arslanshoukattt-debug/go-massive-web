@@ -265,3 +265,16 @@
   .hero-film-orbits { display: none; }
   .hero-film-frame:not(.is-playing) { background: #000 url("/media/hero/hero-poster.jpg") center / cover no-repeat; }
 }
+
+/* The hero label sits inside the H1 so the heading names the service.
+ * It keeps the label's exact look. */
+.home-hero--film .hero-headline h1 .hero-h1-kicker {
+  display: block;
+  margin: 0 0 16px;
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: #9aa3ab;
+}
+.home-hero--film .hero-headline h1 { margin-top: 0; }

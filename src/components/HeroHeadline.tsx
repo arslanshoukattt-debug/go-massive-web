@@ -1,11 +1,12 @@
 "use client";
 import { RotatingWord } from "./RotatingWord";
 
-export function HeroHeadline() {
+export function HeroHeadline({ kicker }: { kicker?: string }) {
 
   return (
     <div className="hero-headline">
       <h1>
+        {kicker && <span className="hero-film-label hero-h1-kicker">{kicker}</span>}
         BUILD GROWTH
         <br />
         THAT’S

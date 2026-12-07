@@ -1,4 +1,5 @@
 "use client";
+import { trackEvent } from "../lib/track";
 import { useRef, useState, type FormEvent } from "react";
 import { ArrowUpRight, Check } from "lucide-react";
 import { HCAPTCHA_SITEKEY, HCaptchaBox, type HCaptchaHandle } from "./HCaptchaBox";
@@ -44,7 +45,7 @@ export function GrowthAuditForm() {
         token, page: location.href, hutk: hubspotCookie(),
       }),
     }).catch(() => null);
-    if (res?.ok) { setName(String(f.get("firstname") || "")); setState("sent"); }
+    if (res?.ok) { trackEvent("generate_lead", { form_name: "growth_audit", page_path: location.pathname }); setName(String(f.get("firstname") || "")); setState("sent"); }
     else { setState("error"); captcha.current?.reset(); }
   }
 

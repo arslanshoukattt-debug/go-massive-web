@@ -11,7 +11,8 @@ import { StatCounter } from "../../../components/StatCounter";
 import { PageReveal } from "../../../components/PageReveal";
 import { WorkCase, CaseMedia } from "../../../components/WorkCase";
 import { caseStudies, getCaseStudy } from "../../../lib/case-studies";
-import { breadcrumbJsonLd, pageMetadata } from "../../../lib/seo";
+import { ORGANIZATION_ID, breadcrumbJsonLd, pageMetadata } from "../../../lib/seo";
+import { SITE_URL } from "../../../lib/site";
 
 type PageProps = { params: Promise<{ slug: string }> };
 export function generateStaticParams() {
@@ -48,12 +49,26 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(
+            __html: JSON.stringify([
+              {
+                "@context": "https://schema.org",
+                "@type": "Article",
+                "@id": `${SITE_URL}/case-studies/${slug}#article`,
+                headline: study.title,
+                description: study.summary,
+                url: `${SITE_URL}/case-studies/${slug}`,
+                image: `${SITE_URL}/opengraph-image`,
+                articleSection: "Case studies",
+                about: [study.category, study.marketplace],
+                author: { "@id": ORGANIZATION_ID },
+                publisher: { "@id": ORGANIZATION_ID },
+              },
               breadcrumbJsonLd([
+                { name: "Home", path: "/" },
                 { name: "Case Studies", path: "/case-studies" },
                 { name: study.label, path: `/case-studies/${slug}` },
               ]),
-            ),
+            ]),
           }}
         />
         <section className="svx-hero cs-hero">
