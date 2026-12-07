@@ -1364,6 +1364,35 @@ img {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+/* Growth audit form */
+.af { display: grid; gap: 16px; }
+.af-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.af label { display: grid; gap: 7px; font-size: 13px; font-weight: 600; color: #020d1f; }
+.af input:not([type="checkbox"]), .af select, .af textarea {
+  width: 100%; padding: 12px 14px; border: 1px solid #020d1f2e; border-radius: 6px;
+  background: #fff; font: inherit; font-size: 15px; font-weight: 400; color: #020d1f;
+}
+.af textarea { resize: vertical; }
+.af input:focus, .af select:focus, .af textarea:focus { outline: 2px solid var(--gm-red); outline-offset: 0; border-color: transparent; }
+.af input:user-invalid { border-color: #b80f18; }
+.af-small { font-size: 12px; line-height: 1.7; color: var(--muted); margin: 0; }
+.af-small a { text-decoration: underline; text-underline-offset: 3px; }
+.af .af-check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; font-size: 13px; line-height: 1.5; }
+.af-check input { width: 17px; height: 17px; margin-top: 1px; accent-color: var(--gm-red); flex-shrink: 0; }
+.af-captcha { min-height: 78px; }
+.af-err { margin: 0; font-size: 13px; font-weight: 600; color: #b80f18; }
+.af-err a { text-decoration: underline; }
+.af .gm-button { justify-self: start; display: inline-flex; gap: 10px; align-items: center; }
+.af .gm-button:disabled { opacity: 0.6; cursor: wait; }
+.af-done { padding: 34px 28px; background: var(--paper); border-left: 3px solid var(--gm-red); }
+.af-done-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--gm-red); color: #fff; }
+.af-done h3 { margin-top: 18px; font-size: 22px; letter-spacing: -0.02em; font-weight: 600; }
+.af-done p { margin-top: 10px; font-size: 14px; line-height: 1.8; color: var(--muted); }
+.af-done a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 560px) {
+  .af-row { grid-template-columns: 1fr; }
+  .af .gm-button { justify-self: stretch; justify-content: center; }
+}
 .contact-grid {
   display: grid;
   grid-template-columns: 1.25fr 1fr;
