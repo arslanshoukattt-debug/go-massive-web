@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ArrowUpRight, Check } from "lucide-react";
 import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
-import { HubSpotGrowthAuditForm } from "../../components/HubSpotGrowthAuditForm";
+import { GrowthAuditForm } from "../../components/GrowthAuditForm";
 import { pageMetadata } from "../../lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Book an eCommerce Growth Audit | Go Massive",
@@ -56,7 +56,7 @@ export default function GrowthAuditPage() {
                 Your website, sales channels and current priorities are a useful
                 starting point.
               </p>
-              <HubSpotGrowthAuditForm />
+              <GrowthAuditForm />
               <p className="form-help">
                 We use your details to respond to your enquiry.{" "}
                 <a href="/privacy">Read our privacy policy.</a>

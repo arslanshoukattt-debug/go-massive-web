@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "rea
 import { ArrowUp, CalendarDays, Mail, MessageSquareText, X } from "lucide-react";
 import { BOOKING_URL, EMAIL, emailHref, whatsappHref } from "../lib/contact";
 import { WhatsAppIcon } from "./ContactActions";
+import { HCAPTCHA_SITEKEY, HCaptchaBox, type HCaptchaHandle } from "./HCaptchaBox";
 import { GREETING_REPLY, NO_MATCH, matchTopic, startChips, topics, type Topic, type TopicId } from "../lib/assistant-answers";
 
 /* The website chat: a round button bottom right that opens an assistant.
@@ -12,9 +13,7 @@ import { GREETING_REPLY, NO_MATCH, matchTopic, startChips, topics, type Topic, t
  * /api/assistant/lead, protected by hCaptcha. */
 
 type Turn = { role: "user" | "assistant"; text: string; contact?: boolean; next?: Topic["next"] };
-type HCaptcha = { render: (el: HTMLElement, opts: { sitekey: string; callback: (t: string) => void; "expired-callback": () => void }) => string; reset: (id?: string) => void };
 
-const SITEKEY = process.env.NEXT_PUBLIC_HCAPTCHA_SITEKEY;
 const STORE = "gm-chat";
 const GREETING = "Hi! I’m the Go Massive assistant. Pick a topic below or type a question about our services, pricing or results. I can also help you book a free 30-minute call.";
 
@@ -38,33 +37,11 @@ function ContactRow() {
 }
 
 function LeadForm({ onDone }: { onDone: (name: string) => void }) {
-  const box = useRef<HTMLDivElement>(null);
-  const widget = useRef<string | null>(null);
+  const captcha = useRef<HCaptchaHandle>(null);
   const [token, setToken] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "error">("idle");
 
-  useEffect(() => {
-    if (!SITEKEY) return;
-    const w = window as unknown as { hcaptcha?: HCaptcha; gmCaptchaLoad?: () => void };
-    const mount = () => {
-      if (box.current && w.hcaptcha && widget.current === null) {
-        widget.current = w.hcaptcha.render(box.current, { sitekey: SITEKEY, callback: setToken, "expired-callback": () => setToken("") });
-      }
-    };
-    if (w.hcaptcha) mount();
-    else {
-      w.gmCaptchaLoad = mount;
-      if (!document.getElementById("hcaptcha-api")) {
-        const s = document.createElement("script");
-        s.id = "hcaptcha-api";
-        s.src = "https://js.hcaptcha.com/1/api.js?render=explicit&onload=gmCaptchaLoad";
-        s.async = true;
-        document.head.appendChild(s);
-      }
-    }
-  }, []);
-
-  if (!SITEKEY) {
+  if (!HCAPTCHA_SITEKEY) {
     return <div className="gc-lead"><p>Reach the team directly and we’ll reply as soon as we can.</p><ContactRow /></div>;
   }
 
@@ -75,13 +52,12 @@ function LeadForm({ onDone }: { onDone: (name: string) => void }) {
     const res = await fetch("/api/assistant/lead", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name: f.get("name"), email: f.get("email"), message: f.get("message"), token, page: location.href }),
+      body: JSON.stringify({ name: f.get("name"), email: f.get("email"), message: f.get("message"), token, page: location.href, hutk: document.cookie.match(/(?:^|; )hubspotutk=([^;]+)/)?.[1] ?? "" }),
     }).catch(() => null);
     if (res?.ok) onDone(String(f.get("name") || ""));
     else {
       setState("error");
-      setToken("");
-      (window as unknown as { hcaptcha?: HCaptcha }).hcaptcha?.reset(widget.current ?? undefined);
+      captcha.current?.reset();
     }
   }
 
@@ -91,7 +67,7 @@ function LeadForm({ onDone }: { onDone: (name: string) => void }) {
       <input name="name" required maxLength={120} placeholder="Your name" autoComplete="name" aria-label="Your name" />
       <input name="email" type="email" required maxLength={200} placeholder="Work email" autoComplete="email" aria-label="Work email" />
       <textarea name="message" rows={3} maxLength={2000} placeholder="What do you sell, and where?" aria-label="Message" />
-      <div ref={box} className="gc-captcha" />
+      <HCaptchaBox ref={captcha} onToken={setToken} className="gc-captcha" />
       {state === "error" && <p className="gc-err" role="alert">That didn’t send. Please try again, or email {EMAIL}.</p>}
       <button type="submit" disabled={!token || state === "sending"}>{state === "sending" ? "Sending…" : "Send my details"}</button>
     </form>
@@ -202,7 +178,7 @@ export function ChatAssistant() {
           </form>
           <p className="gc-note">
             Automated assistant with set answers. For anything else, the team replies directly.
-            {SITEKEY && <> Details you send are protected by hCaptcha (<a href="https://www.hcaptcha.com/privacy" target="_blank" rel="noreferrer">Privacy</a> · <a href="https://www.hcaptcha.com/terms" target="_blank" rel="noreferrer">Terms</a>).</>}
+            {HCAPTCHA_SITEKEY && <> Details you send are protected by hCaptcha (<a href="https://www.hcaptcha.com/privacy" target="_blank" rel="noreferrer">Privacy</a> · <a href="https://www.hcaptcha.com/terms" target="_blank" rel="noreferrer">Terms</a>).</>}
           </p>
         </div>
       )}
