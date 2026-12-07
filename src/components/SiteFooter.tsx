@@ -32,6 +32,7 @@ export function SiteFooter() {
             <p className="eyebrow">Expertise</p>
             <ul>
               {[
+                ["Amazon Agency", "/amazon-agency"],
                 ["Amazon Management", "/services/amazon-account-management"],
                 ["Amazon PPC", "/services/amazon-ppc"],
                 ["Google Ads", "/services/google-ads"],

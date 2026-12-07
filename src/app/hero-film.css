@@ -32,15 +32,15 @@
   content: "";
   position: absolute;
   border-radius: 50%;
-  filter: blur(90px);
 }
 .home-hero--film .hero-film-bg::before {
-  width: 640px; height: 640px; left: -180px; top: -240px;
-  background: rgba(233, 26, 36, 0.3);
+  /* A soft-edged gradient instead of filter: blur(), which is costly to paint on phones. */
+  width: 820px; height: 820px; left: -270px; top: -330px;
+  background: radial-gradient(closest-side, rgba(233, 26, 36, 0.3) 45%, rgba(233, 26, 36, 0.12) 72%, rgba(233, 26, 36, 0));
 }
 .home-hero--film .hero-film-bg::after {
-  width: 560px; height: 560px; right: -200px; top: 160px;
-  background: rgba(233, 26, 36, 0.16);
+  width: 740px; height: 740px; right: -290px; top: 70px;
+  background: radial-gradient(closest-side, rgba(233, 26, 36, 0.16) 45%, rgba(233, 26, 36, 0.06) 72%, rgba(233, 26, 36, 0));
 }
 .home-hero--film .hero-film-rings span {
   position: absolute;
@@ -278,3 +278,14 @@
   color: #9aa3ab;
 }
 .home-hero--film .hero-headline h1 { margin-top: 0; }
+
+/* Phones: keep the moving border light, but hold the blurred halo still and
+ * drop the glass blur. Both repaint every frame and slowed the first load. */
+@media (max-width: 860px) {
+  .hero-film-halo { animation: none; --hero-film-angle: 120deg; filter: blur(18px); }
+  .hero-film-play { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .hero-film-orbits span:nth-child(3) { display: none; }
+}
+/* Still frame under the loop: visible at once, covered when the loop plays. */
+.hero-film-frame .hero-film-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero-film-frame video.hero-film-loop { background: transparent; }

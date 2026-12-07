@@ -540,6 +540,66 @@ export const serviceSeo: Record<string, ServiceSeo> = {
       ],
     ],
   },
+  "amazon-consulting": {
+    keyword: "Amazon consultant for brands",
+    title: "Amazon Consultant & Consulting Services",
+    description:
+      "Amazon consulting from operators who manage 200+ accounts: an account audit, ranked priorities and a growth plan your in-house team can execute.",
+    question: "What does an Amazon consultant do?",
+    summary: [
+      "An Amazon consultant reviews how a brand sells on Amazon and tells it what to change: advertising structure, listings, pricing, inventory, account health and growth strategy. Go Massive's consulting starts with a full account audit and ends with a ranked action plan, so your team knows exactly what to do first and why.",
+      "Our consultants are the same operators who run accounts every day. We have 7+ years of marketplace experience and 200+ accounts under management, so the advice comes from current practice, not theory. You can execute the plan in-house or hand the work to us.",
+    ],
+    faqs: [
+      [
+        "Should I hire an Amazon consultant or an Amazon agency?",
+        "A consultant suits brands with an in-house team that needs direction, a second opinion or a specific problem solved. An agency suits brands that need the work done as well as planned. Go Massive offers both, and many brands start with consulting before deciding.",
+      ],
+      [
+        "What does an Amazon account audit cover?",
+        "Advertising structure and waste, search-term coverage, listing and content quality, catalogue and variation setup, pricing and Buy Box, inventory position and account-health risks. Findings are ranked by commercial impact, with an owner for each action.",
+      ],
+      [
+        "Can you advise our in-house Amazon team on an ongoing basis?",
+        "Yes. Ongoing advisory covers regular reviews of performance and priorities, support with big decisions and guidance on processes and reporting, while your team keeps day-to-day execution.",
+      ],
+      [
+        "How is consulting priced?",
+        "It depends on scope: a one-off audit and plan differs from ongoing advisory. We agree the scope, deliverables and fee in writing before any work starts.",
+      ],
+    ],
+    guidePlatform: "Amazon",
+  },
+  "walmart-returns": {
+    keyword: "Walmart returns management for sellers",
+    title: "Walmart Seller Returns Management",
+    description:
+      "Walmart returns management for marketplace sellers: return settings and automation rules, refunds, cases and return-reason fixes that cut repeat returns.",
+    question: "How should Walmart sellers manage returns?",
+    summary: [
+      "Walmart sellers manage returns through Seller Center: return settings and return centres, rules for refunds with or without the item coming back, timely refunds and responses to customer cases. Go Massive runs that workflow for you and sets the rules so routine returns resolve automatically.",
+      "Handling returns is only half the job. We group returns by product and reason to find the listing, sizing, packaging or quality problems behind them, then fix those details so the same returns stop coming back.",
+    ],
+    faqs: [
+      [
+        "Can Walmart seller returns be automated?",
+        "Much of it can. Seller Center return settings, return centre routing and returnless refund rules handle routine returns without manual work. People are still needed for exceptions, disputes and fixing the causes of returns.",
+      ],
+      [
+        "What is a returnless refund on Walmart?",
+        "It is a refund issued without the customer sending the item back. It makes sense when return shipping and handling would cost more than the item is worth. We set the thresholds by product value and shipping cost.",
+      ],
+      [
+        "How do returns work with Walmart Fulfillment Services (WFS)?",
+        "For WFS orders, Walmart handles the customer return. Sellers still need to watch return rates, reasons and the condition of returned stock. For seller-fulfilled orders, your return settings and return centre apply.",
+      ],
+      [
+        "Do high return rates affect my Walmart account?",
+        "They can. Return and refund issues feed into customer experience and seller performance. Prompt refunds, clear listings and fewer avoidable returns all help keep the account healthy.",
+      ],
+    ],
+    guidePlatform: "Walmart",
+  },
 };
 
 export function serviceTitle(slug: string, fallback: string) {

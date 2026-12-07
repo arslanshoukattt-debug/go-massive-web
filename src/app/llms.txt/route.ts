@@ -52,6 +52,7 @@ export function GET() {
     "",
     `- [About Go Massive](${SITE_URL}/about)`,
     `- [All services](${SITE_URL}/services)`,
+    `- [Amazon agency: services, how to choose and agency vs in-house](${SITE_URL}/amazon-agency)`,
     `- [Case studies](${SITE_URL}/case-studies)`,
     `- [Contact](${SITE_URL}/contact)`,
     "",

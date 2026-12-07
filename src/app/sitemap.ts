@@ -8,11 +8,12 @@ import { getPublishedPosts } from "../lib/blog";
 export const dynamic = "force-dynamic";
 
 // Bump when page content changes materially, so crawlers re-check it.
-const CONTENT_UPDATED = "2026-12-08";
+const CONTENT_UPDATED = "2026-12-09";
 
 const staticRoutes = [
   { path: "", priority: 1 },
   { path: "/services", priority: 0.8 },
+  { path: "/amazon-agency", priority: 0.9 },
   { path: "/case-studies", priority: 0.7 },
   { path: "/about", priority: 0.6 },
   { path: "/blog", priority: 0.7 },
