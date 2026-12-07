@@ -11,12 +11,12 @@ export function WhatsAppIcon({ size = 18 }: { size?: number }) {
 
 const newTab = { target: "_blank", rel: "noreferrer" } as const;
 
-/* Two buttons: message us on WhatsApp now, or book a 20-minute call. */
+/* Two buttons: message us on WhatsApp now, or book a 30-minute call. */
 export function ContactButtons({ className = "" }: { className?: string }) {
   return (
     <div className={`cx-buttons ${className}`}>
       <a href={BOOKING_URL} {...newTab} className="cx-btn cx-btn--book">
-        <CalendarDays size={18} aria-hidden="true" /> Book a 20-min call
+        <CalendarDays size={18} aria-hidden="true" /> Book a 30-min call
         <span className="sr-only"> (opens in a new tab)</span>
       </a>
       <a href={whatsappHref} {...newTab} className="cx-btn cx-btn--wa">
@@ -31,7 +31,7 @@ export function ContactButtons({ className = "" }: { className?: string }) {
 export function ContactCards() {
   const cards = [
     { key: "wa", href: whatsappHref, icon: <WhatsAppIcon size={26} />, label: "Quickest", title: "Message us on WhatsApp", copy: "Ask a question straight away. No form, no commitment.", external: true },
-    { key: "book", href: BOOKING_URL, icon: <CalendarDays size={26} aria-hidden="true" />, label: "20 minutes", title: "Book a call", copy: "Pick a time that suits you and talk to the team about your brand.", external: true },
+    { key: "book", href: BOOKING_URL, icon: <CalendarDays size={26} aria-hidden="true" />, label: "30 minutes", title: "Book a call", copy: "Pick a time that suits you and talk to the team about your brand.", external: true },
     { key: "mail", href: emailHref, icon: <Mail size={26} aria-hidden="true" />, label: "Write to us", title: EMAIL, copy: "Send us the details and we’ll come back with clear next steps.", external: false },
   ];
   return (

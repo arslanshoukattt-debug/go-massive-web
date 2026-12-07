@@ -26,7 +26,7 @@ export default function ContactPage() {
               <span>ABOUT YOUR BUSINESS.</span>
             </>
           }
-          description="Message us on WhatsApp, book a 20-minute call or email the team. Whichever is easiest for you."
+          description="Message us on WhatsApp, book a 30-minute call or email the team. Whichever is easiest for you."
         />
         <section className="section cx-section">
           <div className="container">
