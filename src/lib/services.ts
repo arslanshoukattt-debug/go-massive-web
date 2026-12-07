@@ -1395,6 +1395,157 @@ const content: Record<string, ServiceInput> = {
     visualItems: ["Commercial fit", "Channel readiness", "Measured expansion"],
     related: ["walmart", "ebay", "amazon-account-management"],
   },
+  "amazon-consulting": {
+    title: "EXPERT AMAZON ADVICE.",
+    accent: "FROM PEOPLE WHO OPERATE.",
+    description:
+      "Amazon consulting for brands that want a clear plan: an account audit, priorities ranked by commercial impact and advice your team can act on, from operators who run accounts daily.",
+    outcomes: [
+      "An honest view of what is holding the account back",
+      "Priorities ranked by commercial impact",
+      "A plan your team or ours can execute",
+    ],
+    problem: "Advice is only useful if it can be executed.",
+    problemCopy:
+      "Generic Amazon tips do not account for your margins, catalogue or team. Our consulting starts from your data and ends with specific actions, owners and a sequence that fits your capacity.",
+    scope: blocks([
+      [
+        "Account audit",
+        "Review catalogue, advertising, account health, pricing and inventory together, not as separate reports.",
+      ],
+      [
+        "Advertising review",
+        "Assess campaign structure, search-term waste and how spend connects to product margins.",
+      ],
+      [
+        "Catalogue and content review",
+        "Check listings, variations and creative against how shoppers search and compare.",
+      ],
+      [
+        "Growth strategy",
+        "Decide where to grow: products, keywords, launches or new marketplaces, with the trade-offs stated.",
+      ],
+      [
+        "Team guidance",
+        "Work alongside your in-house team on decisions, processes and reporting so the plan keeps moving.",
+      ],
+      [
+        "Decision support",
+        "Give a second opinion before big commitments such as a launch, a catalogue change or an agency switch.",
+      ],
+    ]),
+    steps: blocks([
+      [
+        "Understand the business",
+        "Review goals, economics, access and the questions you need answered.",
+      ],
+      [
+        "Diagnose the account",
+        "Work through the data and rank what matters by commercial impact.",
+      ],
+      [
+        "Deliver the plan",
+        "Present the findings and actions, then agree who executes what and when.",
+      ],
+    ]),
+    audience: [
+      "Brands with an in-house Amazon team",
+      "Founders deciding how to grow on Amazon",
+      "Teams weighing an agency or a new channel",
+    ],
+    faqs: questions([
+      [
+        "Do you also run the account after the consulting work?",
+        "You can choose. Some brands keep execution in-house and use our plan. Others move into account management with us. Nothing in the consulting work commits you to a management engagement.",
+      ],
+      [
+        "Which access do you need?",
+        "Usually user access to Seller Central or Vendor Central and the advertising console, with the permissions agreed up front. We never need your login details.",
+      ],
+    ]),
+    visual: "operations",
+    visualTitle: "Diagnose. Prioritise. Act.",
+    visualItems: ["Account audit", "Ranked priorities", "Action plan"],
+    proofSlug: outdoor,
+    related: [
+      "amazon-account-management",
+      "amazon-ppc",
+      "amazon-listing-optimization",
+    ],
+  },
+  "walmart-returns": {
+    title: "FEWER RETURNS.",
+    accent: "FASTER RESOLUTIONS.",
+    description:
+      "Walmart returns management for marketplace sellers: return settings, processing, refunds, return-reason analysis and catalogue fixes that stop the same returns coming back.",
+    outcomes: [
+      "Return settings that match your products and costs",
+      "Refunds and cases handled on time",
+      "The causes of returns found and fixed",
+    ],
+    problem: "Every return costs more than the refund.",
+    problemCopy:
+      "Shipping both ways, damaged stock, slow refunds and unhappy customers all add up. Most of that cost comes from a few products and a few causes. We handle returns day to day and work on those causes.",
+    scope: blocks([
+      [
+        "Return settings",
+        "Configure return policies, return centres and refund rules in Seller Center to suit your products and margins.",
+      ],
+      [
+        "Returnless refund rules",
+        "Decide when it is cheaper to refund without the item coming back, using item value and shipping cost.",
+      ],
+      [
+        "Processing and refunds",
+        "Track incoming returns, inspect outcomes and issue refunds within Walmart's timelines.",
+      ],
+      [
+        "Customer cases",
+        "Answer return questions and disputes quickly so they do not affect your seller performance.",
+      ],
+      [
+        "Return-reason analysis",
+        "Group returns by product and reason to find listing, sizing, packaging or quality problems.",
+      ],
+      [
+        "Catalogue fixes",
+        "Correct the listing details, images and expectations behind avoidable returns.",
+      ],
+    ]),
+    steps: blocks([
+      [
+        "Review the returns",
+        "Pull return volume, reasons, costs and current settings by product.",
+      ],
+      [
+        "Set the rules",
+        "Agree return settings, returnless rules and a response process.",
+      ],
+      [
+        "Manage and reduce",
+        "Handle returns day to day and fix the causes behind them.",
+      ],
+    ]),
+    audience: [
+      "Walmart sellers with rising return rates",
+      "Brands without a team for returns",
+      "Sellers expanding from Amazon to Walmart",
+    ],
+    faqs: questions([
+      [
+        "Can returns management be added to Walmart account management?",
+        "Yes. Many sellers add it to a wider Walmart engagement. It can also run on its own if another team already manages the rest of the account.",
+      ],
+      [
+        "Do you handle the physical returned items?",
+        "No. Returned items go to your return centre or to Walmart Fulfillment Services. We handle settings, refunds, cases and the analysis around them.",
+      ],
+    ]),
+    visual: "operations",
+    visualTitle: "Settle quickly. Fix the cause.",
+    visualItems: ["Return settings", "Refunds & cases", "Root-cause fixes"],
+    related: ["walmart", "amazon-listing-optimization", "ebay"],
+  },
 };
 export const services: Record<string, ServiceContent> = Object.fromEntries(
   serviceLinks.map((link) => {

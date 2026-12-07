@@ -66,11 +66,14 @@ export function HeroFilm() {
           />
         ) : (
           <>
+            {/* A real image paints first and counts as the largest paint; the
+                loop plays over it once its first frame is ready. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="hero-film-poster" src={POSTER} alt="" fetchPriority="high" decoding="async" />
             <video
               key="loop"
               className="hero-film-loop"
               src={LOOP}
-              poster={POSTER}
               autoPlay
               muted
               loop

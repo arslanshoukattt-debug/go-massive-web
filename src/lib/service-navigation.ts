@@ -13,6 +13,7 @@ export const serviceGroups = [
       { slug: "amazon-creative", name: "A+ Content & Brand Stores" },
       { slug: "amazon-product-launch", name: "Amazon Product Launch" },
       { slug: "amazon-account-health", name: "Account Health & Compliance" },
+      { slug: "amazon-consulting", name: "Amazon Consulting" },
     ],
   },
   {
@@ -43,6 +44,7 @@ export const serviceGroups = [
       { slug: "shopify-management", name: "Shopify Management" },
       { slug: "shopify-development", name: "Shopify Development" },
       { slug: "walmart", name: "Walmart Management" },
+      { slug: "walmart-returns", name: "Walmart Returns Management" },
       { slug: "tiktok-shop", name: "TikTok Shop" },
       { slug: "ebay", name: "eBay Wholesale & White Label" },
       { slug: "temu", name: "Temu Management" },
