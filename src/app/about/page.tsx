@@ -8,7 +8,7 @@ import { ClosingCTA } from "../../components/Editorial";
 import { InView } from "../../components/InView";
 import { StatCounter } from "../../components/StatCounter";
 import { PageReveal } from "../../components/PageReveal";
-import { AlignmentVisual, CityClock, ExpectPanels } from "../../components/AboutParts";
+import { AgencyOrbit, CityClock, ExpectPanels } from "../../components/AboutParts";
 import { agencyStats } from "../../lib/case-studies";
 import { pageMetadata } from "../../lib/seo";
 import { ContactButtons, ContactCards } from "../../components/ContactActions";
@@ -57,7 +57,7 @@ export default function AboutPage() {
           <div className="container ab-hero-grid">
             <div className="ab-hero-copy">
               <nav className="ab-crumb" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><span aria-current="page">About</span></nav>
-              <p className="ab-pill"><span className="svx-dot" />This is Go Massive</p>
+              <p className="ab-pill">This is Go Massive</p>
               <h1>YOUR BUSINESS.<br /><span>OUR RESPONSIBILITY.</span></h1>
               <p className="ab-lead">
                 Go Massive is an ecommerce growth team for brand owners and
@@ -70,7 +70,11 @@ export default function AboutPage() {
                 <Link href="/case-studies" className="ab-quiet">See our work <ArrowRight size={17} /></Link>
               </div>
             </div>
-            <AlignmentVisual />
+            <AgencyOrbit stats={[
+              { value: agencyStats[0].value, label: "Brands managed" },
+              { value: agencyStats[2].value, label: "Revenue managed" },
+              { value: agencyStats[3].value, label: "Client retention" },
+            ]} />
           </div>
         </section>
 
@@ -154,6 +158,42 @@ export default function AboutPage() {
                   ))}
                 </ul>
               </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="ab-real" aria-labelledby="ab-real-title">
+          <div className="container">
+            <p className="ab-real-label" data-reveal>The real team behind the work</p>
+            <h2 id="ab-real-title" className="ab-real-title" data-reveal>
+              Most agencies sell the work.<br />
+              <span>We do the work.</span>
+            </h2>
+            <div className="ab-real-grid">
+              <div className="ab-real-story" data-reveal>
+                <p>
+                  Plenty of marketing agencies win the client, then hand the
+                  account to someone else to run. You lose sight of who is doing
+                  the work, and nobody has full control of the result.
+                </p>
+                <p className="ab-real-strong">
+                  Go Massive is the operating team behind the brands we grow. Our
+                  own people run your account every day, so we keep full control
+                  of the work and full responsibility for the outcome.
+                </p>
+              </div>
+              <ul className="ab-real-points">
+                {[
+                  ["Our own team", "The people you meet are the people doing the work."],
+                  ["Hands on every day", "Listings, catalogue, ads, creative and reporting, run by us."],
+                  ["Full control", "One team holds the account, so nothing gets lost between suppliers."],
+                ].map(([t, c]) => (
+                  <li key={t} data-reveal>
+                    <Check size={20} aria-hidden="true" />
+                    <div><strong>{t}</strong><span>{c}</span></div>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </section>
