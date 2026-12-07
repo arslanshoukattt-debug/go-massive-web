@@ -3,20 +3,20 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "rea
 import { ArrowUp, CalendarDays, Mail, MessageSquareText, X } from "lucide-react";
 import { BOOKING_URL, EMAIL, emailHref, whatsappHref } from "../lib/contact";
 import { WhatsAppIcon } from "./ContactActions";
+import { GREETING_REPLY, NO_MATCH, matchTopic, startChips, topics, type Topic, type TopicId } from "../lib/assistant-answers";
 
 /* The website chat: a round button bottom right that opens an assistant.
- * Answers come from /api/assistant (Claude, using the site's own content).
+ * Answers are set replies from src/lib/assistant-answers.ts, picked by the
+ * topic buttons or by keywords in a typed question (no AI, no API cost).
  * "Leave your details" sends name, email and message to HubSpot through
- * /api/assistant/lead, protected by hCaptcha. If the assistant is not
- * available, the chat offers WhatsApp, a call and email instead. */
+ * /api/assistant/lead, protected by hCaptcha. */
 
-type Turn = { role: "user" | "assistant"; text: string; contact?: boolean };
+type Turn = { role: "user" | "assistant"; text: string; contact?: boolean; next?: Topic["next"] };
 type HCaptcha = { render: (el: HTMLElement, opts: { sitekey: string; callback: (t: string) => void; "expired-callback": () => void }) => string; reset: (id?: string) => void };
 
 const SITEKEY = process.env.NEXT_PUBLIC_HCAPTCHA_SITEKEY;
 const STORE = "gm-chat";
-const GREETING = "Hi! I’m the Go Massive assistant. Ask me about our services, how we work or the results we’ve delivered, and I can help you book a free 30-minute call.";
-const QUICK = ["Our services", "Pricing", "How we work"];
+const GREETING = "Hi! I’m the Go Massive assistant. Pick a topic below or type a question about our services, pricing or results. I can also help you book a free 30-minute call.";
 
 // Turn plain URLs in a reply into links.
 function linkify(text: string): ReactNode[] {
@@ -128,24 +128,30 @@ export function ChatAssistant() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
-  async function ask(question: string) {
+  function ask(question: string, picked?: Topic) {
     const q = question.trim();
     if (!q || busy) return;
-    const next: Turn[] = [...turns, { role: "user", text: q }];
-    setTurns(next);
+    setTurns((t) => [...t, { role: "user", text: q }]);
     setText("");
+    setLead(false);
     setBusy(true);
-    const res = await fetch("/api/assistant", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ messages: next.filter((t) => !t.contact).map(({ role, text }) => ({ role, text })) }),
-    }).catch(() => null);
-    const data = res ? await res.json().catch(() => null) : null;
-    setBusy(false);
-    if (res?.ok && data?.reply) setTurns((t) => [...t, { role: "assistant", text: data.reply }]);
-    else if (res?.status === 429) setTurns((t) => [...t, { role: "assistant", text: "You’ve sent a lot of messages. Please reach the team directly:", contact: true }]);
-    else setTurns((t) => [...t, { role: "assistant", text: "I can’t answer just now, but the team can. Reach us directly:", contact: true }]);
+    const found = picked ?? matchTopic(q);
+    const reply: Turn =
+      found === "greeting" ? { role: "assistant", text: GREETING_REPLY }
+      : found ? { role: "assistant", text: found.answer, next: found.next, contact: found.id === "start" }
+      : { role: "assistant", text: NO_MATCH, contact: true, next: ["lead", ...startChips] };
+    // A short pause so the reply reads like a reply, not a page jump.
+    setTimeout(() => { setBusy(false); setTurns((t) => [...t, reply]); }, 450 + Math.min(reply.text.length, 400));
   }
+
+  function chip(id: TopicId | "book" | "lead") {
+    if (id === "book") return book();
+    if (id === "lead") return setLead(true);
+    const t = topics.find((x) => x.id === id)!;
+    ask(t.question, t);
+  }
+  const lastNext = [...turns].reverse().find((t) => t.role === "assistant" && t.next)?.next;
+  const chips = [...new Set<TopicId | "book" | "lead">([...(lastNext ?? startChips), "book", "lead"])];
 
   function book() {
     window.open(BOOKING_URL, "_blank", "noreferrer");
@@ -163,7 +169,7 @@ export function ChatAssistant() {
             </span>
             <div>
               <strong>Go Massive Assistant</strong>
-              <span><i aria-hidden="true" /> Online · usually replies instantly</span>
+              <span><i aria-hidden="true" /> Online · instant answers</span>
             </div>
             <button type="button" className="gc-close" onClick={() => setOpen(false)} aria-label="Close chat"><X size={18} /></button>
           </div>
@@ -181,9 +187,11 @@ export function ChatAssistant() {
               <LeadForm onDone={(name) => { setLead(false); setTurns((t) => [...t, { role: "assistant", text: `Thanks${name ? `, ${name.split(" ")[0]}` : ""}! Your details are with the team and we’ll be in touch soon.` }]); }} />
             ) : (
               <div className="gc-chips">
-                {QUICK.map((q) => <button key={q} type="button" onClick={() => ask(q === "Pricing" ? "How does your pricing work?" : q === "Our services" ? "What services do you offer?" : "How do you work with brands?")}>{q}</button>)}
-                <button type="button" className="gc-chip--book" onClick={book}>Book a free call</button>
-                <button type="button" onClick={() => setLead(true)}>Leave your details</button>
+                {chips.map((id) => (
+                  <button key={id} type="button" className={id === "book" ? "gc-chip--book" : undefined} onClick={() => chip(id)}>
+                    {id === "book" ? "Book a free call" : id === "lead" ? "Leave your details" : topics.find((x) => x.id === id)!.chip}
+                  </button>
+                ))}
               </div>
             )}
           </div>
@@ -193,7 +201,7 @@ export function ChatAssistant() {
             <button type="submit" disabled={!text.trim() || busy} aria-label="Send"><ArrowUp size={18} /></button>
           </form>
           <p className="gc-note">
-            Automated assistant · answers come from our website.
+            Automated assistant with set answers. For anything else, the team replies directly.
             {SITEKEY && <> Details you send are protected by hCaptcha (<a href="https://www.hcaptcha.com/privacy" target="_blank" rel="noreferrer">Privacy</a> · <a href="https://www.hcaptcha.com/terms" target="_blank" rel="noreferrer">Terms</a>).</>}
           </p>
         </div>
