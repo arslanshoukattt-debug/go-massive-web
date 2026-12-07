@@ -11,6 +11,7 @@ import "./home-sections.css";
 import "./service-v2.css";
 import "./work-about.css";
 import { SITE_URL } from "../lib/site";
+import { ChatAssistant } from "../components/ChatAssistant";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -94,6 +95,7 @@ export default function RootLayout({
           }}
         />
         {children}
+        <ChatAssistant />
         <Script id="google-analytics-config" strategy="afterInteractive">
           {`window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
