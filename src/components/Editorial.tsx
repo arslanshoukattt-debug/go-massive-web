@@ -6,6 +6,8 @@ import Link from "next/link";
 import { ArrowUpRight, Check, Mail } from "lucide-react";
 import type { ReactNode } from "react";
 import { agencyStats, type CaseStudy } from "../lib/case-studies";
+import { ContactButtons } from "./ContactActions";
+import { emailHref } from "../lib/contact";
 
 export function SectionHeading({
   index,
@@ -45,12 +47,15 @@ export function ClosingCTA() {
             Tell us where growth is getting stuck. We’ll discuss the priorities,
             scope and whether our fee model fits your business.
           </p>
-          <Link href="/growth-audit" className="gm-button gm-button--dark">
-            Book a growth call <ArrowUpRight size={18} />
-          </Link>
-          <a className="closing-email" href="mailto:info@go-massive.com">
-            Email us <Mail size={16} />
-          </a>
+          <ContactButtons className="cx-buttons--closing" />
+          <div className="closing-links">
+            <a className="closing-email" href={emailHref}>
+              Email us <Mail size={16} />
+            </a>
+            <Link className="closing-email" href="/growth-audit">
+              Request a growth audit <ArrowUpRight size={16} />
+            </Link>
+          </div>
           <p className="closing-assurance">
             <Check size={17} /> Clear next steps — even if we’re not the right
             fit.

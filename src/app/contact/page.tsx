@@ -5,6 +5,7 @@ import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
 import { PageIntro, ClosingCTA } from "../../components/Editorial";
 import { pageMetadata } from "../../lib/seo";
+import { ContactCards } from "../../components/ContactActions";
 export const metadata: Metadata = pageMetadata({
   title: "Contact Go Massive | eCommerce Growth Agency",
   description:
@@ -25,18 +26,16 @@ export default function ContactPage() {
               <span>ABOUT YOUR BUSINESS.</span>
             </>
           }
-          description="Tell us what you sell, where you sell it and what you need help with. Email us or request a growth audit."
+          description="Message us on WhatsApp, book a 30-minute call or email the team. Whichever is easiest for you."
         />
-        <section className="section">
+        <section className="section cx-section">
+          <div className="container">
+            <ContactCards />
+          </div>
+        </section>
+        <section className="section cx-more">
           <div className="container contact-grid">
             <div className="contact-options">
-              <a href="mailto:info@go-massive.com">
-                <div>
-                  <span>WRITE TO US</span>
-                  <strong>info@go-massive.com</strong>
-                </div>
-                <ArrowUpRight size={24} />
-              </a>
               <Link href="/growth-audit">
                 <div>
                   <span>TELL US ABOUT YOUR ACCOUNT</span>

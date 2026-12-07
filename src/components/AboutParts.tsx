@@ -60,3 +60,46 @@ export function CityClock({ zone }: { zone: string }) {
   }, [zone]);
   return <span className="ab-clock" aria-label="Local time">{t ?? "--:--"}<i aria-hidden="true" /></span>;
 }
+
+/* One agency for every channel: the platforms circle Go Massive on two
+ * slow rings, with three track-record figures beside them. The rings
+ * stand still under reduced motion. Logos only, no partnership claims. */
+const outerRing: [string, string][] = [["Shopify", "shopify"], ["Klaviyo", "klaviyo"], ["eBay", "ebay"], ["Google Ads", "googleads"], ["Meta", "meta"]];
+const innerRing: [string, string][] = [["Amazon", "amazon"], ["Walmart", "walmart"], ["TikTok Shop", "tiktok"], ["Temu", "temu"]];
+
+function Ring({ items, kind }: { items: [string, string][]; kind: "outer" | "inner" }) {
+  return (
+    <div className={`ab-ring ab-ring--${kind}`} style={{ "--n": items.length } as CSSProperties}>
+      {items.map(([name, file], i) => (
+        <span key={name} className="ab-sat" style={{ "--i": i } as CSSProperties}>
+          <span className="ab-sat-tile">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`/platforms/color/${file}.svg`} alt={name} />
+          </span>
+        </span>
+      ))}
+    </div>
+  );
+}
+
+export function AgencyOrbit({ stats }: { stats: { value: string; label: string }[] }) {
+  return (
+    <div className="ab-orbit-wrap">
+      <p className="ab-orbit-title">One agency for all your needs</p>
+      <div className="ab-orbit">
+      <Ring items={outerRing} kind="outer" />
+      <Ring items={innerRing} kind="inner" />
+      <div className="ab-core">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/brand/go-massive.webp" alt="Go Massive" />
+      </div>
+      {stats.map((s, i) => (
+        <p key={s.label} className={`ab-signal ab-signal--${i}`}>
+          <strong>{s.value}</strong>
+          <span>{s.label}</span>
+        </p>
+      ))}
+      </div>
+    </div>
+  );
+}
