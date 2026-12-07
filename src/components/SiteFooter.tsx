@@ -84,6 +84,23 @@ export function SiteFooter() {
           </div>
         </div>
         <div className="footer-reviews"><ReviewBadges inline /></div>
+        {/* The name, set large across the full width (decorative). */}
+        <svg className="footer-wordmark" viewBox="0 0 1000 150" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="fw-red" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stopColor="#ff4b55" />
+              <stop offset="1" stopColor="#b80f18" />
+            </linearGradient>
+            <linearGradient id="fw-light" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#ffffff" />
+              <stop offset="1" stopColor="#5d656c" />
+            </linearGradient>
+          </defs>
+          <text x="0" y="132" textLength="1000" lengthAdjust="spacingAndGlyphs">
+            <tspan fill="url(#fw-red)">GO</tspan>
+            <tspan fill="url(#fw-light)" dx="24">MASSIVE</tspan>
+          </text>
+        </svg>
         <div className="footer-bottom">
           <span>
             © {new Date().getFullYear()} Go Massive. All rights reserved.

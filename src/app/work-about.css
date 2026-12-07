@@ -538,3 +538,81 @@
 @media (prefers-reduced-motion: reduce) {
   .ab-ring, .ab-sat-tile img, .ab-core::after { animation: none; }
 }
+
+/* ---- Footer: the name across the full width ---- */
+.footer-wordmark { display: block; width: 100%; height: auto; margin: 36px 0 6px; overflow: visible; }
+.footer-wordmark text { font-size: 168px; font-weight: 800; letter-spacing: -0.04em; font-family: inherit; }
+
+/* ---- Website chat assistant ---- */
+.gc-launcher {
+  position: fixed; right: 22px; bottom: 22px; z-index: 90;
+  display: grid; place-items: center; width: 60px; height: 60px; border: 0; border-radius: 50%;
+  background: #e91a24; color: #fff; cursor: pointer;
+  box-shadow: 0 0 0 3px #fff, 0 14px 32px rgba(7, 9, 10, 0.35);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+.gc-launcher:hover { transform: scale(1.06); }
+.gc-launcher.is-open { background: #07090a; }
+.gc-launcher:focus-visible { outline: 3px solid #07090a; outline-offset: 3px; }
+.gc-panel {
+  position: fixed; right: 22px; bottom: 96px; z-index: 90;
+  display: flex; flex-direction: column; width: 380px; height: min(620px, calc(100vh - 130px));
+  border-radius: 22px; overflow: hidden; background: #fff; color: #07090a;
+  box-shadow: 0 30px 70px rgba(7, 9, 10, 0.32); border: 1px solid rgba(7, 9, 10, 0.08);
+  animation: gc-in 0.25s ease both;
+}
+@keyframes gc-in { from { opacity: 0; transform: translateY(12px) scale(0.98); } }
+.gc-head {
+  display: flex; align-items: center; gap: 12px; padding: 16px 16px 14px;
+  background: #07090a; color: #fff; border-bottom: 3px solid #e91a24;
+  background-image: radial-gradient(80% 120% at 100% 0%, rgba(233, 26, 36, 0.35), transparent 70%);
+}
+.gc-avatar { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: #000; border: 1px solid rgba(255, 255, 255, 0.15); overflow: hidden; }
+.gc-avatar img { width: 90%; height: auto; }
+.gc-head strong { display: block; font-size: 16px; letter-spacing: -0.02em; }
+.gc-head span { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: #b9c0c6; }
+.gc-head span i { width: 8px; height: 8px; border-radius: 50%; background: #25d366; }
+.gc-close { margin-left: auto; display: grid; place-items: center; width: 34px; height: 34px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.1); color: #fff; cursor: pointer; }
+.gc-close:hover { background: rgba(255, 255, 255, 0.2); }
+.gc-body { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; background: #f7f6f3; }
+.gc-msg { max-width: 88%; margin: 0; }
+.gc-msg p, p.gc-msg { margin: 0; padding: 11px 14px; border-radius: 16px; font-size: 14.5px; line-height: 1.5; white-space: pre-wrap; }
+.gc-msg--bot { align-self: flex-start; }
+.gc-msg--bot p, p.gc-msg--bot { background: #fff; border: 1px solid rgba(7, 9, 10, 0.08); border-top-left-radius: 4px; }
+.gc-msg--me { align-self: flex-end; }
+.gc-msg--me p { background: #07090a; color: #fff; border-top-right-radius: 4px; }
+.gc-msg a { color: #e91a24; font-weight: 600; text-decoration: underline; word-break: break-word; }
+.gc-typing { display: flex !important; gap: 5px; }
+.gc-typing i { width: 7px; height: 7px; border-radius: 50%; background: #8c949b; animation: gc-dot 1s infinite ease-in-out; }
+.gc-typing i:nth-child(2) { animation-delay: 0.15s; }
+.gc-typing i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes gc-dot { 50% { transform: translateY(-4px); opacity: 0.5; } }
+.gc-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.gc-chips button { padding: 9px 14px; border-radius: 999px; border: 1px solid rgba(7, 9, 10, 0.18); background: #fff; color: #07090a; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.gc-chips button:hover { border-color: #07090a; }
+.gc-chips .gc-chip--book { background: #e91a24; border-color: #e91a24; color: #fff; }
+.gc-contact { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.gc-contact a { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 999px; background: #07090a; color: #fff !important; font-size: 13px; font-weight: 600; text-decoration: none !important; }
+.gc-contact a:first-child { background: #25d366; color: #06301a !important; }
+.gc-lead { display: grid; gap: 8px; padding: 14px; border-radius: 16px; background: #fff; border: 1px solid rgba(7, 9, 10, 0.1); }
+.gc-lead p { margin: 0 0 2px; font-size: 14px; font-weight: 600; }
+.gc-lead input, .gc-lead textarea { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(7, 9, 10, 0.18); font: inherit; font-size: 14px; resize: vertical; }
+.gc-lead input:focus, .gc-lead textarea:focus { outline: 2px solid #e91a24; outline-offset: 0; border-color: transparent; }
+.gc-lead button { padding: 12px; border: 0; border-radius: 999px; background: #07090a; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.gc-lead button:disabled { opacity: 0.45; cursor: not-allowed; }
+.gc-captcha { min-height: 0; }
+.gc-err { color: #b80f18; font-weight: 600 !important; }
+.gc-input { display: flex; gap: 8px; padding: 12px 12px 6px; border-top: 1px solid rgba(7, 9, 10, 0.08); }
+.gc-input input { flex: 1; min-width: 0; padding: 12px 14px; border-radius: 999px; border: 1px solid rgba(7, 9, 10, 0.15); font: inherit; font-size: 15px; }
+.gc-input input:focus { outline: 2px solid #e91a24; border-color: transparent; }
+.gc-input button { display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; border: 0; border-radius: 50%; background: #e91a24; color: #fff; cursor: pointer; }
+.gc-input button:disabled { background: #d5d8db; cursor: not-allowed; }
+.gc-note { margin: 0; padding: 2px 16px 12px; font-size: 11px; line-height: 1.5; color: #8c949b; text-align: center; }
+.gc-note a { color: inherit; text-decoration: underline; }
+@media (max-width: 600px) {
+  .gc-launcher { right: 16px; bottom: 16px; width: 56px; height: 56px; }
+  .gc-panel { right: 8px; left: 8px; bottom: 84px; width: auto; height: calc(100dvh - 100px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gc-panel, .gc-typing i { animation: none; }
+}
