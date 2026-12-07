@@ -633,7 +633,7 @@
   },
   {
     "title": "Amazon A+ content not showing? Find where it stopped",
-    "seoTitle": "Amazon A+ Content Not Showing: Troubleshooting | Go Massive",
+    "seoTitle": "Amazon A+ Content Not Showing? How to Fix It | Go Massive",
     "description": "Troubleshoot branded-ASIN A+ Content access, unrecognized ASINs, rejected submissions, and approved content that is not visible, with a clear support handoff.",
     "category": "Amazon · Catalog",
     "visualHeadline": [
@@ -845,8 +845,8 @@
   {
     "slug": "ebay-item-not-received-response",
     "title": "eBay item not received: what to do in the first 3 business days",
-    "seoTitle": "eBay Item Not Received: Seller Response Guide | Go Massive",
-    "description": "Respond to an eBay item-not-received request using delivery evidence, acceptance scans, refund or replacement options, and a separate carrier investigation.",
+    "seoTitle": "eBay Item Not Received? What Sellers Do First | Go Massive",
+    "description": "eBay item not received? What sellers should do in the first 3 business days: check tracking, send evidence, refund or replace, protect your defect rate.",
     "category": "eBay · Order Operations",
     "author": "Go Massive",
     "publishedAt": "2026-10-26T14:00:00.000Z",
@@ -1387,7 +1387,7 @@
   {
     "slug": "walmart-item-setup-error-triage",
     "title": "Walmart item setup errors: diagnose, correct and verify the feed",
-    "seoTitle": "Fix Walmart Item Setup Errors | Go Massive",
+    "seoTitle": "Walmart Item Setup Errors: How to Fix Them | Go Massive",
     "description": "Find the failed SKU and field, protect existing catalog data, correct Walmart item setup errors, and verify processing, publication, and displayed content.",
     "category": "Walmart · Catalog Operations",
     "author": "Go Massive",
@@ -1505,12 +1505,12 @@
   {
     "slug": "ebay-bundle-discounts-setup",
     "title": "eBay bundle discounts: set up tiers without losing margin",
-    "seoTitle": "How to Set Up eBay Bundle Discounts | Go Massive",
+    "seoTitle": "How to Set Up Bundle Discounts on eBay | Go Massive",
     "visualHeadline": [
       "Choose your tiers.",
       "Protect your margin."
     ],
-    "description": "Set up eBay bundle discounts, review listing exclusions and promotion interactions, and understand shipping, the $100 cap, and partial returns.",
+    "description": "How to set up bundle discounts on eBay step by step: choose tiers and listings, avoid exclusions, protect margin, and handle the $100 cap and partial returns.",
     "category": "eBay · Seller Operations",
     "author": "Go Massive",
     "publishedAt": "2026-11-03T15:00:00.000Z",
@@ -1720,12 +1720,12 @@
   {
     "slug": "walmart-return-refund-workflow",
     "title": "Walmart returns and refunds: a Seller Center workflow",
-    "seoTitle": "Walmart Seller Returns and Refunds Workflow | Go Massive",
+    "seoTitle": "Walmart Seller Returns Management: Workflow | Go Massive",
     "visualHeadline": [
       "Check the return.",
       "Confirm the next action."
     ],
-    "description": "Manage US seller-fulfilled Walmart returns: check refund status, act within 48 hours, verify dispute eligibility, and keep the evidence and case number together.",
+    "description": "Walmart seller returns management: what to automate in Seller Center, the 48-hour refund window, dispute eligibility, and the evidence to keep for each return.",
     "category": "Walmart · Seller Operations",
     "author": "Go Massive",
     "publishedAt": "2026-11-05T15:00:00.000Z",
