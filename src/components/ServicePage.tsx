@@ -13,7 +13,9 @@ import { PageReveal } from "./PageReveal";
 import { serviceArt } from "../lib/service-art";
 import { ServiceArtwork } from "./ServiceArtwork";
 import { ServiceVisual } from "./ServiceVisual";
-import { breadcrumbJsonLd, serviceJsonLd } from "../lib/seo";
+import { breadcrumbJsonLd, faqJsonLd, serviceJsonLd } from "../lib/seo";
+import { serviceSeo } from "../lib/service-seo";
+import { getPublishedPosts } from "../lib/blog";
 import { services, type ServiceContent } from "../lib/services";
 import { caseStudies, agencyStats } from "../lib/case-studies";
 
@@ -21,7 +23,14 @@ export function ServicePage({ service }: { service: ServiceContent }) {
   const path = `/services/${service.slug}`;
   const art = serviceArt[service.visual];
   const proof = caseStudies.find((study) => study.slug === service.proofSlug);
+  const seo = serviceSeo[service.slug];
+  const guides = seo?.guidePlatform
+    ? getPublishedPosts()
+        .filter((post) => post.category.startsWith(`${seo.guidePlatform} ·`))
+        .slice(0, 3)
+    : [];
   const faqs = [
+    ...(seo?.faqs.map(([question, answer]) => ({ question, answer })) ?? []),
     ...service.faqs,
     {
       question: "How do your fees work?",
@@ -45,9 +54,11 @@ export function ServicePage({ service }: { service: ServiceContent }) {
             __html: JSON.stringify([
               serviceJsonLd({
                 name: service.name,
-                description: service.description,
+                description: seo?.description ?? service.description,
                 path,
+                serviceType: seo?.keyword,
               }),
+              faqJsonLd(faqs),
               breadcrumbJsonLd([
                 { name: "Home", path: "/" },
                 { name: "Services", path: "/services" },
@@ -71,11 +82,13 @@ export function ServicePage({ service }: { service: ServiceContent }) {
               </nav>
               <div className="svx-hero-grid">
                 <div className="svx-hero-copy">
-                  <p className="svx-label"><span className="svx-dot" />{service.groupName} · {service.name}</p>
-                  <h1>
-                    {service.title}
-                    <br />
-                    <span>{service.accent}</span>
+                  <h1 className="svx-h1">
+                    <span className="svx-label svx-h1-kicker"><span className="svx-dot" aria-hidden="true" />{seo?.keyword ?? service.name}</span>
+                    <span className="svx-h1-main">
+                      {service.title}
+                      <br />
+                      <span>{service.accent}</span>
+                    </span>
                   </h1>
                   <p className="svx-lead">{service.description}</p>
                   <ul className="svx-outcomes">
@@ -130,6 +143,24 @@ export function ServicePage({ service }: { service: ServiceContent }) {
             </nav>
           </div>
         </section>
+
+        {seo && (
+          <section className="section svx-summary" aria-labelledby="svx-summary-title">
+            <div className="container">
+              <div className="svx-head svx-summary-head" data-reveal>
+                <div>
+                  <p className="section-label">{service.groupName} · {service.name}</p>
+                  <h2 id="svx-summary-title">{seo.question}</h2>
+                </div>
+                <div className="svx-summary-copy">
+                  {seo.summary.map((paragraph) => (
+                    <p key={paragraph.slice(0, 32)}>{paragraph}</p>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
 
         <section id="scope" className="section svx-scope">
           <div className="container">
@@ -262,6 +293,32 @@ export function ServicePage({ service }: { service: ServiceContent }) {
             </div>
           </div>
         </section>
+
+        {guides.length > 0 && (
+          <section className="section svx-guides" aria-labelledby="svx-guides-title">
+            <div className="container">
+              <div className="svx-head" data-reveal>
+                <div>
+                  <p className="section-label">{seo?.guidePlatform} guides</p>
+                  <h2 id="svx-guides-title">LEARN THE DETAIL.<br /><span>FROM OUR OPERATORS.</span></h2>
+                </div>
+                <p>Practical {seo?.guidePlatform} guides written by the team that runs these accounts.</p>
+              </div>
+              <ul className="svx-guide-list" data-reveal>
+                {guides.map((post) => (
+                  <li key={post.slug}>
+                    <Link href={`/blog/${post.slug}`}>
+                      <span className="svx-guide-cat">{post.category}</span>
+                      <strong>{post.title}</strong>
+                      <ArrowUpRight size={18} aria-hidden="true" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <Link href="/blog" className="gm-text-link svx-guides-all">All insights <ArrowRight size={16} /></Link>
+            </div>
+          </section>
+        )}
 
         <section className="section svx-related">
           <div className="container">

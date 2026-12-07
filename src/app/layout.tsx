@@ -11,6 +11,7 @@ import "./home-sections.css";
 import "./service-v2.css";
 import "./work-about.css";
 import { SITE_URL } from "../lib/site";
+import { ORGANIZATION_ID, WEBSITE_ID } from "../lib/seo";
 import { ChatAssistant } from "../components/ChatAssistant";
 
 const geistSans = Geist({
@@ -25,7 +26,7 @@ const geistMono = Geist_Mono({
 
 const SITE_TITLE = "Go Massive | Amazon & Ecommerce Growth Agency";
 const SITE_DESCRIPTION =
-  "Amazon account management, paid advertising and ecommerce services. Go Massive combines soft operating fees with profit share to grow alongside your business.";
+  "Amazon and ecommerce growth agency: account management, PPC, Walmart, TikTok Shop and Shopify. 200+ accounts managed. Soft fees plus profit share.";
 
 export const viewport: Viewport = {
   themeColor: "#ffffff",
@@ -50,29 +51,73 @@ export const metadata: Metadata = {
   },
 };
 
-const organizationJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "Go Massive",
-  url: SITE_URL,
-  logo: `${SITE_URL}/brand/go-massive.webp`,
-  description: SITE_DESCRIPTION,
-  sameAs: ["https://www.linkedin.com/company/go-massive/"],
-  address: [
-    {
-      "@type": "PostalAddress",
-      addressLocality: "Austin",
-      addressRegion: "TX",
-      addressCountry: "US",
+const organizationJsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": ["Organization", "ProfessionalService"],
+    "@id": ORGANIZATION_ID,
+    name: "Go Massive",
+    alternateName: "Massive",
+    url: SITE_URL,
+    logo: `${SITE_URL}/brand/go-massive.webp`,
+    image: `${SITE_URL}/opengraph-image`,
+    email: "info@go-massive.com",
+    description:
+      "Go Massive is an Amazon and ecommerce growth agency. It manages Amazon accounts, marketplace advertising, Walmart, TikTok Shop, eBay, Temu and Shopify for ecommerce brands, combining soft operating fees with profit share.",
+    slogan: "We win when you grow. Literally.",
+    knowsAbout: [
+      "Amazon account management",
+      "Amazon PPC advertising",
+      "Amazon listing optimization",
+      "Amazon A+ Content",
+      "Walmart Marketplace",
+      "TikTok Shop",
+      "eBay",
+      "Temu",
+      "Shopify",
+      "Google Ads",
+      "Meta advertising",
+      "Ecommerce SEO",
+      "Email marketing",
+    ],
+    sameAs: [
+      "https://www.linkedin.com/company/go-massive/",
+      "https://clutch.co/profile/go-massive",
+      "https://www.trustpilot.com/review/go-massive.com",
+    ],
+    address: [
+      {
+        "@type": "PostalAddress",
+        streetAddress: "5900 Balcones Drive",
+        addressLocality: "Austin",
+        addressRegion: "TX",
+        addressCountry: "US",
+      },
+      {
+        "@type": "PostalAddress",
+        addressLocality: "Lahore",
+        addressRegion: "Punjab",
+        addressCountry: "PK",
+      },
+    ],
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "sales",
+      email: "info@go-massive.com",
+      url: `${SITE_URL}/growth-audit`,
+      availableLanguage: ["English"],
     },
-    {
-      "@type": "PostalAddress",
-      addressLocality: "Lahore",
-      addressRegion: "Punjab",
-      addressCountry: "PK",
-    },
-  ],
-};
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": WEBSITE_ID,
+    name: "Go Massive",
+    url: SITE_URL,
+    publisher: { "@id": ORGANIZATION_ID },
+    inLanguage: "en",
+  },
+];
 
 export default function RootLayout({
   children,

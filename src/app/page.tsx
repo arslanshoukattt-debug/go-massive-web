@@ -69,8 +69,7 @@ export default function Home() {
               <div className="hero-film-rings"><span /><span /><span /></div>
             </div>
             <div className="container hero-film-copy">
-              <p className="hero-film-label">Amazon, advertising and ecommerce</p>
-              <HeroHeadline />
+              <HeroHeadline kicker="Amazon & ecommerce growth agency" />
               <p className="hero-description">
                 Your growth should fund our success. We connect strategy,
                 marketplaces, advertising and creative — with soft fees to keep

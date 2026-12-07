@@ -7,6 +7,9 @@ import { getPublishedPosts } from "../lib/blog";
 
 export const dynamic = "force-dynamic";
 
+// Bump when page content changes materially, so crawlers re-check it.
+const CONTENT_UPDATED = "2026-12-08";
+
 const staticRoutes = [
   { path: "", priority: 1 },
   { path: "/services", priority: 0.8 },
@@ -21,6 +24,7 @@ const staticRoutes = [
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticEntries = staticRoutes.map(({ path, priority }) => ({
     url: `${BASE_URL}${path}`,
+    lastModified: CONTENT_UPDATED,
     changeFrequency: "monthly" as const,
     priority,
   }));
@@ -33,6 +37,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const serviceEntries = serviceList.map((service) => ({
     url: `${BASE_URL}/services/${service.slug}`,
+    lastModified: CONTENT_UPDATED,
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }));

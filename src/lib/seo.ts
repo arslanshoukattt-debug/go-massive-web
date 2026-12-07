@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 
 import { SITE_URL } from "./site";
 const SITE_NAME = "Go Massive";
+export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
+export const WEBSITE_ID = `${SITE_URL}/#website`;
 
 type PageMetadataInput = {
   title: string;
@@ -62,22 +64,37 @@ export function serviceJsonLd({
   name,
   description,
   path,
+  serviceType,
 }: {
   name: string;
   description: string;
   path: string;
+  serviceType?: string;
 }) {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
+    "@id": `${SITE_URL}${path}#service`,
     name,
     description,
     url: `${SITE_URL}${path}`,
-    serviceType: name,
-    provider: {
-      "@type": "Organization",
-      name: SITE_NAME,
-      url: SITE_URL,
+    serviceType: serviceType ?? name,
+    provider: { "@id": ORGANIZATION_ID },
+    audience: {
+      "@type": "BusinessAudience",
+      audienceType: "Ecommerce brands and marketplace sellers",
     },
+  };
+}
+
+export function faqJsonLd(faqs: { question: string; answer: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: { "@type": "Answer", text: faq.answer },
+    })),
   };
 }

@@ -314,3 +314,36 @@
 .sf-layer { justify-content: flex-start; gap: 12px; }
 .sf--search .sf-stage { aspect-ratio: 5 / 2.6; }
 .sf--search .sf-results { top: 32%; }
+
+/* SEO layer: keyword kicker lives inside the H1 but keeps the pill look. */
+.svx-hero-copy h1.svx-h1 { margin: 0; }
+.svx-hero-copy h1 .svx-h1-kicker { display: inline-flex; color: #c3c9ce; font-size: 12px; line-height: 1.4; font-weight: 600; letter-spacing: 0.14em; }
+.svx-hero-copy h1 .svx-h1-kicker .svx-dot { color: inherit; }
+.svx-hero-copy h1 .svx-h1-main { display: block; margin-top: 22px; color: #fff; }
+.svx-hero-copy h1 .svx-h1-main > span { color: #e91a24; }
+
+/* Answer-first summary: the paragraph search engines and AI assistants quote. */
+.svx-summary { background: #fff; }
+.svx-summary-head { align-items: start; margin-bottom: 0; }
+.svx-summary-head h2 { font-size: clamp(1.9rem, 3.4vw, 3rem); }
+.svx-summary-copy { display: grid; gap: 18px; padding-top: 22px; border-top: 1px solid rgba(7, 9, 10, 0.14); }
+.svx-summary-copy p { margin: 0; font-size: 17px; line-height: 1.65; color: #3d454c; }
+.svx-summary-copy p:first-child { font-size: 19px; color: #07090a; }
+
+/* Related guides: hairline ledger rows, no cards. */
+.svx-guides { background: #fff; border-top: 1px solid rgba(7, 9, 10, 0.08); }
+.svx-guide-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(7, 9, 10, 0.14); }
+.svx-guide-list li { border-bottom: 1px solid rgba(7, 9, 10, 0.14); }
+.svx-guide-list a { display: grid; grid-template-columns: 220px 1fr auto; gap: 24px; align-items: center; padding: 24px 0; color: #07090a; transition: color 0.25s; }
+.svx-guide-list a:hover, .svx-guide-list a:focus-visible { color: #e91a24; }
+.svx-guide-list a svg { transition: transform 0.25s; }
+.svx-guide-list a:hover svg { transform: translate(3px, -3px); }
+.svx-guide-cat { font-family: var(--font-geist-mono), monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #db1822; }
+.svx-guide-list strong { font-size: clamp(1.05rem, 1.6vw, 1.3rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.3; }
+.svx-guides-all { margin-top: 28px; }
+@media (max-width: 760px) {
+  .svx-hero-copy h1 .svx-h1-kicker { font-size: 10.5px; letter-spacing: 0.1em; }
+  .svx-guide-list a { grid-template-columns: 1fr auto; gap: 8px 16px; }
+  .svx-guide-cat { grid-column: 1 / -1; }
+  .svx-summary-copy p:first-child { font-size: 17px; }
+}

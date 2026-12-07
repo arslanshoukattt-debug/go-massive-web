@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ServicePage } from "../../../components/ServicePage";
 import { serviceList, services } from "../../../lib/services";
 import { pageMetadata } from "../../../lib/seo";
+import { serviceSeo, serviceTitle } from "../../../lib/service-seo";
 
 export const dynamicParams = false;
 const existingRoutes = new Set(["amazon-ppc", "google-ads", "meta-ads"]);
@@ -23,8 +24,8 @@ export async function generateMetadata({
   const { slug } = await params;
   const service = getService(slug);
   return pageMetadata({
-    title: `${service.name} | Go Massive`,
-    description: service.description,
+    title: serviceTitle(slug, service.name),
+    description: serviceSeo[slug]?.description ?? service.description,
     path: `/services/${slug}`,
   });
 }
