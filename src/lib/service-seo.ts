@@ -25,8 +25,8 @@ export type ServiceSeo = {
 
 export const serviceSeo: Record<string, ServiceSeo> = {
   "amazon-account-management": {
-    keyword: "Amazon account management agency",
-    title: "Amazon Account Management Agency",
+    keyword: "Amazon account management services",
+    title: "Amazon Account Management Services & Agency",
     description:
       "Full-service Amazon account management: listings, advertising, inventory and account health run by one accountable team. 200+ accounts managed.",
     question: "What does an Amazon account management agency do?",
@@ -55,8 +55,8 @@ export const serviceSeo: Record<string, ServiceSeo> = {
     guidePlatform: "Amazon",
   },
   "amazon-ppc": {
-    keyword: "Amazon PPC & advertising agency",
-    title: "Amazon PPC Agency & Advertising Management",
+    keyword: "Amazon advertising & PPC agency",
+    title: "Amazon Advertising Agency & PPC Management",
     description:
       "Amazon PPC management run against your margins: Sponsored Products, Brands and Display, search-term control and budget planning by an Amazon Ads partner.",
     question: "What does an Amazon PPC agency do?",
@@ -85,8 +85,8 @@ export const serviceSeo: Record<string, ServiceSeo> = {
     guidePlatform: "Amazon",
   },
   "amazon-listing-optimization": {
-    keyword: "Amazon listing optimization & Amazon SEO",
-    title: "Amazon Listing Optimization & Amazon SEO",
+    keyword: "Amazon SEO services & listing optimization",
+    title: "Amazon SEO Services & Listing Optimization",
     description:
       "Amazon listing optimization and Amazon SEO: keyword research, titles, bullets, backend terms, variations and catalogue fixes that help shoppers find and buy.",
     question: "How does Amazon listing optimization work?",
@@ -541,31 +541,31 @@ export const serviceSeo: Record<string, ServiceSeo> = {
     ],
   },
   "amazon-consulting": {
-    keyword: "Amazon consultant for brands",
-    title: "Amazon Consultant & Consulting Services",
+    keyword: "Amazon consultant & consulting agency",
+    title: "Amazon Consultant & Consulting Agency",
     description:
-      "Amazon consulting from operators who manage 200+ accounts: an account audit, ranked priorities and a growth plan your in-house team can execute.",
+      "Hire Amazon consultants who also do the work: expert account audit, growth strategy and full account management from Amazon experts. 200+ accounts managed.",
     question: "What does an Amazon consultant do?",
     summary: [
-      "An Amazon consultant reviews how a brand sells on Amazon and tells it what to change: advertising structure, listings, pricing, inventory, account health and growth strategy. Go Massive's consulting starts with a full account audit and ends with a ranked action plan, so your team knows exactly what to do first and why.",
-      "Our consultants are the same operators who run accounts every day. We have 7+ years of marketplace experience and 200+ accounts under management, so the advice comes from current practice, not theory. You can execute the plan in-house or hand the work to us.",
+      "An Amazon consultant reviews how a brand sells on Amazon and recommends what to change: advertising structure, listings, pricing, inventory, account health and growth strategy. Go Massive gives you that same expert diagnosis and then goes further. Our team runs the account and executes the plan, so recommendations become results instead of a slide deck.",
+      "Our strategists are operators with 7+ years of marketplace experience and 200+ accounts under management. Strategy and consulting are the first stage of every management engagement, not a separate product, so the people who make the plan are accountable for delivering it.",
     ],
     faqs: [
       [
         "Should I hire an Amazon consultant or an Amazon agency?",
-        "A consultant suits brands with an in-house team that needs direction, a second opinion or a specific problem solved. An agency suits brands that need the work done as well as planned. Go Massive offers both, and many brands start with consulting before deciding.",
+        "A consultant tells you what to change, and your team still has to do it. An agency like Go Massive gives you the same expert strategy plus a team that executes it and is accountable for the results. If you lack the capacity to act on advice, an agency is usually the better choice.",
       ],
       [
-        "What does an Amazon account audit cover?",
-        "Advertising structure and waste, search-term coverage, listing and content quality, catalogue and variation setup, pricing and Buy Box, inventory position and account-health risks. Findings are ranked by commercial impact, with an owner for each action.",
+        "Do you offer standalone Amazon consulting?",
+        "No. Our consulting work is the start of a full management engagement. We audit the account, build the strategy and then run the account to deliver it.",
       ],
       [
-        "Can you advise our in-house Amazon team on an ongoing basis?",
-        "Yes. Ongoing advisory covers regular reviews of performance and priorities, support with big decisions and guidance on processes and reporting, while your team keeps day-to-day execution.",
+        "What does your Amazon account audit cover?",
+        "Advertising structure and waste, search-term coverage, listing and content quality, catalogue and variation setup, pricing and Buy Box, inventory position and account-health risks. Findings are ranked by commercial impact, and each action has an owner.",
       ],
       [
-        "How is consulting priced?",
-        "It depends on scope: a one-off audit and plan differs from ongoing advisory. We agree the scope, deliverables and fee in writing before any work starts.",
+        "How is it priced?",
+        "Strategy is included in the management engagement, which combines a soft operating fee with profit share. Scope and terms are agreed in writing after the growth audit.",
       ],
     ],
     guidePlatform: "Amazon",
@@ -574,13 +574,17 @@ export const serviceSeo: Record<string, ServiceSeo> = {
     keyword: "Walmart returns management for sellers",
     title: "Walmart Seller Returns Management",
     description:
-      "Walmart returns management for marketplace sellers: return settings and automation rules, refunds, cases and return-reason fixes that cut repeat returns.",
+      "Walmart returns management within full account management: return settings and automation rules, refunds, cases and fixes that cut repeat returns.",
     question: "How should Walmart sellers manage returns?",
     summary: [
-      "Walmart sellers manage returns through Seller Center: return settings and return centres, rules for refunds with or without the item coming back, timely refunds and responses to customer cases. Go Massive runs that workflow for you and sets the rules so routine returns resolve automatically.",
-      "Handling returns is only half the job. We group returns by product and reason to find the listing, sizing, packaging or quality problems behind them, then fix those details so the same returns stop coming back.",
+      "Walmart sellers manage returns through Seller Center: return settings and return centres, rules for refunds with or without the item coming back, timely refunds and responses to customer cases. Go Massive runs that workflow as part of full Walmart account management and sets the rules so routine returns resolve automatically.",
+      "Handling returns is only half the job. Because the same team manages your listings, fulfilment and advertising, we can trace returns to their causes, such as listing, sizing, packaging or quality problems, and fix them so the same returns stop coming back.",
     ],
     faqs: [
+      [
+        "Is Walmart returns management a standalone service?",
+        "No. We handle returns as part of full Walmart account management, alongside listings, advertising, fulfilment and account health. Returns are linked to all of these, so one team manages them together.",
+      ],
       [
         "Can Walmart seller returns be automated?",
         "Much of it can. Seller Center return settings, return centre routing and returnless refund rules handle routine returns without manual work. People are still needed for exceptions, disputes and fixing the causes of returns.",
@@ -592,10 +596,6 @@ export const serviceSeo: Record<string, ServiceSeo> = {
       [
         "How do returns work with Walmart Fulfillment Services (WFS)?",
         "For WFS orders, Walmart handles the customer return. Sellers still need to watch return rates, reasons and the condition of returned stock. For seller-fulfilled orders, your return settings and return centre apply.",
-      ],
-      [
-        "Do high return rates affect my Walmart account?",
-        "They can. Return and refund issues feed into customer experience and seller performance. Prompt refunds, clear listings and fewer avoidable returns all help keep the account healthy.",
       ],
     ],
     guidePlatform: "Walmart",

@@ -1396,18 +1396,18 @@ const content: Record<string, ServiceInput> = {
     related: ["walmart", "ebay", "amazon-account-management"],
   },
   "amazon-consulting": {
-    title: "EXPERT AMAZON ADVICE.",
-    accent: "FROM PEOPLE WHO OPERATE.",
+    title: "AMAZON CONSULTING.",
+    accent: "DONE FOR YOU.",
     description:
-      "Amazon consulting for brands that want a clear plan: an account audit, priorities ranked by commercial impact and advice your team can act on, from operators who run accounts daily.",
+      "Amazon consulting from experts who also run the work. We audit your account and set the growth strategy, then the same team manages the account to deliver it.",
     outcomes: [
-      "An honest view of what is holding the account back",
-      "Priorities ranked by commercial impact",
-      "A plan your team or ours can execute",
+      "Senior Amazon strategy from day one",
+      "A plan ranked by commercial impact",
+      "The same team executes every action",
     ],
-    problem: "Advice is only useful if it can be executed.",
+    problem: "Advice alone does not grow an account.",
     problemCopy:
-      "Generic Amazon tips do not account for your margins, catalogue or team. Our consulting starts from your data and ends with specific actions, owners and a sequence that fits your capacity.",
+      "A consultant can tell you what to fix, but someone still has to do the work, and plans lose detail in the handover. We pair a consultant's diagnosis with the team that runs your account, so the plan turns into results.",
     scope: blocks([
       [
         "Account audit",
@@ -1426,37 +1426,37 @@ const content: Record<string, ServiceInput> = {
         "Decide where to grow: products, keywords, launches or new marketplaces, with the trade-offs stated.",
       ],
       [
-        "Team guidance",
-        "Work alongside your in-house team on decisions, processes and reporting so the plan keeps moving.",
+        "Full execution",
+        "Our team runs advertising, listings, creative and operations to deliver the plan.",
       ],
       [
-        "Decision support",
-        "Give a second opinion before big commitments such as a launch, a catalogue change or an agency switch.",
+        "Strategic reviews",
+        "Revisit priorities with you regularly, using results rather than assumptions.",
       ],
     ]),
     steps: blocks([
       [
-        "Understand the business",
-        "Review goals, economics, access and the questions you need answered.",
-      ],
-      [
-        "Diagnose the account",
+        "Audit the account",
         "Work through the data and rank what matters by commercial impact.",
       ],
       [
-        "Deliver the plan",
-        "Present the findings and actions, then agree who executes what and when.",
+        "Agree the strategy",
+        "Set priorities, targets and owners with you before work starts.",
+      ],
+      [
+        "Execute and review",
+        "Run the account, deliver the plan and adjust it as results come in.",
       ],
     ]),
     audience: [
-      "Brands with an in-house Amazon team",
-      "Founders deciding how to grow on Amazon",
-      "Teams weighing an agency or a new channel",
+      "Brands that want strategy and execution together",
+      "Founders tired of advice without delivery",
+      "Teams replacing a consultant or freelancer",
     ],
     faqs: questions([
       [
-        "Do you also run the account after the consulting work?",
-        "You can choose. Some brands keep execution in-house and use our plan. Others move into account management with us. Nothing in the consulting work commits you to a management engagement.",
+        "Can you work alongside our in-house team?",
+        "Yes. Many brands keep some roles in-house. We agree who owns each task, and our team executes everything within the agreed scope.",
       ],
       [
         "Which access do you need?",
@@ -1464,8 +1464,8 @@ const content: Record<string, ServiceInput> = {
       ],
     ]),
     visual: "operations",
-    visualTitle: "Diagnose. Prioritise. Act.",
-    visualItems: ["Account audit", "Ranked priorities", "Action plan"],
+    visualTitle: "Diagnose. Plan. Deliver.",
+    visualItems: ["Expert audit", "Growth strategy", "Full execution"],
     proofSlug: outdoor,
     related: [
       "amazon-account-management",
@@ -1477,7 +1477,7 @@ const content: Record<string, ServiceInput> = {
     title: "FEWER RETURNS.",
     accent: "FASTER RESOLUTIONS.",
     description:
-      "Walmart returns management for marketplace sellers: return settings, processing, refunds, return-reason analysis and catalogue fixes that stop the same returns coming back.",
+      "Returns management as part of full Walmart account management: return settings, refunds, cases and the catalogue fixes that stop the same returns coming back.",
     outcomes: [
       "Return settings that match your products and costs",
       "Refunds and cases handled on time",
@@ -1485,7 +1485,7 @@ const content: Record<string, ServiceInput> = {
     ],
     problem: "Every return costs more than the refund.",
     problemCopy:
-      "Shipping both ways, damaged stock, slow refunds and unhappy customers all add up. Most of that cost comes from a few products and a few causes. We handle returns day to day and work on those causes.",
+      "Shipping both ways, damaged stock, slow refunds and unhappy customers all add up. Most of that cost comes from a few products and a few causes. As part of managing your Walmart account, we handle returns day to day and fix those causes.",
     scope: blocks([
       [
         "Return settings",
@@ -1528,13 +1528,13 @@ const content: Record<string, ServiceInput> = {
     ]),
     audience: [
       "Walmart sellers with rising return rates",
-      "Brands without a team for returns",
+      "Brands that want Walmart managed end to end",
       "Sellers expanding from Amazon to Walmart",
     ],
     faqs: questions([
       [
-        "Can returns management be added to Walmart account management?",
-        "Yes. Many sellers add it to a wider Walmart engagement. It can also run on its own if another team already manages the rest of the account.",
+        "What else does Walmart account management cover?",
+        "Seller Center item setup and listings, Walmart Fulfillment Services planning, Sponsored Search advertising, account health and reporting. Returns are one part of that work.",
       ],
       [
         "Do you handle the physical returned items?",
