@@ -25,8 +25,8 @@ export type ServiceSeo = {
 
 export const serviceSeo: Record<string, ServiceSeo> = {
   "amazon-account-management": {
-    keyword: "Amazon account management agency",
-    title: "Amazon Account Management Agency",
+    keyword: "Amazon account management services",
+    title: "Amazon Account Management Services & Agency",
     description:
       "Full-service Amazon account management: listings, advertising, inventory and account health run by one accountable team. 200+ accounts managed.",
     question: "What does an Amazon account management agency do?",
@@ -55,8 +55,8 @@ export const serviceSeo: Record<string, ServiceSeo> = {
     guidePlatform: "Amazon",
   },
   "amazon-ppc": {
-    keyword: "Amazon PPC & advertising agency",
-    title: "Amazon PPC Agency & Advertising Management",
+    keyword: "Amazon advertising & PPC agency",
+    title: "Amazon Advertising Agency & PPC Management",
     description:
       "Amazon PPC management run against your margins: Sponsored Products, Brands and Display, search-term control and budget planning by an Amazon Ads partner.",
     question: "What does an Amazon PPC agency do?",
@@ -85,8 +85,8 @@ export const serviceSeo: Record<string, ServiceSeo> = {
     guidePlatform: "Amazon",
   },
   "amazon-listing-optimization": {
-    keyword: "Amazon listing optimization & Amazon SEO",
-    title: "Amazon Listing Optimization & Amazon SEO",
+    keyword: "Amazon SEO services & listing optimization",
+    title: "Amazon SEO Services & Listing Optimization",
     description:
       "Amazon listing optimization and Amazon SEO: keyword research, titles, bullets, backend terms, variations and catalogue fixes that help shoppers find and buy.",
     question: "How does Amazon listing optimization work?",
@@ -541,10 +541,10 @@ export const serviceSeo: Record<string, ServiceSeo> = {
     ],
   },
   "amazon-consulting": {
-    keyword: "Amazon consultant for brands",
-    title: "Amazon Consultant & Account Strategy",
+    keyword: "Amazon consultant & consulting agency",
+    title: "Amazon Consultant & Consulting Agency",
     description:
-      "Need an Amazon consultant? Get expert strategy plus a team that executes it: account audit, growth plan and full account management. 200+ accounts managed.",
+      "Hire Amazon consultants who also do the work: expert account audit, growth strategy and full account management from Amazon experts. 200+ accounts managed.",
     question: "What does an Amazon consultant do?",
     summary: [
       "An Amazon consultant reviews how a brand sells on Amazon and recommends what to change: advertising structure, listings, pricing, inventory, account health and growth strategy. Go Massive gives you that same expert diagnosis and then goes further. Our team runs the account and executes the plan, so recommendations become results instead of a slide deck.",

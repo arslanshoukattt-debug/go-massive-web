@@ -19,9 +19,9 @@ import { agencyStats, caseStudies } from "../../lib/case-studies";
 // "amazon agency vs in-house" searches. Approved figures only.
 
 const PATH = "/amazon-agency";
-const TITLE = "Amazon Agency for Brands: How to Choose | Go Massive";
+const TITLE = "Amazon Agency: Full-Service Amazon Marketing | Go Massive";
 const DESCRIPTION =
-  "Full-service Amazon agency for brands: account management, PPC, listings and launches. Plus how to choose an Amazon agency and how it compares to in-house.";
+  "Full-service Amazon marketing agency: account management, PPC, listings and launches. Plus how to choose the best Amazon agency for your brand.";
 
 export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: PATH });
 
@@ -180,7 +180,7 @@ export default function AmazonAgencyPage() {
               <div className="svx-hero-grid">
                 <div className="svx-hero-copy">
                   <h1 className="svx-h1">
-                    <span className="svx-label svx-h1-kicker"><span className="svx-dot" aria-hidden="true" />Amazon agency for brands</span>
+                    <span className="svx-label svx-h1-kicker"><span className="svx-dot" aria-hidden="true" />Full-service Amazon agency</span>
                     <span className="svx-h1-main">
                       THE AMAZON AGENCY
                       <br />

@@ -1396,10 +1396,10 @@ const content: Record<string, ServiceInput> = {
     related: ["walmart", "ebay", "amazon-account-management"],
   },
   "amazon-consulting": {
-    title: "CONSULTANT-LEVEL STRATEGY.",
-    accent: "A TEAM THAT DELIVERS IT.",
+    title: "AMAZON CONSULTING.",
+    accent: "DONE FOR YOU.",
     description:
-      "Expert Amazon strategy built into full account management. We audit the account and set the growth plan, then the same team runs the account and delivers it.",
+      "Amazon consulting from experts who also run the work. We audit your account and set the growth strategy, then the same team manages the account to deliver it.",
     outcomes: [
       "Senior Amazon strategy from day one",
       "A plan ranked by commercial impact",
